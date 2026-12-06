@@ -54,12 +54,12 @@ async function main() {
   for (const id of [...ids].sort((a, b) => a - b)) {
     try {
       const { item } = await getJson<{ item: ItemInfo }>(`${API}/item/${id}?region=us`);
-      items.push([id, { name: item.name, icon: item.icon, q: item.q }]);
+      items.push([id, { name: item.name, icon: item.icon, q: item.q, cls: item.cls ?? null, sub: item.sub ?? null }]);
     } catch (e) {
       console.warn(`could not resolve item ${id}: ${(e as Error).message}`);
       // Never-listed items are unknown to Umbral; a product can borrow its recipe's name.
       const byRecipe = recipes.find((r) => r.product === id);
-      items.push([id, { name: byRecipe?.name ?? `Item ${id}`, icon: 'inv_misc_questionmark', q: 1 }]);
+      items.push([id, { name: byRecipe?.name ?? `Item ${id}`, icon: 'inv_misc_questionmark', q: 1, cls: null, sub: null }]);
     }
     await sleep(200);
   }

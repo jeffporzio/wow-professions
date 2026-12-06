@@ -1,4 +1,4 @@
-import { items, recipes, recipesByProduct, vendorPrices } from './recipes';
+import { isHerb, items, recipes, recipesByProduct, vendorPrices } from './recipes';
 
 test('every recipe reagent and product has item info', () => {
   for (const r of recipes)
@@ -22,4 +22,11 @@ test('vendor prices refer to known items', () => {
 
 test('recipesByProduct indexes products', () => {
   expect(recipesByProduct.get(6149)!.name).toBe('Greater Mana Potion');
+});
+
+test('herbs are recognised from item class', () => {
+  expect(isHerb(2447)).toBe(true);
+  expect(isHerb(13463)).toBe(true);
+  expect(isHerb(3372)).toBe(false);
+  expect(isHerb(12359)).toBe(false);
 });

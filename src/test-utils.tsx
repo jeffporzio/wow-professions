@@ -2,7 +2,7 @@ import { render } from '@testing-library/react';
 import type { ReactElement } from 'react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { context, rec, recipe, snap } from './calc/fixtures';
-import type { Recipe } from './data/types';
+import type { ItemInfo, Recipe } from './data/types';
 import type { PriceRecord } from './prices/types';
 import { DEFAULT_SETTINGS } from './settings/settings';
 import { MarketContext, type MarketState } from './ui/market';
@@ -15,15 +15,15 @@ export const fxRecipes: Recipe[] = [
   { ...recipe(4, 103, 2, [[1, 1]]), name: 'Fire Oil Test', skill: 100 },
 ];
 
-export const fxItems: Record<number, { name: string; icon: string; q: number }> = {
-  1: { name: 'Peacebloom', icon: 'a', q: 1 },
-  2: { name: 'Dreamfoil', icon: 'b', q: 1 },
-  9: { name: 'Mystery Herb', icon: 'c', q: 1 },
-  3372: { name: 'Leaded Vial', icon: 'd', q: 1 },
-  100: { name: 'Profitable Potion', icon: 'e', q: 1 },
-  101: { name: 'Losing Potion', icon: 'f', q: 1 },
-  102: { name: 'Unlisted Potion', icon: 'g', q: 1 },
-  103: { name: 'Fire Oil Test', icon: 'h', q: 1 },
+export const fxItems: Record<number, ItemInfo> = {
+  1: { name: 'Peacebloom', icon: 'a', q: 1, cls: 7, sub: 9 },
+  2: { name: 'Dreamfoil', icon: 'b', q: 1, cls: 7, sub: 9 },
+  9: { name: 'Mystery Herb', icon: 'c', q: 1, cls: 7, sub: 9 },
+  3372: { name: 'Leaded Vial', icon: 'd', q: 1, cls: 0, sub: 0 },
+  100: { name: 'Profitable Potion', icon: 'e', q: 1, cls: 0, sub: 0 },
+  101: { name: 'Losing Potion', icon: 'f', q: 1, cls: 0, sub: 0 },
+  102: { name: 'Unlisted Potion', icon: 'g', q: 1, cls: 0, sub: 0 },
+  103: { name: 'Fire Oil Test', icon: 'h', q: 1, cls: 0, sub: 0 },
 };
 
 export const fxPrices: Record<number, PriceRecord> = {

@@ -19,4 +19,7 @@ export interface ItemInfo {
   name: string;
   icon: string;
   q: number;
+  /** Blizzard item class/subclass; Trade Goods (7) / Herb (9) marks a herb. null when unknown. */
+  cls: number | null;
+  sub: number | null;
 }

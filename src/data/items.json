@@ -2,1391 +2,1947 @@
   "730": {
     "name": "Murloc Eye",
     "icon": "inv_misc_eye_01",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 8
   },
   "765": {
     "name": "Silverleaf",
     "icon": "inv_misc_herb_10",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "785": {
     "name": "Mageroyal",
     "icon": "inv_jewelry_talisman_03",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "1288": {
     "name": "Large Venom Sac",
     "icon": "inv_misc_organ_01",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 11
   },
   "2447": {
     "name": "Peacebloom",
     "icon": "inv_misc_flower_02",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "2449": {
     "name": "Earthroot",
     "icon": "inv_misc_herb_07",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "2450": {
     "name": "Briarthorn",
     "icon": "inv_misc_root_01",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "2452": {
     "name": "Swiftthistle",
     "icon": "inv_misc_herb_04",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "2453": {
     "name": "Bruiseweed",
     "icon": "inv_misc_herb_01",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "2454": {
     "name": "Elixir of Minor Strength",
     "icon": "inv_potion_56",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "2455": {
     "name": "Minor Mana Potion",
     "icon": "inv_potion_70",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "2456": {
     "name": "Minor Rejuvenation Potion",
     "icon": "inv_potion_02",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "2457": {
     "name": "Elixir of Minor Agility",
     "icon": "inv_potion_91",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "2458": {
     "name": "Elixir of Minor Fortitude",
     "icon": "inv_potion_42",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "2459": {
     "name": "Swiftness Potion",
     "icon": "inv_potion_95",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "2460": {
     "name": "Draught of Tongues",
     "icon": "inv_misc_questionmark",
-    "q": 1
+    "q": 1,
+    "cls": null,
+    "sub": null
   },
   "3355": {
     "name": "Wild Steelbloom",
     "icon": "inv_misc_flower_01",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "3356": {
     "name": "Kingsblood",
     "icon": "inv_misc_herb_03",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "3357": {
     "name": "Liferoot",
     "icon": "inv_misc_root_02",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "3358": {
     "name": "Khadgar's Whisker",
     "icon": "inv_misc_herb_08",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "3369": {
     "name": "Grave Moss",
     "icon": "inv_misc_dust_02",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "3371": {
     "name": "Empty Vial",
     "icon": "inv_potion_84",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 11
   },
   "3372": {
     "name": "Leaded Vial",
     "icon": "inv_potion_85",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 11
   },
   "3382": {
     "name": "Minor Troll's Blood Elixir",
     "icon": "inv_potion_78",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "3383": {
     "name": "Elixir of Wisdom",
     "icon": "inv_potion_06",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "3384": {
     "name": "Minor Magic Resistance Potion",
     "icon": "inv_potion_08",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "3385": {
     "name": "Lesser Mana Potion",
     "icon": "inv_potion_71",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "3386": {
     "name": "Potion of Poison Cleansing",
     "icon": "inv_potion_12",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "3387": {
     "name": "Limited Invulnerability Potion",
     "icon": "inv_potion_62",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "3388": {
     "name": "Lesser Troll's Blood Elixir",
     "icon": "inv_potion_79",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "3389": {
     "name": "Elixir of Lesser Defense",
     "icon": "inv_potion_64",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "3390": {
     "name": "Elixir of Lesser Agility",
     "icon": "inv_potion_92",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "3391": {
     "name": "Elixir of Ogre Strength",
     "icon": "inv_potion_57",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "3575": {
     "name": "Iron Bar",
     "icon": "inv_ingot_iron",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 7
   },
   "3577": {
     "name": "Gold Bar",
     "icon": "inv_ingot_03",
-    "q": 2
+    "q": 2,
+    "cls": 7,
+    "sub": 7
   },
   "3818": {
     "name": "Fadeleaf",
     "icon": "inv_misc_herb_12",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "3819": {
     "name": "Wintersbite",
     "icon": "inv_misc_flower_03",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "3820": {
     "name": "Stranglekelp",
     "icon": "inv_misc_herb_11",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "3821": {
     "name": "Goldthorn",
     "icon": "inv_misc_herb_15",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "3823": {
     "name": "Lesser Invisibility Potion",
     "icon": "inv_potion_18",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "3824": {
     "name": "Shadow Oil",
     "icon": "inv_potion_23",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 8
   },
   "3825": {
     "name": "Elixir of Lesser Fortitude",
     "icon": "inv_potion_43",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "3826": {
     "name": "Troll's Blood Elixir",
     "icon": "inv_potion_80",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "3827": {
     "name": "Mana Potion",
     "icon": "inv_potion_72",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "3828": {
     "name": "Draught of Detect Lesser Invisibility",
     "icon": "inv_potion_01",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "3829": {
     "name": "Frost Oil",
     "icon": "inv_potion_20",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 8
   },
   "3858": {
     "name": "Mithril Ore",
     "icon": "inv_ore_mithril_02",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 7
   },
   "3860": {
     "name": "Mithril Bar",
     "icon": "inv_ingot_06",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 7
   },
   "4342": {
     "name": "Purple Dye",
     "icon": "inv_potion_02",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 11
   },
   "4402": {
     "name": "Small Flame Sac",
     "icon": "inv_misc_organ_06",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 11
   },
   "4596": {
     "name": "Minor Discolored Healing Potion",
     "icon": "inv_potion_35",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "4623": {
     "name": "Lesser Stoneshield Potion",
     "icon": "inv_potion_67",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "4625": {
     "name": "Firebloom",
     "icon": "inv_misc_herb_19",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "5631": {
     "name": "Rage Potion",
     "icon": "inv_potion_24",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "5633": {
     "name": "Great Rage Potion",
     "icon": "inv_potion_21",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "5634": {
     "name": "Free Action Potion",
     "icon": "inv_potion_04",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "5635": {
     "name": "Sharp Claw",
     "icon": "inv_misc_monsterclaw_03",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 11
   },
   "5637": {
     "name": "Large Fang",
     "icon": "inv_misc_bone_08",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 11
   },
   "5996": {
     "name": "Draught of Water Breathing",
     "icon": "inv_potion_17",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "5997": {
     "name": "Elixir of Minor Defense",
     "icon": "inv_potion_63",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "6037": {
     "name": "Truesilver Bar",
     "icon": "inv_ingot_08",
-    "q": 2
+    "q": 2,
+    "cls": 7,
+    "sub": 7
   },
   "6048": {
     "name": "Shadow Protection Potion",
     "icon": "inv_potion_44",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "6049": {
     "name": "Fire Protection Potion",
     "icon": "inv_potion_16",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "6050": {
     "name": "Frost Protection Potion",
     "icon": "inv_potion_13",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "6051": {
     "name": "Holy Protection Potion",
     "icon": "inv_potion_09",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "6052": {
     "name": "Nature Protection Potion",
     "icon": "inv_potion_06",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "6149": {
     "name": "Greater Mana Potion",
     "icon": "inv_potion_73",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "6358": {
     "name": "Oily Blackmouth",
     "icon": "inv_misc_monsterhead_04",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 11
   },
   "6359": {
     "name": "Firefin Snapper",
     "icon": "inv_misc_monsterhead_01",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 11
   },
   "6370": {
     "name": "Blackmouth Oil",
     "icon": "inv_drink_12",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 11
   },
   "6371": {
     "name": "Fire Oil",
     "icon": "inv_potion_38",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 11
   },
   "6372": {
     "name": "Swim Speed Potion",
     "icon": "inv_potion_13",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "6373": {
     "name": "Elixir of Fire Power",
     "icon": "inv_potion_55",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "6522": {
     "name": "Deviate Fish",
     "icon": "inv_misc_monsterhead_01",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 5
   },
   "6662": {
     "name": "Elixir of Giant Growth",
     "icon": "inv_potion_10",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "7067": {
     "name": "Elemental Earth",
     "icon": "inv_ore_iron_01",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 10
   },
   "7068": {
     "name": "Elemental Fire",
     "icon": "spell_fire_fire",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 10
   },
   "7069": {
     "name": "Elemental Air",
     "icon": "spell_nature_tranquility",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 10
   },
   "7070": {
     "name": "Elemental Water",
     "icon": "inv_potion_03",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 10
   },
   "7076": {
     "name": "Essence of Earth",
     "icon": "spell_nature_strengthofearthtotem02",
-    "q": 2
+    "q": 2,
+    "cls": 7,
+    "sub": 10
   },
   "7077": {
     "name": "Heart of Fire",
     "icon": "spell_fire_lavaspawn",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 10
   },
   "7078": {
     "name": "Essence of Fire",
     "icon": "spell_fire_volcano",
-    "q": 2
+    "q": 2,
+    "cls": 7,
+    "sub": 10
   },
   "7080": {
     "name": "Essence of Water",
     "icon": "spell_nature_acid_01",
-    "q": 2
+    "q": 2,
+    "cls": 7,
+    "sub": 10
   },
   "7082": {
     "name": "Essence of Air",
     "icon": "spell_nature_earthbind",
-    "q": 2
+    "q": 2,
+    "cls": 7,
+    "sub": 10
   },
   "7972": {
     "name": "Ichor of Undeath",
     "icon": "inv_misc_slime_01",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 10
   },
   "8153": {
     "name": "Wildvine",
     "icon": "inv_misc_herb_03",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "8827": {
     "name": "Draught of Water Walking",
     "icon": "inv_potion_15",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "8831": {
     "name": "Purple Lotus",
     "icon": "inv_misc_herb_17",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "8836": {
     "name": "Arthas' Tears",
     "icon": "inv_misc_herb_13",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "8838": {
     "name": "Sungrass",
     "icon": "inv_misc_herb_18",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "8839": {
     "name": "Blindweed",
     "icon": "inv_misc_herb_14",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "8845": {
     "name": "Ghost Mushroom",
     "icon": "inv_mushroom_08",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "8846": {
     "name": "Gromsblood",
     "icon": "inv_misc_herb_16",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "8925": {
     "name": "Crystal Vial",
     "icon": "inv_potion_86",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 11
   },
   "8949": {
     "name": "Elixir of Agility",
     "icon": "inv_potion_93",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "8951": {
     "name": "Elixir of Defense",
     "icon": "inv_potion_65",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "8956": {
     "name": "Oil of Immolation",
     "icon": "inv_potion_11",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 8
   },
   "9030": {
     "name": "Restorative Potion",
     "icon": "inv_potion_01",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "9036": {
     "name": "Magic Resistance Potion",
     "icon": "inv_potion_120",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "9061": {
     "name": "Goblin Rocket Fuel",
     "icon": "inv_cask_02",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 1
   },
   "9088": {
     "name": "Gift of Arthas",
     "icon": "inv_potion_28",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "9144": {
     "name": "Wildvine Potion",
     "icon": "inv_potion_34",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "9149": {
     "name": "Philosopher's Stone",
     "icon": "inv_misc_orb_01",
-    "q": 1
+    "q": 1,
+    "cls": 4,
+    "sub": 0
   },
   "9154": {
     "name": "Draught of Detect Undead",
     "icon": "inv_potion_53",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "9155": {
     "name": "Arcane Elixir",
     "icon": "inv_potion_30",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "9172": {
     "name": "Invisibility Potion",
     "icon": "inv_potion_25",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "9179": {
     "name": "Elixir of Greater Intellect",
     "icon": "inv_potion_10",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "9187": {
     "name": "Elixir of Greater Agility",
     "icon": "inv_potion_94",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "9197": {
     "name": "Draught of Dream Vision",
     "icon": "inv_potion_14",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "9206": {
     "name": "Elixir of Greater Strength",
     "icon": "inv_potion_59",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "9210": {
     "name": "Ghost Dye",
     "icon": "inv_poison_mindnumbing",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 11
   },
   "9224": {
     "name": "Potion of Demon Slaying",
     "icon": "inv_potion_27",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "9233": {
     "name": "Draught of Detect Demon",
     "icon": "inv_potion_53",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "9260": {
     "name": "Volatile Rum",
     "icon": "inv_drink_01",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "9262": {
     "name": "Black Vitriol",
     "icon": "inv_misc_gem_sapphire_03",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 11
   },
   "9264": {
     "name": "Elixir of Shadow Power",
     "icon": "inv_potion_48",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "10286": {
     "name": "Heart of the Wild",
     "icon": "inv_misc_herb_08",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 10
   },
   "10592": {
     "name": "Catseye Draught",
     "icon": "inv_potion_36",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "10620": {
     "name": "Thorium Ore",
     "icon": "inv_ore_thorium_02",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 7
   },
   "11083": {
     "name": "Soul Dust",
     "icon": "inv_enchant_dustsoul",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 12
   },
   "11176": {
     "name": "Dream Dust",
     "icon": "inv_enchant_dustdream",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 12
   },
   "12190": {
     "name": "Dreamless Sleep Potion",
     "icon": "inv_potion_83",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "12359": {
     "name": "Thorium Bar",
     "icon": "inv_ingot_07",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 7
   },
   "12360": {
     "name": "Arcanite Bar",
     "icon": "inv_misc_stonetablet_05",
-    "q": 2
+    "q": 2,
+    "cls": 7,
+    "sub": 7
   },
   "12363": {
     "name": "Arcane Crystal",
     "icon": "inv_misc_gem_topaz_01",
-    "q": 2
+    "q": 2,
+    "cls": 7,
+    "sub": 11
   },
   "12803": {
     "name": "Living Essence",
     "icon": "spell_nature_abolishmagic",
-    "q": 2
+    "q": 2,
+    "cls": 7,
+    "sub": 10
   },
   "12804": {
     "name": "Powerful Mojo",
     "icon": "spell_nature_astralrecalgroup",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 11
   },
   "12808": {
     "name": "Essence of Undeath",
     "icon": "spell_shadow_shadetruesight",
-    "q": 2
+    "q": 2,
+    "cls": 7,
+    "sub": 10
   },
   "12938": {
     "name": "Blood of Heroes",
     "icon": "inv_potion_33",
-    "q": 1
+    "q": 1,
+    "cls": 12,
+    "sub": 0
   },
   "13422": {
     "name": "Stonescale Eel",
     "icon": "inv_misc_fish_11",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 11
   },
   "13423": {
     "name": "Stonescale Oil",
     "icon": "inv_potion_68",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 11
   },
   "13442": {
     "name": "Mighty Rage Potion",
     "icon": "inv_potion_41",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "13443": {
     "name": "Superior Mana Potion",
     "icon": "inv_potion_74",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "13444": {
     "name": "Major Mana Potion",
     "icon": "inv_potion_76",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "13445": {
     "name": "Elixir of Greater Defense",
     "icon": "inv_potion_66",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "13447": {
     "name": "Elixir of the Sages",
     "icon": "inv_potion_29",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "13452": {
     "name": "Elixir of the Mongoose",
     "icon": "inv_potion_32",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "13453": {
     "name": "Elixir of Brute Force",
     "icon": "inv_potion_40",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "13454": {
     "name": "Greater Arcane Elixir",
     "icon": "inv_potion_109",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "13455": {
     "name": "Greater Stoneshield Potion",
     "icon": "inv_potion_69",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "13456": {
     "name": "Greater Frost Protection Potion",
     "icon": "inv_potion_20",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "13457": {
     "name": "Greater Fire Protection Potion",
     "icon": "inv_potion_24",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "13458": {
     "name": "Greater Nature Protection Potion",
     "icon": "inv_potion_22",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "13459": {
     "name": "Greater Shadow Protection Potion",
     "icon": "inv_potion_23",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "13460": {
     "name": "Greater Holy Protection Potion",
     "icon": "inv_potion_09",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "13461": {
     "name": "Greater Arcane Protection Potion",
     "icon": "inv_potion_83",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "13462": {
     "name": "Purification Potion",
     "icon": "inv_potion_31",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "13463": {
     "name": "Dreamfoil",
     "icon": "inv_misc_herb_dreamfoil",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "13464": {
     "name": "Golden Sansam",
     "icon": "inv_misc_herb_sansamroot",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "13465": {
     "name": "Mountain Silversage",
     "icon": "inv_misc_herb_mountainsilversage",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "13466": {
     "name": "Plaguebloom",
     "icon": "inv_misc_herb_plaguebloom",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "13467": {
     "name": "Icecap",
     "icon": "inv_misc_herb_icecap",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "13468": {
     "name": "Black Lotus",
     "icon": "inv_misc_herb_blacklotus",
-    "q": 2
+    "q": 2,
+    "cls": 7,
+    "sub": 9
   },
   "13503": {
     "name": "Alchemist's Stone",
     "icon": "inv_misc_orb_02",
-    "q": 2
+    "q": 2,
+    "cls": 4,
+    "sub": 0
   },
   "13506": {
     "name": "Flask of Petrification",
     "icon": "inv_potion_26",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 3
   },
   "13510": {
     "name": "Flask of the Titans",
     "icon": "inv_potion_62",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 3
   },
   "13511": {
     "name": "Flask of Distilled Wisdom",
     "icon": "inv_potion_97",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 3
   },
   "13512": {
     "name": "Flask of Supreme Power",
     "icon": "inv_potion_41",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 3
   },
   "13513": {
     "name": "Flask of Chromatic Resistance",
     "icon": "inv_potion_48",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 3
   },
   "15410": {
     "name": "Scale of Onyxia",
     "icon": "inv_misc_monsterscales_07",
-    "q": 3
+    "q": 3,
+    "cls": 7,
+    "sub": 6
   },
   "16203": {
     "name": "Greater Eternal Essence",
     "icon": "inv_enchant_essenceeternallarge",
-    "q": 2
+    "q": 2,
+    "cls": 7,
+    "sub": 12
   },
   "17708": {
     "name": "Elixir of Frost Power",
     "icon": "inv_potion_76",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "17967": {
     "name": "Refined Scale of Onyxia",
     "icon": "inv_misc_monsterscales_07",
-    "q": 3
+    "q": 3,
+    "cls": 7,
+    "sub": 6
   },
   "18253": {
     "name": "Major Rejuvenation Potion",
     "icon": "inv_potion_47",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "18256": {
     "name": "Imbued Vial",
     "icon": "inv_potion_87",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 11
   },
   "18294": {
     "name": "Draught of Greater Water Breathing",
     "icon": "inv_potion_05",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "19931": {
     "name": "Gurubashi Mojo Madness",
     "icon": "inv_poison_mindnumbing",
-    "q": 3
+    "q": 3,
+    "cls": 12,
+    "sub": 0
   },
   "19943": {
     "name": "Massive Mojo",
     "icon": "spell_nature_strength",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 11
   },
   "20002": {
     "name": "Greater Dreamless Sleep Potion",
     "icon": "inv_potion_83",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "20004": {
     "name": "Major Troll's Blood Elixir",
     "icon": "inv_potion_82",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "20007": {
     "name": "Mageblood Elixir",
     "icon": "inv_potion_137",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "20008": {
     "name": "Living Action Potion",
     "icon": "inv_potion_07",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "21546": {
     "name": "Elixir of Holy Power",
     "icon": "inv_potion_62",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "210708": {
     "name": "Elixir of Coalesced Regret",
     "icon": "inv_potion_19",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 8
   },
   "213371": {
     "name": "Crate of Tainted Gniodine Solution",
     "icon": "inv_box_04",
-    "q": 2
+    "q": 2,
+    "cls": 7,
+    "sub": 11
   },
   "213372": {
     "name": "Insulating Gniodine",
     "icon": "inv_misc_questionmark",
-    "q": 1
+    "q": 1,
+    "cls": null,
+    "sub": null
   },
   "215162": {
     "name": "Mildly Irradiated Rejuvenation Potion",
     "icon": "inv_misc_questionmark",
-    "q": 1
+    "q": 1,
+    "cls": null,
+    "sub": null
   },
   "215430": {
     "name": "Gnomeregan Fallout",
     "icon": "inv_misc_powder_feliron",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 1
   },
   "217398": {
     "name": "Lesser Arcane Elixir",
     "icon": "inv_potion_108",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "220688": {
     "name": "Item 220688",
     "icon": "inv_misc_questionmark",
-    "q": 1
+    "q": 1,
+    "cls": null,
+    "sub": null
   },
   "221021": {
     "name": "Item 221021",
     "icon": "inv_misc_questionmark",
-    "q": 1
+    "q": 1,
+    "cls": null,
+    "sub": null
   },
   "221024": {
     "name": "Flask of Everlasting Nightmares",
     "icon": "inv_misc_questionmark",
-    "q": 1
+    "q": 1,
+    "cls": null,
+    "sub": null
   },
   "221312": {
     "name": "Item 221312",
     "icon": "inv_misc_questionmark",
-    "q": 1
+    "q": 1,
+    "cls": null,
+    "sub": null
   },
   "221313": {
     "name": "Jar of Nightmarish Mojo",
     "icon": "inv_misc_questionmark",
-    "q": 1
+    "q": 1,
+    "cls": null,
+    "sub": null
   },
   "222952": {
     "name": "Flask of Restless Dreams",
     "icon": "inv_misc_questionmark",
-    "q": 1
+    "q": 1,
+    "cls": null,
+    "sub": null
   },
   "233962": {
     "name": "Flask of Madness",
     "icon": "inv_misc_questionmark",
-    "q": 1
+    "q": 1,
+    "cls": null,
+    "sub": null
   },
   "233964": {
     "name": "Flask of Ancient Knowledge",
     "icon": "inv_misc_questionmark",
-    "q": 1
+    "q": 1,
+    "cls": null,
+    "sub": null
   },
   "233965": {
     "name": "Flask of the Old Gods",
     "icon": "inv_misc_questionmark",
-    "q": 1
+    "q": 1,
+    "cls": null,
+    "sub": null
   },
   "233966": {
     "name": "Flask of Unyielding Sorrow",
     "icon": "inv_misc_questionmark",
-    "q": 1
+    "q": 1,
+    "cls": null,
+    "sub": null
   },
   "233967": {
     "name": "Elixir of the Honey Badger",
     "icon": "inv_misc_questionmark",
-    "q": 1
+    "q": 1,
+    "cls": null,
+    "sub": null
   },
   "233968": {
     "name": "Elixir of the Mage-Lord",
     "icon": "inv_misc_questionmark",
-    "q": 1
+    "q": 1,
+    "cls": null,
+    "sub": null
   },
   "233969": {
     "name": "Elixir of the Ironside",
     "icon": "inv_misc_questionmark",
-    "q": 1
+    "q": 1,
+    "cls": null,
+    "sub": null
   },
   "233977": {
     "name": "Elixir of Alacrity",
     "icon": "inv_misc_questionmark",
-    "q": 1
+    "q": 1,
+    "cls": null,
+    "sub": null
   },
   "234006": {
     "name": "Item 234006",
     "icon": "inv_misc_questionmark",
-    "q": 1
+    "q": 1,
+    "cls": null,
+    "sub": null
   },
   "234010": {
     "name": "Item 234010",
     "icon": "inv_misc_questionmark",
-    "q": 1
+    "q": 1,
+    "cls": null,
+    "sub": null
   },
   "234011": {
     "name": "Item 234011",
     "icon": "inv_misc_questionmark",
-    "q": 1
+    "q": 1,
+    "cls": null,
+    "sub": null
   },
   "234012": {
     "name": "Hive Thistle",
     "icon": "inv_misc_spineleaf _01",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "241650": {
     "name": "Major Discolored Healing Potion",
     "icon": "inv_potion_40",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "246948": {
     "name": "Distilled Firewater",
     "icon": "inv_potion_92",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "247239": {
     "name": "Lesser Discolored Healing Potion",
     "icon": "inv_potion_36",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "247240": {
     "name": "Discolored Healing Potion",
     "icon": "inv_potion_37",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "247241": {
     "name": "Greater Discolored Healing Potion",
     "icon": "inv_potion_38",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "247242": {
     "name": "Superior Discolored Healing Potion",
     "icon": "inv_potion_39",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "247754": {
     "name": "Minor Arcane Elixir",
     "icon": "inv_potion_106",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "247755": {
     "name": "Elixir of Minor Force",
     "icon": "inv_potion_77",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "248819": {
     "name": "Fel Crystal",
     "icon": "inv_misc_uncutgemnormal1",
-    "q": 2
+    "q": 2,
+    "cls": 7,
+    "sub": 11
   },
   "248821": {
     "name": "Demonsage",
     "icon": "inv_misc_herb_heartblossom",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "248822": {
     "name": "Death Lotus",
     "icon": "inv_nulllotus_void",
-    "q": 2
+    "q": 2,
+    "cls": 7,
+    "sub": 9
   },
   "248823": {
     "name": "Marefoil",
     "icon": "item_herbc",
-    "q": 1
+    "q": 1,
+    "cls": 7,
+    "sub": 9
   },
   "249274": {
     "name": "Stranglevine",
     "icon": "inv_herbalism_70_nightmaredreamleaf",
-    "q": 2
+    "q": 2,
+    "cls": 7,
+    "sub": 9
   },
   "249391": {
     "name": "Pyrite",
     "icon": "inv_ore_pyrite_nugget",
-    "q": 2
+    "q": 2,
+    "cls": 7,
+    "sub": 7
   },
   "249399": {
     "name": "Frilled Lichen",
     "icon": "inv_misc_food_109_honeylichen",
-    "q": 2
+    "q": 2,
+    "cls": 7,
+    "sub": 9
   },
   "249409": {
     "name": "Cerulean Dye",
     "icon": "inv_inscription_inkcerulean01",
-    "q": 2
+    "q": 2,
+    "cls": 7,
+    "sub": 11
   },
   "249410": {
     "name": "Sulfuric Acid",
     "icon": "trade_alchemy",
-    "q": 2
+    "q": 2,
+    "cls": 7,
+    "sub": 11
   },
   "249424": {
     "name": "Rosecap",
     "icon": "inv_misc_herb_talandrasrose",
-    "q": 2
+    "q": 2,
+    "cls": 7,
+    "sub": 9
   },
   "249430": {
     "name": "Magenta Dye",
     "icon": "inv_inscription_inkpurple02",
-    "q": 2
+    "q": 2,
+    "cls": 7,
+    "sub": 11
   },
   "249431": {
     "name": "Viridian Dye",
     "icon": "inv_inscription_inkgreen01",
-    "q": 2
+    "q": 2,
+    "cls": 7,
+    "sub": 11
   },
   "250326": {
     "name": "Revealing Draught",
     "icon": "inv_misc_questionmark",
-    "q": 1
+    "q": 1,
+    "cls": null,
+    "sub": null
   },
   "250327": {
     "name": "Potion of Predatory Senses",
     "icon": "trade_alchemy_dpotion_d12",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "250328": {
     "name": "Elixir of Cunning",
     "icon": "inv_potion_166",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "250329": {
     "name": "Elixir of the Phalanx",
     "icon": "trade_alchemy_dpotion_a25",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "250330": {
     "name": "Minor Cleric's Elixir",
     "icon": "trade_alchemy_dpotion_a17",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "250331": {
     "name": "Lesser Cleric's Elixir",
     "icon": "inv_potion_128",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "250332": {
     "name": "Cleric's Elixir",
     "icon": "inv_potion_139",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "250333": {
     "name": "Greater Cleric's Elixir",
     "icon": "inv_potion_150",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "250334": {
     "name": "Elixir of Fortitude",
     "icon": "inv_potion_44",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "250335": {
     "name": "Elixir of Greater Fortitude",
     "icon": "inv_potion_45",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "250336": {
     "name": "Elixir of Wicked Regeneration",
     "icon": "trade_alchemy_dpotion_a22",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "250337": {
     "name": "Elixir of the Owl",
     "icon": "inv_potion_164",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "250338": {
     "name": "Elixir of Sages",
     "icon": "inv_potion_165",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "250339": {
     "name": "Minor Mageblood Elixir",
     "icon": "trade_alchemy_dpotion_a12",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "250340": {
     "name": "Lesser Mageblood Elixir",
     "icon": "inv_potion_126",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "250341": {
     "name": "Greater Mageblood Elixir",
     "icon": "inv_potion_168",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "250342": {
     "name": "Lesser Arcane Elixir",
     "icon": "inv_potion_107",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "250343": {
     "name": "Elixir of Nature Power",
     "icon": "inv_potion_97",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "250344": {
     "name": "Elixir of Minor Spirit",
     "icon": "inv_potion_113",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "250345": {
     "name": "Elixir of Lesser Spirit",
     "icon": "inv_potion_114",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "250346": {
     "name": "Elixir of Spirit",
     "icon": "inv_potion_115",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "250347": {
     "name": "Elixir of Greater Spirit",
     "icon": "inv_potion_116",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "250348": {
     "name": "Elixir of the Whale",
     "icon": "inv_potion_163",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "250349": {
     "name": "Elixir of Strength",
     "icon": "inv_potion_58",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "250350": {
     "name": "Elixir of Ferocity",
     "icon": "inv_potion_161",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "250351": {
     "name": "Elixir of the Grizzly",
     "icon": "inv_potion_160",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "250353": {
     "name": "Elixir of Lesser Intellect",
     "icon": "inv_potion_43",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "250354": {
     "name": "Elixir of Intellect",
     "icon": "inv_potion_44",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 2
   },
   "250932": {
     "name": "Minor Spellblasting Potion",
     "icon": "trade_alchemy_dpotion_d14",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "250933": {
     "name": "Lesser Spellblasting Potion",
     "icon": "inv_misc_potionsetc",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "250934": {
     "name": "Spellblasting Potion",
     "icon": "inv_potiond_2",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "250935": {
     "name": "Greater Spellblasting Potion",
     "icon": "inv_potionf_4",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "250936": {
     "name": "Superior Spellblasting Potion",
     "icon": "inv_misc_potiona2",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "250937": {
     "name": "Major Spellblasting Potion",
     "icon": "inv_potione_4",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "250938": {
     "name": "Minor Frenzy Potion",
     "icon": "trade_alchemy_dpotion_d12",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "250939": {
     "name": "Lesser Frenzy Potion",
     "icon": "inv_misc_potionsetf",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "250940": {
     "name": "Frenzy Potion",
     "icon": "inv_potiond_3",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "250941": {
     "name": "Greater Frenzy Potion",
     "icon": "inv_potionf_1",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "250942": {
     "name": "Superior Frenzy Potion",
     "icon": "inv_misc_potiona6",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "250943": {
     "name": "Major Frenzy Potion",
     "icon": "inv_potione_6",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "250944": {
     "name": "Minor Mender's Potion",
     "icon": "trade_alchemy_dpotion_d13",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "250945": {
     "name": "Lesser Mender's Potion",
     "icon": "inv_misc_potionsete",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "250946": {
     "name": "Mender's Potion",
     "icon": "inv_potiond_6",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "250947": {
     "name": "Greater Mender's Potion",
     "icon": "inv_potionf_3",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "250948": {
     "name": "Superior Mender's Potion",
     "icon": "inv_misc_potiona3",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "250949": {
     "name": "Major Mender's Potion",
     "icon": "inv_potione_2",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "250950": {
     "name": "Potion of Venomous Blood",
     "icon": "inv_potion_19",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "250951": {
     "name": "Caustic Smog Potion",
     "icon": "trade_alchemy_dpotion_c26",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "250953": {
     "name": "Dragonfire Potion",
     "icon": "inv_potion_33",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "250954": {
     "name": "Potion of Elemental Purging",
     "icon": "inv_alchemy_80_potion02blue",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "250955": {
     "name": "Potion of Beast Slaying",
     "icon": "inv_alchemy_80_potion02yellow",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 1
   },
   "251290": {
     "name": "Legionite Bar",
     "icon": "inv_blacksmithing_70_demonsteelbar",
-    "q": 2
+    "q": 2,
+    "cls": 7,
+    "sub": 7
   },
   "251291": {
     "name": "Heavy Thorium Bar",
     "icon": "item_elementiumbar",
-    "q": 2
+    "q": 2,
+    "cls": 7,
+    "sub": 7
   },
   "273125": {
     "name": "Lich's Index Finger",
     "icon": "inv_misc_bone_10",
-    "q": 2
+    "q": 2,
+    "cls": 15,
+    "sub": 1
   },
   "274273": {
     "name": "Flask of Natural Accuracy",
     "icon": "inv_potionc_5",
-    "q": 2
+    "q": 2,
+    "cls": 0,
+    "sub": 3
   },
   "274274": {
     "name": "Flask of Natural Aggression",
     "icon": "inv_potionc_1",
-    "q": 2
+    "q": 2,
+    "cls": 0,
+    "sub": 3
   },
   "274275": {
     "name": "Flask of Natural Precision",
     "icon": "inv_potionc_3",
-    "q": 2
+    "q": 2,
+    "cls": 0,
+    "sub": 3
   },
   "274276": {
     "name": "Flask of Natural Swiftness",
     "icon": "inv_potionc_4",
-    "q": 2
+    "q": 2,
+    "cls": 0,
+    "sub": 3
   },
   "279956": {
     "name": "Mana Well",
     "icon": "spell_arcane_manatap",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 8
   },
   "279970": {
     "name": "Fermenter",
     "icon": "inv_alchemy_90_cauldron",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 8
   },
   "279990": {
     "name": "Alchemy Laboratory",
     "icon": "10prof_portabletable_alchemy01",
-    "q": 1
+    "q": 1,
+    "cls": 0,
+    "sub": 8
   }
 }

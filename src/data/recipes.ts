@@ -16,3 +16,8 @@ export const vendorPrices: Record<number, number> = rawVendor as Record<string, 
 export function iconUrl(icon: string): string {
   return `https://wow.zamimg.com/images/wow/icons/medium/${icon}.jpg`;
 }
+
+export function isHerb(itemId: number, itemTable: Record<number, ItemInfo> = items): boolean {
+  const i = itemTable[itemId];
+  return !!i && i.cls === 7 && i.sub === 9;
+}
