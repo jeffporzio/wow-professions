@@ -20,12 +20,29 @@ function format(n: number, kind: StepKind): string {
   return kind === 'money' ? formatCopper(n) : String(Math.round(n * 1e6) / 1e6);
 }
 
+/** The largest coin (1c, 1s, 1g) in an amount of copper; 0 for 0. */
+function largestCoin(c: number): number {
+  const a = Math.abs(c);
+  return a >= 10000 ? 10000 : a >= 100 ? 100 : a >= 1 ? 1 : 0;
+}
+
+/**
+ * Money steps by its own largest coin (9s 22c → ±1s), Shift by ten of them. Moving toward
+ * zero uses the coin just below, so 1g steps down to 99s rather than 0. At 0 the fixed steps apply.
+ */
+function moneyStep(current: number, dir: 1 | -1, big: boolean, step: number, bigStep: number): number {
+  const towardZero = current !== 0 && Math.sign(current) !== dir;
+  const coin = largestCoin(towardZero ? current - Math.sign(current) : current);
+  if (coin === 0) return big ? bigStep : step;
+  return coin * (big ? 10 : 1);
+}
+
 interface Props {
   label: string;
   kind: StepKind;
   value: string;
   onChange: (text: string) => void;
-  /** Step per click / arrow key, in the box's units (copper for money). */
+  /** Step per click / arrow key, in the box's units. Money steps by its largest coin and uses this only at 0. */
   step: number;
   /** Step with Shift held. */
   bigStep: number;
@@ -44,7 +61,9 @@ export function StepInput({ label, kind, value, onChange, step, bigStep, min, ba
 
   const bump = (dir: 1 | -1, big: boolean) => {
     if (invalid) return;
-    let next = (parsed ?? base) + dir * (big ? bigStep : step);
+    const current = parsed ?? base;
+    const amount = kind === 'money' ? moneyStep(current, dir, big, step, bigStep) : big ? bigStep : step;
+    let next = current + dir * amount;
     if (min !== undefined) next = Math.max(min, next);
     onChange(format(next, kind));
   };
@@ -54,7 +73,7 @@ export function StepInput({ label, kind, value, onChange, step, bigStep, min, ba
     bump(e.key === 'ArrowUp' ? 1 : -1, e.shiftKey);
   };
   const click = (dir: 1 | -1) => (e: MouseEvent<HTMLButtonElement>) => bump(dir, e.shiftKey);
-  const hint = kind === 'money' ? `±${formatCopper(step)} (Shift ±${formatCopper(bigStep)})` : `±${step} (Shift ±${bigStep})`;
+  const hint = kind === 'money' ? 'step by the largest coin (Shift ×10)' : `±${step} (Shift ±${bigStep})`;
 
   return (
     <span className="step-input">
