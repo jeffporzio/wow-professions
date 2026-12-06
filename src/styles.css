@@ -64,3 +64,6 @@ tr.nested td:first-child { color: var(--muted); }
 .tree .value { margin-left: 8px; color: var(--muted); }
 .tag { font-size: 11px; padding: 1px 6px; border-radius: 10px; background: #2a2a31; color: var(--muted); }
 .tag-herb { color: #6fcf86; } .tag-vendor { color: #d0a85c; } .tag-gathered { color: #8fe0a3; background: #1f3326; }
+.roi { display: inline-block; min-width: 48px; text-align: center; padding: 1px 6px; border-radius: 10px; font-weight: 600; font-size: 12px; }
+.roi-high { background: #1d4d2b; color: #7fe39a; } .roi-mid { background: #3d3a1a; color: #e8d36a; }
+.roi-low { background: #2a2a31; color: var(--muted); } .roi-neg { background: #4a1f1f; color: #f08a84; }

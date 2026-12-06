@@ -71,11 +71,42 @@ test('no snapshot and an error shows message, no table', () => {
   expect(screen.queryAllByTestId('recipe-row')).toHaveLength(0);
 });
 
-test('cost column is net of leftover credit', () => {
+test('invest is what one craft costs to buy; profit includes leftover sales', () => {
   const oilFlask = { ...fxRecipes[0], id: 5, name: 'Oil Flask', product: 100, reagents: [{ itemId: 103, count: 1 }] };
   renderWithMarket(<RecipeList recipes={[oilFlask]} items={fxItems} />);
   const row = screen.getByTestId('recipe-row');
-  // Crafts 1 × Fire Oil Test (100c) to get 2, uses 1, sells 1 leftover for 285c → net cost −185c.
-  expect(within(row).getByTestId('cost')).toHaveTextContent('-1s 85c');
+  // Crafts 1 × Fire Oil Test from 1 Peacebloom (1s), uses 1, sells the leftover.
+  expect(within(row).getByTestId('invest')).toHaveTextContent('1s');
   expect(within(row).getByTestId('profit')).toHaveTextContent('+11s 35c');
+  expect(within(row).getByTestId('roi')).toHaveTextContent('1135%');
+});
+
+test('ROI = profit ÷ invest, sortable, null last', async () => {
+  view();
+  await userEvent.click(screen.getByRole('button', { name: /roi/i }));
+  // Fire Oil 470/100, Profitable 710/240, Losing −525/1000, Unlisted —
+  expect(names()).toEqual(['Fire Oil Test', 'Profitable Potion', 'Losing Potion', 'Unlisted Potion']);
+  const row = (n: string) => screen.getAllByTestId('recipe-row').find((r) => r.textContent!.includes(n))!;
+  expect(within(row('Profitable Potion')).getByTestId('roi')).toHaveTextContent('296%');
+  expect(within(row('Losing Potion')).getByTestId('roi')).toHaveTextContent('-53%');
+  expect(within(row('Unlisted Potion')).getByTestId('roi')).toHaveTextContent('—');
+});
+
+test('ROI badge colour bands', () => {
+  view();
+  const row = (n: string) => screen.getAllByTestId('recipe-row').find((r) => r.textContent!.includes(n))!;
+  expect(within(row('Profitable Potion')).getByTestId('roi').firstElementChild).toHaveClass('roi-high');
+  expect(within(row('Losing Potion')).getByTestId('roi').firstElementChild).toHaveClass('roi-neg');
+});
+
+test('hide thin markets', async () => {
+  view();
+  await userEvent.click(screen.getByLabelText(/hide thin markets/i));
+  expect(names()).toEqual(['Profitable Potion', 'Fire Oil Test']);
+});
+
+test('minimum sold per day', async () => {
+  view();
+  await userEvent.type(screen.getByLabelText(/min sold per day/i), '60');
+  expect(names()).toEqual(['Fire Oil Test', 'Unlisted Potion']);
 });

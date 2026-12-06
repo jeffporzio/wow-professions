@@ -9,13 +9,15 @@ import { useMarket } from '../ui/market';
 import { Money } from '../ui/Money';
 import { Page } from '../ui/Page';
 
-type SortKey = 'name' | 'sell' | 'cost' | 'profit' | 'sold' | 'skill';
+type SortKey = 'name' | 'sell' | 'invest' | 'profit' | 'roi' | 'sold' | 'skill';
 
 interface Row {
   recipe: Recipe;
   result: CalcResult;
-  /** Cost per craft minus leftover credit: what the product effectively costs. */
-  netCost: number | null;
+  /** Gold one craft costs if every reagent is bought (craft-vs-buy as the model picks). */
+  invest: number | null;
+  /** Profit per craft ÷ invest. */
+  roi: number | null;
   sell: number | null;
   sold: number | null;
   skill: number | null;
@@ -25,8 +27,9 @@ interface Row {
 const COLUMNS: { key: SortKey; label: string }[] = [
   { key: 'name', label: 'Recipe' },
   { key: 'sell', label: 'Sell' },
-  { key: 'cost', label: 'Cost' },
+  { key: 'invest', label: 'Invest/craft' },
   { key: 'profit', label: 'Profit/craft' },
+  { key: 'roi', label: 'ROI' },
   { key: 'sold', label: 'Sold/day' },
   { key: 'skill', label: 'Skill' },
 ];
@@ -35,7 +38,8 @@ function sortValue(r: Row, key: SortKey): number | string | null {
   switch (key) {
     case 'name': return r.recipe.name;
     case 'sell': return r.sell;
-    case 'cost': return r.netCost;
+    case 'invest': return r.invest;
+    case 'roi': return r.roi;
     case 'profit': return r.result.profitPerCraft;
     case 'sold': return r.sold;
     case 'skill': return r.skill;
@@ -61,6 +65,8 @@ export function RecipeList({ recipes = allRecipes, items = allItems }: { recipes
   const [query, setQuery] = useState('');
   const [minSkill, setMinSkill] = useState('');
   const [maxSkill, setMaxSkill] = useState('');
+  const [hideThin, setHideThin] = useState(false);
+  const [minSold, setMinSold] = useState('');
 
   const rows = useMemo<Row[]>(() => {
     if (!ctx) return [];
@@ -68,11 +74,12 @@ export function RecipeList({ recipes = allRecipes, items = allItems }: { recipes
       const result = calculate(recipe, {}, ctx);
       const product = result.outputs[0];
       const all = [...result.reagents, ...result.reagents.flatMap((l) => l.sub?.lines ?? []), product];
-      const credit = result.outputs.filter((o) => o.kind === 'leftover').reduce((a, o) => a + (o.total ?? 0), 0);
+      const invest = result.cost === null ? null : Math.round(result.cost / result.crafts);
       return {
         recipe,
         result,
-        netCost: result.cost === null ? null : Math.round((result.cost - credit) / result.crafts),
+        invest,
+        roi: invest && invest > 0 && result.profitPerCraft !== null ? result.profitPerCraft / invest : null,
         sell: product.unitPrice,
         sold: ctx.snapshot.prices.get(recipe.product)?.soldPerDay ?? null,
         skill: recipe.skill ?? recipe.yellow,
@@ -92,10 +99,12 @@ export function RecipeList({ recipes = allRecipes, items = allItems }: { recipes
       }
       if (r.skill !== null && (r.skill < min || r.skill > max)) return false;
       if (r.skill === null && (minSkill !== '' || maxSkill !== '')) return false;
+      if (hideThin && r.thin) return false;
+      if (minSold !== '' && (r.sold ?? 0) < Number(minSold)) return false;
       return true;
     });
     return sortRows(filtered, sort.key, sort.desc);
-  }, [rows, query, minSkill, maxSkill, sort, items]);
+  }, [rows, query, minSkill, maxSkill, hideThin, minSold, sort, items]);
 
   const clickSort = (key: SortKey) =>
     setSort((s) => (s.key === key ? { key, desc: !s.desc } : { key, desc: key !== 'name' }));
@@ -106,6 +115,8 @@ export function RecipeList({ recipes = allRecipes, items = allItems }: { recipes
         <input type="search" placeholder="Search recipes or reagents…" value={query} onChange={(e) => setQuery(e.target.value)} />
         <label>Min skill <input type="number" min={0} value={minSkill} onChange={(e) => setMinSkill(e.target.value)} /></label>
         <label>Max skill <input type="number" min={0} value={maxSkill} onChange={(e) => setMaxSkill(e.target.value)} /></label>
+        <label>Min sold per day <input type="number" min={0} value={minSold} onChange={(e) => setMinSold(e.target.value)} /></label>
+        <label><input type="checkbox" checked={hideThin} onChange={(e) => setHideThin(e.target.checked)} /> Hide thin markets</label>
         <span className="muted">{visible.length} of {rows.length} recipes</span>
       </div>
       {ctx ? (
@@ -130,8 +141,9 @@ export function RecipeList({ recipes = allRecipes, items = allItems }: { recipes
                   {r.recipe.reagents.map((x) => <ItemIcon key={x.itemId} itemId={x.itemId} count={x.count} />)}
                 </td>
                 <td><Money c={r.sell} /></td>
-                <td data-testid="cost"><Money c={r.netCost} /></td>
+                <td data-testid="invest"><Money c={r.invest} /></td>
                 <td data-testid="profit"><Money c={r.result.profitPerCraft} signed /></td>
+                <td data-testid="roi"><RoiBadge roi={r.roi} /></td>
                 <td>{r.sold === null ? '—' : Math.round(r.sold).toLocaleString()}</td>
                 <td data-testid="skill" className={r.recipe.skill === null ? 'muted' : undefined}
                   title={r.recipe.skill === null ? 'Trainer recipe: showing the level it turns yellow' : undefined}>
@@ -161,4 +173,11 @@ function SortHeader({ col, sort, onClick }: {
       </button>
     </th>
   );
+}
+
+function RoiBadge({ roi }: { roi: number | null }) {
+  if (roi === null) return <span className="money unknown">—</span>;
+  const band = roi < 0 ? 'roi-neg' : roi >= 0.3 ? 'roi-high' : roi >= 0.1 ? 'roi-mid' : 'roi-low';
+  const pct = Math.sign(roi) * Math.round(Math.abs(roi) * 100); // round half away from zero
+  return <span className={`roi ${band}`}>{pct}%</span>;
 }
