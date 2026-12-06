@@ -6,9 +6,14 @@ export interface Settings {
   ruleset: string;
   faction: Faction;
   basis: PriceBasis;
+  /** AH listing length; longer listings cost a larger deposit. */
+  listingHours: ListingHours;
 }
 
-export const DEFAULT_SETTINGS: Settings = { region: 'us', ruleset: 'normal', faction: 'alliance', basis: 'mkt' };
+export type ListingHours = 2 | 8 | 24;
+export const LISTING_HOURS: ListingHours[] = [2, 8, 24];
+
+export const DEFAULT_SETTINGS: Settings = { region: 'us', ruleset: 'normal', faction: 'alliance', basis: 'mkt', listingHours: 24 };
 
 const KEY = 'settings';
 const REGIONS: Region[] = ['us', 'eu'];
@@ -24,6 +29,7 @@ export function loadSettings(): Settings {
       ruleset: typeof raw.ruleset === 'string' && raw.ruleset ? raw.ruleset : DEFAULT_SETTINGS.ruleset,
       faction: FACTIONS.includes(raw.faction as Faction) ? raw.faction! : DEFAULT_SETTINGS.faction,
       basis: BASES.includes(raw.basis as PriceBasis) ? raw.basis! : DEFAULT_SETTINGS.basis,
+      listingHours: LISTING_HOURS.includes(raw.listingHours as ListingHours) ? raw.listingHours! : DEFAULT_SETTINGS.listingHours,
     };
   } catch {
     return DEFAULT_SETTINGS;

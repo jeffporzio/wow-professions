@@ -25,7 +25,7 @@ interface DataBlock {
 }
 
 /** A {{#data:…}} block; it may close on its own line or at the end of the last field. */
-const DATA_BLOCK = /\{\{#data:([^\n|]*)\n([\s\S]*?)\}\}[ \t]*(?=\n|$)/gi;
+const DATA_BLOCK = /\{\{#data:([^\n|]*)\n([\s\S]*?)\}\}[ \t]*(?=\n|$|\{\{)/gi;
 
 function dataBlocks(wikitext: string): DataBlock[] {
   return [...wikitext.matchAll(DATA_BLOCK)].map((m) => {
@@ -113,4 +113,16 @@ export function parseWikiSource(wikitext: string, itemId: number, title: string)
     return { kind: 'drop', text: `World drop${range}.`, url, forever: false };
   }
   return { kind: 'unknown', text: '', url, forever: false };
+}
+
+/** The item's vendor sell price in copper, preferring its Forever, then Classic, data block. */
+export function parseSellPrice(wikitext: string, itemId: number): number | null {
+  const found: { variant: string; price: number }[] = [];
+  for (const m of wikitext.matchAll(DATA_BLOCK)) {
+    if (Number(/\|itemid=(\d+)/.exec(m[2])?.[1]) !== itemId) continue;
+    const p = /\|sellprice=(\d+)/.exec(m[2]);
+    if (p) found.push({ variant: m[1].trim().toLowerCase(), price: Number(p[1]) });
+  }
+  const pick = found.find((f) => f.variant === '#forever') ?? found.find((f) => f.variant === '#classic') ?? found[0];
+  return pick ? pick.price : null;
 }

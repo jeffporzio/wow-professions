@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "fetch-recipes": "tsx scripts/fetch-recipes.ts",
-    "fetch-sources": "tsx scripts/fetch-sources.ts"
+    "fetch-sources": "tsx scripts/fetch-sources.ts",
+    "fetch-sell-prices": "tsx scripts/fetch-sell-prices.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

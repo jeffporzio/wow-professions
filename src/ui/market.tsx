@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { ahCutForFaction } from '../calc/calculate';
+import { ahCutForFaction, depositRateFor } from '../calc/calculate';
 import type { CalcContext } from '../calc/types';
-import { recipesByProduct, vendorPrices } from '../data/recipes';
+import { recipesByProduct, sellPrices, vendorPrices } from '../data/recipes';
 import { getSnapshotCached, loadCachedSnapshot } from '../prices/cache';
 import type { House, PriceSnapshot, PriceSource, Region } from '../prices/types';
 import { UmbralPriceSource } from '../prices/umbral';
@@ -38,6 +38,9 @@ export function buildCalcContext(snapshot: PriceSnapshot, house: House, settings
     vendorPrices,
     ahCut: ahCutForFaction(house.faction),
     thinThreshold: THIN_THRESHOLD,
+    sellPrices,
+    depositRate: depositRateFor(house.faction, settings.listingHours),
+    listingHours: settings.listingHours,
   };
 }
 

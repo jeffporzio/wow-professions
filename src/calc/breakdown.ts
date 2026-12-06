@@ -35,7 +35,9 @@ export interface Segment {
 }
 
 export type Breakdown =
-  | { ok: true; root: BreakdownNode; net: number; materials: number; craftingAdded: number; cut: number; segments: Segment[] }
+  | { ok: true; root: BreakdownNode; net: number; materials: number; craftingAdded: number; cut: number;
+      /** Expected deposit lost to expired listings, already taken off net. */
+      deposit: number; segments: Segment[] }
   | { ok: false; missing: number[] };
 
 interface Acc {
@@ -43,6 +45,8 @@ interface Acc {
   missing: Set<number>;
   /** Net value of leftover intermediates, at the same price their step uses. */
   leftover: number;
+  /** Net value per leftover unit by item, as the calculation sold it (AH or vendor). */
+  leftoverUnit: Map<number, number>;
 }
 
 function kindOf(line: ReagentLine, items: Record<number, ItemInfo>): LeafKind {
@@ -86,10 +90,11 @@ function node(line: ReagentLine, ctx: CalcContext, items: Record<number, ItemInf
   const netPrice = line.unitPrice * (1 - ctx.ahCut);
   // Owned units follow the line's Tax box, like any material you could sell instead.
   creditMaterial(acc, kind === 'vendor' ? 'material' : kind, line.owned, 0, line.unitPrice * factor);
-  const added = netPrice * (line.bought + line.sub.leftover) - childValue;
+  const leftoverValue = (acc.leftoverUnit.get(line.itemId) ?? netPrice) * line.sub.leftover;
+  const added = netPrice * line.bought + leftoverValue - childValue;
   const ownedValue = line.unitPrice * factor * line.owned;
   acc.sums.crafting += added;
-  acc.leftover += netPrice * line.sub.leftover;
+  acc.leftover += leftoverValue;
   return {
     itemId: line.itemId, kind: 'crafted', qty: line.needed,
     // What the parent sees: the units it uses. The leftover's value stays in this step.
@@ -103,6 +108,9 @@ export function breakdown(result: CalcResult, ctx: CalcContext, items: Record<nu
     sums: { herbGathered: 0, herbBought: 0, material: 0, vendor: 0, crafting: 0 },
     missing: new Set(),
     leftover: 0,
+    leftoverUnit: new Map(
+      result.outputs.filter((o) => o.kind === 'leftover' && o.produced > 0).map((o) => [o.itemId, (o.total ?? 0) / o.produced]),
+    ),
   };
   const product = result.outputs[0];
   if (product.total === null) acc.missing.add(product.itemId);
@@ -115,9 +123,9 @@ export function breakdown(result: CalcResult, ctx: CalcContext, items: Record<nu
 
   // Leftovers are valued at their step's price so materials + crafting === net exactly.
   const net = productNet + acc.leftover;
-  const gross = result.outputs.reduce((a, o) => a + (o.unitPrice ?? 0) * o.produced, 0);
-  const keepGross = product.keep ? (product.unitPrice ?? 0) * product.produced : 0;
-  const cut = Math.round((gross - keepGross) * ctx.ahCut);
+  const onAh = result.outputs.filter((o) => o.soldTo === 'ah');
+  const cut = Math.round(onAh.reduce((a, o) => a + (o.unitPrice ?? 0) * o.produced, 0) * ctx.ahCut);
+  const deposit = onAh.reduce((a, o) => a + o.deposit, 0);
   const materials = acc.sums.herbGathered + acc.sums.herbBought + acc.sums.material + acc.sums.vendor;
   const craftingAdded = acc.sums.crafting;
   const segments = (Object.keys(acc.sums) as SegmentKey[])
@@ -130,6 +138,6 @@ export function breakdown(result: CalcResult, ctx: CalcContext, items: Record<nu
       itemId: product.itemId, kind: 'product', qty: product.produced, value: net, added: finalAdded,
       leafKind: null, gathered: 0, noMarketPrice: false, children,
     },
-    net, materials, craftingAdded, cut, segments,
+    net, materials, craftingAdded, cut, deposit, segments,
   };
 }

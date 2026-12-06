@@ -21,3 +21,10 @@ export function isHerb(itemId: number, itemTable: Record<number, ItemInfo> = ite
   const i = itemTable[itemId];
   return !!i && i.cls === 7 && i.sub === 9;
 }
+
+import sellPricesJson from './sell-prices.json';
+
+/** What a vendor pays for each crafted item (copper), from warcraft.wiki.gg. */
+export const sellPrices: Record<number, number> = Object.fromEntries(
+  Object.entries(sellPricesJson as Record<string, number>).map(([k, v]) => [Number(k), v]),
+);

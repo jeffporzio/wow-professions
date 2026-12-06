@@ -30,9 +30,13 @@ export function recipe(id: number, product: number, qty: number, reagents: [numb
   };
 }
 
-export function context(recipes: Recipe[], s: PriceSnapshot, vendor: Record<number, number> = {}): CalcContext {
+export function context(
+  recipes: Recipe[], s: PriceSnapshot, vendor: Record<number, number> = {}, extra: Partial<CalcContext> = {},
+): CalcContext {
   return {
     recipesByProduct: new Map(recipes.map((r) => [r.product, r])),
     snapshot: s, basis: 'mkt', vendorPrices: vendor, ahCut: 0.05, thinThreshold: 20,
+    sellPrices: {}, depositRate: 0, listingHours: 24,
+    ...extra,
   };
 }

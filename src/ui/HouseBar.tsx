@@ -1,4 +1,5 @@
 import type { Faction, PriceBasis, Region } from '../prices/types';
+import { LISTING_HOURS, type ListingHours } from '../settings/settings';
 import { useMarket } from './market';
 import { SnapshotAge } from './SnapshotAge';
 
@@ -30,6 +31,13 @@ export function HouseBar() {
           <select aria-label="Price basis" value={settings.basis}
             onChange={(e) => setSettings({ ...settings, basis: e.target.value as PriceBasis })}>
             {(Object.keys(BASIS_LABEL) as PriceBasis[]).map((b) => <option key={b} value={b}>{BASIS_LABEL[b]}</option>)}
+          </select>
+        </label>
+        <label title="Longer listings cost a larger AH deposit, lost each time a listing expires">
+          Listing{' '}
+          <select aria-label="Listing length" value={settings.listingHours}
+            onChange={(e) => setSettings({ ...settings, listingHours: Number(e.target.value) as ListingHours })}>
+            {LISTING_HOURS.map((h) => <option key={h} value={h}>{h}h</option>)}
           </select>
         </label>
       </div>

@@ -32,6 +32,9 @@ export function ShareBar({ b, ahCut }: { b: Extract<Breakdown, { ok: true }>; ah
             Crafting loses {formatCopper(Math.round(-b.craftingAdded))}: selling the materials raw pays more
           </span>
         )}
+        {b.deposit > 0 && (
+          <span className="muted"> · expected deposit loss: −{formatCopper(b.deposit)}</span>
+        )}
         {b.cut > 0 && (
           <span className="muted"> · after {Math.round(ahCut * 100)}% AH cut: −{formatCopper(b.cut)}</span>
         )}

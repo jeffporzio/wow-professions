@@ -1,4 +1,4 @@
-import { parseWikiSource } from './wikiSource';
+import { parseSellPrice, parseWikiSource } from './wikiSource';
 
 const titans = `{{#data:itemtip
 |name=Recipe: Flask of the Titans
@@ -148,4 +148,33 @@ test('vendor list after a blank line', () => {
   expect(parseWikiSource(w, 5642, 'Recipe: Free Action Potion').text).toBe(
     "Recipe: Free Action Potion can be purchased for 18s in limited quantity from the following: Ulthir in Darnassus; Kor'geld in Orgrimmar",
   );
+});
+
+test('vendor sell price from the data block for this item id', () => {
+  const w = `{{#data:Itemtip
+|itemid=99
+|sellprice=1
+}}
+{{#data:#Classic
+|itemid=13510
+|sellprice=1000
+|mats=x}}`;
+  expect(parseSellPrice(w, 13510)).toBe(1000);
+  expect(parseSellPrice(w, 99)).toBe(1);
+  expect(parseSellPrice(w, 5)).toBeNull();
+});
+
+test('sell price prefers the Forever block, then Classic', () => {
+  const w = `{{#data:Itemtip
+|itemid=7
+|sellprice=900
+}}{{#data:#Classic
+|itemid=7
+|sellprice=50
+}}{{#data:#Forever
+|itemid=7
+|sellprice=60
+}}`;
+  expect(parseSellPrice(w, 7)).toBe(60);
+  expect(parseSellPrice(w.replace(/\{\{#data:#Forever[\s\S]*$/, ''), 7)).toBe(50);
 });

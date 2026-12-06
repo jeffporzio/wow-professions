@@ -122,3 +122,29 @@ test('owned intermediate follows its Tax box', () => {
   expect(seg(b, 'material')).toBeCloseTo(800);
   identity(b);
 });
+
+test('deposit loss comes off net; cut only when sold on the AH', () => {
+  const dctx = context([fx], snap({ 1: rec(1000, 500), 2: rec(500, 5), 100: rec(5000, 300, { soldPerDay: 100 }) }), { 3: 40 },
+    { sellPrices: { 100: 1000 }, depositRate: 0.6 });
+  const b = ok(breakdown(calculate(fx, {}, dctx), dctx, items));
+  expect(b.deposit).toBe(1200); // 3 days on 24h listings: 2 expiries × 600c
+  expect(b.net).toBe(4750 - 1200);
+  expect(b.cut).toBe(250);
+  identity(b);
+});
+
+test('sold to vendor: no cut, net is the vendor price', () => {
+  const vctx = context([fx], snap({ 1: rec(1000, 500), 2: rec(500, 5) }), { 3: 40 }, { sellPrices: { 100: 4000 } });
+  const b = ok(breakdown(calculate(fx, {}, vctx), vctx, items));
+  expect(b.net).toBe(4000);
+  expect(b.cut).toBe(0);
+  identity(b);
+});
+
+test('leftover sold to a vendor is valued at the vendor price', () => {
+  const lctx = context([parent, sub], snap({ 50: rec(400), 60: rec(100), 200: rec(3000) }), {}, { sellPrices: { 50: 390 } });
+  const b = ok(breakdown(calculate(parent, { reagents: { 50: { craft: true } } }, lctx), lctx, items));
+  // 3 needed, 2 per craft → 1 leftover, vendor 390 beats 400 × 0.95 = 380
+  expect(b.net).toBe(Math.round(3000 * 0.95) + 390);
+  identity(b);
+});

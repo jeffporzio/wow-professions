@@ -84,11 +84,11 @@ test('invest is what one craft costs to buy; profit includes leftover sales', ()
 test('ROI = profit ÷ invest, sortable, null last', async () => {
   view();
   await userEvent.click(screen.getByRole('button', { name: /^roi/i }));
-  // Fire Oil 470/100, Profitable 710/240, Losing −525/1000, Unlisted —
+  // Fire Oil 470/100, Profitable 710/240, Losing −400/1000 (sold to vendor for 6s), Unlisted —
   expect(names()).toEqual(['Fire Oil Test', 'Profitable Potion', 'Losing Potion', 'Unlisted Potion']);
   const row = (n: string) => screen.getAllByTestId('recipe-row').find((r) => r.textContent!.includes(n))!;
   expect(within(row('Profitable Potion')).getByTestId('roi')).toHaveTextContent('296%');
-  expect(within(row('Losing Potion')).getByTestId('roi')).toHaveTextContent('-53%');
+  expect(within(row('Losing Potion')).getByTestId('roi')).toHaveTextContent('-40%');
   expect(within(row('Unlisted Potion')).getByTestId('roi')).toHaveTextContent('—');
 });
 
@@ -205,4 +205,13 @@ test('source filter', async () => {
   expect(names()).toEqual(['Profitable Potion', 'Fire Oil Test']);
   await userEvent.selectOptions(screen.getByLabelText('Source'), 'ah');
   expect(names()).toEqual(['Unlisted Potion']);
+});
+
+test('vendor column, highlighted when the vendor pays more', () => {
+  view();
+  const row = screen.getAllByTestId('recipe-row').find((r) => r.textContent!.includes('Losing Potion'))!;
+  const v = within(row).getByTestId('vendor');
+  expect(v).toHaveTextContent('6s');
+  expect(v).toHaveClass('best');
+  expect(within(row).getByTestId('profit')).toHaveTextContent('-4s');
 });

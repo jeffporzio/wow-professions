@@ -14,6 +14,16 @@ export function ahCutForFaction(faction: Faction): number {
   return faction === 'neutral' ? 0.15 : 0.05;
 }
 
+/**
+ * AH deposit per listing as a share of the item's vendor sell price, using the Classic
+ * rules (Forever's own numbers aren't published): 5% / 20% / 60% for 2h / 8h / 24h at a
+ * faction house, five times that at the neutral house. Refunded when the item sells.
+ */
+export function depositRateFor(faction: Faction, hours: 2 | 8 | 24): number {
+  const base = hours === 2 ? 0.05 : hours === 8 ? 0.2 : 0.6;
+  return faction === 'neutral' ? base * 5 : base;
+}
+
 function wholeAtLeast(n: number | undefined, min: number, fallback: number): number {
   if (n === undefined || !Number.isFinite(n)) return fallback;
   return Math.max(min, Math.floor(n));
@@ -47,6 +57,35 @@ function sumOrNull(values: (number | null)[]): number | null {
 }
 
 const MAX_DEPTH = 4;
+const MAX_RELISTS = 20;
+
+/**
+ * Listings expected to expire before one sells. With D days of supply on the market and
+ * L-day listings, a listing sells within its window about L/D of the time, so it takes
+ * D/L listings on average: D/L − 1 of them expire and lose their deposit.
+ */
+export function expectedExpiries(itemId: number, ctx: CalcContext): number {
+  const r = ctx.snapshot.prices.get(itemId);
+  if (!r || !r.soldPerDay || r.soldPerDay <= 0) return 0;
+  const days = r.qty / r.soldPerDay;
+  return Math.min(MAX_RELISTS, Math.max(0, days / (ctx.listingHours / 24) - 1));
+}
+
+/** Value `units` of an output at the better of the AH (after cut and expected deposit) and a vendor. */
+function sale(itemId: number, units: number, unitPrice: number | null, keep: boolean, ctx: CalcContext):
+  Pick<OutputLine, 'vendorPrice' | 'soldTo' | 'deposit' | 'total'> {
+  const vendorPrice = ctx.sellPrices[itemId] ?? null;
+  if (keep) {
+    const best = unitPrice === null ? vendorPrice : Math.max(unitPrice, vendorPrice ?? 0);
+    return { vendorPrice, soldTo: best === null ? null : 'keep', deposit: 0, total: best === null ? null : Math.round(units * best) };
+  }
+  const depositPer = vendorPrice === null ? 0 : vendorPrice * ctx.depositRate * expectedExpiries(itemId, ctx);
+  const ahNet = unitPrice === null ? null : unitPrice * (1 - ctx.ahCut) - depositPer;
+  if (vendorPrice !== null && (ahNet === null || vendorPrice > ahNet))
+    return { vendorPrice, soldTo: 'vendor', deposit: 0, total: Math.round(units * vendorPrice) };
+  if (ahNet === null) return { vendorPrice, soldTo: null, deposit: 0, total: null };
+  return { vendorPrice, soldTo: 'ah', deposit: Math.round(units * depositPer), total: Math.round(units * ahNet) };
+}
 
 function reagentLines(
   recipe: Recipe,
@@ -83,10 +122,13 @@ function reagentLines(
     const lines = reagentLines(subRecipe, subCrafts, overrides, ctx, new Set([...ancestors, itemId]), nested);
     const leftover = subCrafts * subRecipe.qty - bought;
     const leftoverPrice = ahPrice(itemId, ctx);
+    const leftoverSale = sale(itemId, leftover, leftoverPrice, false, ctx);
     const leftoverLine: OutputLine = {
       itemId, kind: 'leftover', produced: leftover, unitPrice: leftoverPrice, keep: false,
       thin: isThin(itemId, ctx),
-      total: leftoverPrice === null ? 0 : Math.round(leftover * leftoverPrice * (1 - ctx.ahCut)),
+      ...leftoverSale,
+      // An unsellable leftover is simply worth nothing extra; it never blocks the result.
+      total: leftoverSale.total ?? 0,
     };
     const subTotal = sumOrNull(lines.map((l) => l.total));
     const credit = (leftover > 0 ? leftoverLine.total! : 0) + nested.reduce((a, l) => a + (l.total ?? 0), 0);
@@ -120,7 +162,7 @@ export function calculate(recipe: Recipe, o: RecipeOverrides, ctx: CalcContext):
       unitPrice: outPrice,
       keep,
       thin: customOut ? false : isThin(recipe.product, ctx),
-      total: outPrice === null ? null : Math.round(produced * outPrice * (keep ? 1 : 1 - ctx.ahCut)),
+      ...sale(recipe.product, produced, outPrice, keep, ctx),
     },
     ...leftovers,
   ];

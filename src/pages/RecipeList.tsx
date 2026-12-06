@@ -13,7 +13,7 @@ import { Money } from '../ui/Money';
 import { Page } from '../ui/Page';
 import { StepInput } from '../ui/StepInput';
 
-type SortKey = 'name' | 'sell' | 'invest' | 'profit' | 'roi' | 'sold' | 'listed' | 'days' | 'skill';
+type SortKey = 'name' | 'sell' | 'vendor' | 'invest' | 'profit' | 'roi' | 'sold' | 'listed' | 'days' | 'skill';
 
 interface Row {
   recipe: Recipe;
@@ -23,6 +23,10 @@ interface Row {
   /** Profit per craft ÷ invest. */
   roi: number | null;
   sell: number | null;
+  /** What a vendor pays for one product. */
+  vendor: number | null;
+  /** The vendor pays more than the AH would net. */
+  vendorBest: boolean;
   sold: number | null;
   /** Units of the product currently listed on this auction house. */
   listed: number | null;
@@ -74,6 +78,7 @@ export function parseBound(text: string, kind: FilterKind): number | null | unde
 const COLUMNS: { key: SortKey; label: string }[] = [
   { key: 'name', label: 'Recipe' },
   { key: 'sell', label: 'Sell' },
+  { key: 'vendor', label: 'Vendor' },
   { key: 'invest', label: 'Invest/craft' },
   { key: 'profit', label: 'Profit/craft' },
   { key: 'roi', label: 'ROI' },
@@ -87,6 +92,7 @@ function sortValue(r: Row, key: SortKey): number | string | null {
   switch (key) {
     case 'name': return r.recipe.name;
     case 'sell': return r.sell;
+    case 'vendor': return r.vendor;
     case 'invest': return r.invest;
     case 'roi': return r.roi;
     case 'profit': return r.result.profitPerCraft;
@@ -138,6 +144,8 @@ export function RecipeList({ recipes = allRecipes, items = allItems, sources = r
         invest,
         roi: invest && invest > 0 && result.profitPerCraft !== null ? result.profitPerCraft / invest : null,
         sell: product.unitPrice,
+        vendor: product.vendorPrice,
+        vendorBest: product.soldTo === 'vendor',
         sold,
         listed,
         days: listed !== null && sold !== null && sold > 0 ? listed / sold : null,
@@ -240,6 +248,10 @@ export function RecipeList({ recipes = allRecipes, items = allItems, sources = r
                   {r.recipe.reagents.map((x) => <ItemIcon key={x.itemId} itemId={x.itemId} count={x.count} />)}
                 </td>
                 <td><Money c={r.sell} /></td>
+                <td data-testid="vendor" className={r.vendorBest ? 'best' : undefined}
+                  title={r.vendorBest ? 'A vendor pays more than the AH after cut and deposit; profit uses the vendor price' : undefined}>
+                  <Money c={r.vendor} />
+                </td>
                 <td data-testid="invest"><Money c={r.invest} /></td>
                 <td data-testid="profit"><Money c={r.result.profitPerCraft} signed /></td>
                 <td data-testid="roi"><RoiBadge roi={r.roi} /></td>

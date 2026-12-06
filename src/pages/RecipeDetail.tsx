@@ -114,7 +114,11 @@ function Detail({ recipe, items, sources }: { recipe: Recipe; items: Record<numb
           </table>
           <table className="lines">
             <thead>
-              <tr><th className="left">Output</th><th>Qty</th><th>Price</th><th>Keep</th><th>Return</th></tr>
+              <tr>
+                <th className="left">Output</th><th>Qty</th><th>Price</th><th>Vendor</th><th>Keep</th>
+                <th title="Where it's worth more: the AH after the cut and expected deposit, or a vendor">Sell to</th>
+                <th title="Expected deposit lost to listings that expire before one sells">Deposit</th><th>Return</th>
+              </tr>
             </thead>
             <tbody>
               {result.outputs.map((l) => (
@@ -206,12 +210,17 @@ function OutputRow({ line, name, custom, setOutput }: {
           <Money c={line.unitPrice} />
         )}
       </td>
+      <td data-testid="vendor-price"><Money c={line.vendorPrice} /></td>
       <td>
         {product && (
           <input aria-label={`Keep ${name}`} type="checkbox" checked={line.keep}
             onChange={(e) => setOutput({ keep: e.target.checked })} />
         )}
       </td>
+      <td data-testid="sold-to" className={line.soldTo === 'vendor' ? 'best' : undefined}>
+        {line.soldTo === 'ah' ? 'AH' : line.soldTo === 'vendor' ? 'Vendor' : line.soldTo === 'keep' ? 'Keep' : '—'}
+      </td>
+      <td data-testid="deposit">{line.deposit > 0 ? <span className="money neg">−{formatCopper(line.deposit)}</span> : <span className="muted">—</span>}</td>
       <td><Money c={line.total} /></td>
     </tr>
   );

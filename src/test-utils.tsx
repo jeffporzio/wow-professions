@@ -46,7 +46,8 @@ export const fxPrices: Record<number, PriceRecord> = {
 };
 
 export function fxMarket(over: Partial<MarketState> = {}): MarketState {
-  const ctx = context(fxRecipes, snap(fxPrices), { 3372: 40 });
+  // Losing Potion fetches more from a vendor (6s) than on the AH (5s less cut).
+  const ctx = context(fxRecipes, snap(fxPrices), { 3372: 40 }, { sellPrices: { 101: 600 }, depositRate: 0.6 });
   return {
     settings: DEFAULT_SETTINGS,
     setSettings: () => {},

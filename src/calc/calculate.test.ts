@@ -1,4 +1,4 @@
-import { ahCutForFaction, calculate } from './calculate';
+import { ahCutForFaction, calculate, depositRateFor } from './calculate';
 import { context, rec, recipe, snap, without, withPrice } from './fixtures';
 
 const fx = recipe(1000, 100, 1, [[1, 2], [2, 1], [3, 1]]);
@@ -178,4 +178,71 @@ describe('sub-recipes', () => {
     expect(r.reagents[0].sub!.lines[0].craftable).toBe(false);
     expect(r.profit).toBeNull();
   });
+});
+
+describe('selling: vendor floor and AH deposit', () => {
+  // Product 100 sells for 50s on the AH; 300 listed, 100 sold a day.
+  const sell = (extra: Parameters<typeof context>[3], prices = { 1: rec(1000), 2: rec(500), 100: rec(5000, 300) }) =>
+    calculate(fx, {}, context([fx], snap(prices), { 3: 40 }, extra)).outputs[0];
+
+  test('AH sale beats a low vendor price: sold on AH', () => {
+    const o = sell({ sellPrices: { 100: 1000 } });
+    expect(o.soldTo).toBe('ah');
+    expect(o.vendorPrice).toBe(1000);
+    expect(o.total).toBe(4750);
+  });
+
+  test('vendor price above the AH net: sold to vendor, no cut', () => {
+    const o = sell({ sellPrices: { 100: 4900 } });
+    expect(o.soldTo).toBe('vendor');
+    expect(o.total).toBe(4900);
+  });
+
+  test('no AH price but a vendor price: profit uses the vendor price', () => {
+    const r = calculate(fx, {}, context([fx], snap({ 1: rec(1000), 2: rec(500) }), { 3: 40 }, { sellPrices: { 100: 300 } }));
+    expect(r.outputs[0].soldTo).toBe('vendor');
+    expect(r.ret).toBe(300);
+    expect(r.profit).toBe(300 - 2540);
+  });
+
+  test('expected deposit loss: relists = days to sell ÷ listing days − 1', () => {
+    // 300 listed ÷ 30 a day = 10 days; 24h listings → 9 expected expiries.
+    // Deposit per listing 60% of the 1000c vendor price = 600c → 5400c lost per unit.
+    const o = sell({ sellPrices: { 100: 1000 }, depositRate: 0.6, listingHours: 24 },
+      { 1: rec(1000), 2: rec(500), 100: rec(10000, 300, { soldPerDay: 30 }) });
+    expect(o.deposit).toBe(5400);
+    expect(o.soldTo).toBe('ah');
+    expect(o.total).toBe(9500 - 5400);
+  });
+
+  test('fast sellers lose no deposit', () => {
+    const o = sell({ sellPrices: { 100: 1000 }, depositRate: 0.6 }); // 300 listed, 100/day = 3 days < … still relists
+    // 3 days on 24h listings = 2 expiries.
+    expect(o.deposit).toBe(1200);
+    const fast = sell({ sellPrices: { 100: 1000 }, depositRate: 0.6 },
+      { 1: rec(1000), 2: rec(500), 100: rec(5000, 50, { soldPerDay: 100 }) });
+    expect(fast.deposit).toBe(0);
+  });
+
+  test('deposit loss can make the vendor the better choice', () => {
+    const o = sell({ sellPrices: { 100: 2000 }, depositRate: 0.6 },
+      { 1: rec(1000), 2: rec(500), 100: rec(5000, 300, { soldPerDay: 30 }) });
+    // AH: 4750 − 9 × 1200 < 2000 → vendor
+    expect(o.soldTo).toBe('vendor');
+    expect(o.deposit).toBe(0);
+    expect(o.total).toBe(2000);
+  });
+
+  test('keep values at the higher of AH and vendor price, no cut or deposit', () => {
+    const r = calculate(fx, { output: { keep: true } }, context([fx], snap({ 1: rec(1000), 2: rec(500), 100: rec(5000, 300) }), { 3: 40 }, { sellPrices: { 100: 6000 }, depositRate: 0.6 }));
+    expect(r.outputs[0].soldTo).toBe('keep');
+    expect(r.outputs[0].total).toBe(6000);
+  });
+});
+
+test('deposit rate: Classic shares of vendor price per listing, 5× at neutral', () => {
+  expect(depositRateFor('alliance', 2)).toBe(0.05);
+  expect(depositRateFor('horde', 8)).toBe(0.2);
+  expect(depositRateFor('alliance', 24)).toBe(0.6);
+  expect(depositRateFor('neutral', 2)).toBeCloseTo(0.25);
 });

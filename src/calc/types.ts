@@ -21,6 +21,11 @@ export interface CalcContext {
   vendorPrices: Record<number, number>;
   ahCut: number;
   thinThreshold: number;
+  /** What a vendor pays for each item (copper). Floor for outputs; basis of the AH deposit. */
+  sellPrices: Record<number, number>;
+  /** AH deposit per listing as a share of the vendor sell price (duration and house included). */
+  depositRate: number;
+  listingHours: number;
 }
 
 export type PriceSourceKind = 'custom' | 'vendor' | 'ah' | 'none';
@@ -55,6 +60,12 @@ export interface OutputLine {
   unitPrice: number | null;
   keep: boolean;
   thin: boolean;
+  /** What a vendor pays per unit; null when unknown. */
+  vendorPrice: number | null;
+  /** Where the line is valued: the better of the AH (after cut and deposit) and a vendor. */
+  soldTo: 'ah' | 'vendor' | 'keep' | null;
+  /** Expected deposit lost to expired listings for the whole line (AH only). */
+  deposit: number;
   total: number | null;
 }
 

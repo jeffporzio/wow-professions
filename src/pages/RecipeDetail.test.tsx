@@ -1,7 +1,8 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { loadOverrides } from '../overrides/overrides';
-import { fxItems, fxMarket, fxRecipes, fxSources, renderWithMarket } from '../test-utils';
+import { context, snap } from '../calc/fixtures';
+import { fxItems, fxMarket, fxPrices, fxRecipes, fxSources, renderWithMarket } from '../test-utils';
 import { RecipeDetail } from './RecipeDetail';
 
 const oilFlask = { ...fxRecipes[0], id: 5, name: 'Oil Flask', product: 100, reagents: [{ itemId: 103, count: 1 }] };
@@ -145,7 +146,7 @@ describe('value breakdown', () => {
 
   test('crafting loss shows red step and loss note, no negative segment', () => {
     view(2);
-    expect(screen.getByText(/crafting loses 4s 75c/i)).toBeInTheDocument();
+    expect(screen.getByText(/crafting loses 3s 50c/i)).toBeInTheDocument();
     expect(screen.queryByTestId('segment-crafting')).toBeNull();
     expect(within(tree('Losing Potion')).getByTestId('added').querySelector('.neg')).not.toBeNull();
   });
@@ -199,5 +200,25 @@ describe('how to learn', () => {
     expect(box).toHaveTextContent('Forever');
     expect(box).not.toHaveTextContent('Classic source');
     expect(box).toHaveTextContent('Recipe: Unlisted Potion on this AH: 3 listed at 2g 50s');
+  });
+});
+
+describe('selling', () => {
+  test('vendor beats the AH: output sold to vendor at its price', () => {
+    view(2);
+    const out = screen.getByTestId('output-Losing Potion');
+    expect(within(out).getByTestId('vendor-price')).toHaveTextContent('6s');
+    expect(within(out).getByTestId('sold-to')).toHaveTextContent('Vendor');
+    expect(screen.getByTestId('total-return')).toHaveTextContent('6s');
+  });
+
+  test('expected deposit loss shown on the output and in totals', () => {
+    // 300 listed, 50 sold a day = 6 days on 24h listings → 5 expiries × 60% of 20c = 60c
+    const ctx = context(fxRecipes, snap(fxPrices), { 3372: 40 }, { sellPrices: { 100: 20 }, depositRate: 0.6 });
+    view(1, fxMarket({ ctx }));
+    const out = screen.getByTestId('output-Profitable Potion');
+    expect(within(out).getByTestId('sold-to')).toHaveTextContent('AH');
+    expect(within(out).getByTestId('deposit')).toHaveTextContent('60c');
+    expect(screen.getByTestId('total-return')).toHaveTextContent('8s 90c');
   });
 });
