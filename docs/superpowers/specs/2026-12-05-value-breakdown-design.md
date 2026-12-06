@@ -10,7 +10,8 @@ model is BDOlytics' recipe page, with its ingredient tree beside the recipe.
 ## Goals
 
 - On the recipe detail page, a **share bar** across the top: Herbs (gathered),
-  Herbs (bought), Other materials, Vendor items, Crafting, AH cut, as % of the sale.
+  Herbs (bought), Other materials, Vendor items, Crafting, as % of what the sale nets
+  you, with a headline "Crafting adds X" (profession value over selling the materials raw).
 - An **ingredient tree** panel (right of the tables, BDOlytics-style): one node per
   item in the recipe, nested like the recipe's sub-crafts. Each node shows its
   market value, and for crafted nodes the value that step adds and its % of the
@@ -30,29 +31,38 @@ model is BDOlytics' recipe page, with its ingredient tree beside the recipe.
 
 ## The attribution model (builder: implement exactly)
 
-Market-value attribution for the current number of crafts, independent of the Tax
-toggles (which are about the user's own accounting, not where value comes from).
+The framing is the user's cooking example: **what the materials are worth if you just
+sold them** (opportunity cost) versus **what the profession adds** on top. A recipe
+can be profitable only because its materials are valuable; this separates that from
+value the craft itself creates.
+
+Everything is valued **net**, i.e. what it would actually put in your pocket, using
+the same rules as the money model:
 
 - **Leaf** = a reagent that is bought or owned, not crafted. Value = unit price
-  (custom > vendor > AH, as in the money model) × needed.
-- **Crafted node** = a reagent being crafted (sub-recipe). Market value = its AH price
-  (or custom) × the units its sub-crafts produce (needed + leftover). **Step value
-  added** = market value − sum of its children's values.
-- **Final step** value added = product sale value − sum of top-level node values,
-  where top-level crafted nodes count at price × needed (the leftover belongs to the
-  intermediate step).
-- **Gross total G** = product sale value (unit price × produced) + leftover units ×
-  price. **AH cut** = G × cut, except Keep removes the product's part. The final
-  step's value added is shown **after** the cut (sale value − cut − inputs), so:
-  `cut + Σ step value added + Σ leaf values = G` always holds. Shares are % of G.
+  (custom > vendor > AH) × needed × (1 − cut) when the line's Tax box is on (the
+  default); × 1 when Tax is off or for vendor items (vendor items can't be resold, so
+  their value is their cost).
+- **Crafted node** = a reagent being crafted. Net market value = its AH (or custom)
+  price × the units its sub-crafts produce (needed + leftover) × (1 − cut). **Step
+  value added** = net market value − sum of its children's values.
+- **Final step** value added = net product value (sale × (1 − cut), or full sale with
+  Keep) − sum of top-level node values, where top-level crafted nodes count at net
+  price × needed (the leftover belongs to the intermediate step).
+- **Identity:** `Σ leaf values + Σ step value added = net revenue N` (net product
+  value + net leftover value). Shares are % of N. The AH cut is shown as a note next to
+  the bar ("after 15% AH cut: −30s"), not as a segment.
+- **Headline:** "Crafting adds X (Y%)" = Σ step value added: the gold the profession
+  makes over selling the materials raw. "Materials" = Σ leaf values.
 - **Categories** for the bar: leaf with item class Herb (Umbral `cls 7 / sub 9`) →
   Herbs; owned units → "gathered", bought units → "bought" (a leaf can split across
   both). Vendor-priced leaf → Vendor items. Any other leaf → Other materials. All
   step value added → Crafting (the tree shows it per step).
-- **Negative steps** (a crafting step that loses value): shown in red in the tree;
-  the bar draws only positive segments and adds a note "Crafting loses Xg".
-- **Intermediate with no AH price:** its market value can't be known, so its step
-  adds 0 and its value equals its inputs (the tree marks it "no market price").
+- **Negative steps** (crafting worth less than selling the inputs): red in the tree;
+  the bar draws only positive segments and shows "Crafting loses Xg — selling the
+  materials raw pays more".
+- **Intermediate with no AH price:** its step adds 0 and its value equals its inputs
+  (tree marks it "no market price").
 - **Any unpriced leaf or product:** no breakdown; show "Breakdown needs prices for: …".
 
 ## Data change
@@ -64,7 +74,7 @@ toggles (which are about the user's own accounting, not where value comes from).
 ## UI
 
 ```
-[■■■■■■ Herbs 39% ■■ Vendor 3% ■■■■■ Crafting 43% ■ AH cut 15%]   per craft: 1g 99s
+[■■■■■■■ Herbs 46% ■ Vendor 3% ■■■■■■■ Crafting 51% ]  Crafting adds 86s · after 15% AH cut
 ┌ reagent / output tables (existing) ┐  ┌ Ingredient tree ───────────────────────┐
 │                                    │  │ Greater Fire Prot. Potion  +66s  33%    │
 │                                    │  │ ├ Elemental Fire  1g 13s   +18s   9%    │
