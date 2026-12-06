@@ -1,0 +1,18 @@
+import rawRecipes from './alchemy-recipes.json';
+import rawItems from './items.json';
+import rawVendor from './vendor-prices.json';
+import type { ItemInfo, Recipe } from './types';
+
+export const recipes: Recipe[] = rawRecipes as Recipe[];
+
+export const recipesByProduct: Map<number, Recipe> = new Map();
+for (const r of recipes) if (!recipesByProduct.has(r.product)) recipesByProduct.set(r.product, r);
+
+export const items: Record<number, ItemInfo> = rawItems as Record<string, ItemInfo>;
+
+/** NPC vendor buy prices in copper, by item id. */
+export const vendorPrices: Record<number, number> = rawVendor as Record<string, number>;
+
+export function iconUrl(icon: string): string {
+  return `https://wow.zamimg.com/images/wow/icons/medium/${icon}.jpg`;
+}

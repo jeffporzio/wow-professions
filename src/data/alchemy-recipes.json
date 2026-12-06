@@ -1,0 +1,4418 @@
+[
+  {
+    "id": 17632,
+    "name": "Alchemist's Stone",
+    "product": 13503,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 7078,
+        "count": 8
+      },
+      {
+        "itemId": 7076,
+        "count": 8
+      },
+      {
+        "itemId": 7082,
+        "count": 8
+      },
+      {
+        "itemId": 7080,
+        "count": 8
+      },
+      {
+        "itemId": 12803,
+        "count": 8
+      },
+      {
+        "itemId": 9262,
+        "count": 2
+      },
+      {
+        "itemId": 13468,
+        "count": 4
+      }
+    ],
+    "skill": 275,
+    "yellow": 315,
+    "grey": 330
+  },
+  {
+    "id": 1263078,
+    "name": "Alchemy Laboratory",
+    "product": 279990,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 273125,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      },
+      {
+        "itemId": 13463,
+        "count": 2
+      }
+    ],
+    "skill": 300,
+    "yellow": 300,
+    "grey": 300
+  },
+  {
+    "id": 11461,
+    "name": "Arcane Elixir",
+    "product": 9155,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8839,
+        "count": 1
+      },
+      {
+        "itemId": 3821,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 250,
+    "grey": 290
+  },
+  {
+    "id": 7836,
+    "name": "Blackmouth Oil",
+    "product": 6370,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 6358,
+        "count": 2
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 80,
+    "grey": 100
+  },
+  {
+    "id": 12609,
+    "name": "Catseye Draught",
+    "product": 10592,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3821,
+        "count": 1
+      },
+      {
+        "itemId": 3818,
+        "count": 1
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 220,
+    "grey": 260
+  },
+  {
+    "id": 1251749,
+    "name": "Caustic Smog Potion",
+    "product": 250951,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8845,
+        "count": 2
+      },
+      {
+        "itemId": 3369,
+        "count": 2
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 265,
+    "yellow": 270,
+    "grey": 275
+  },
+  {
+    "id": 1249630,
+    "name": "Cerulean Dye",
+    "product": 249409,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 249399,
+        "count": 2
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 50,
+    "grey": 90
+  },
+  {
+    "id": 1250781,
+    "name": "Cleric's Elixir",
+    "product": 250332,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3819,
+        "count": 2
+      },
+      {
+        "itemId": 4625,
+        "count": 2
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 145,
+    "yellow": 150,
+    "grey": 155
+  },
+  {
+    "id": 1244646,
+    "name": "Discolored Healing Potion",
+    "product": 247240,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3372,
+        "count": 1
+      },
+      {
+        "itemId": 2453,
+        "count": 1
+      },
+      {
+        "itemId": 730,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 135,
+    "grey": 175
+  },
+  {
+    "id": 1244421,
+    "name": "Distilled Firewater",
+    "product": 246948,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3819,
+        "count": 4
+      },
+      {
+        "itemId": 8846,
+        "count": 2
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 250,
+    "yellow": 260,
+    "grey": 270
+  },
+  {
+    "id": 1251751,
+    "name": "Dragonfire Potion",
+    "product": 250953,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 13465,
+        "count": 2
+      },
+      {
+        "itemId": 4625,
+        "count": 2
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 245,
+    "yellow": 250,
+    "grey": 255
+  },
+  {
+    "id": 11478,
+    "name": "Draught of Detect Demon",
+    "product": 9233,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8846,
+        "count": 2
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 265,
+    "grey": 305
+  },
+  {
+    "id": 3453,
+    "name": "Draught of Detect Lesser Invisibility",
+    "product": 3828,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3358,
+        "count": 1
+      },
+      {
+        "itemId": 3818,
+        "count": 1
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 195,
+    "yellow": 215,
+    "grey": 255
+  },
+  {
+    "id": 11460,
+    "name": "Draught of Detect Undead",
+    "product": 9154,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8836,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 245,
+    "grey": 285
+  },
+  {
+    "id": 11468,
+    "name": "Draught of Dream Vision",
+    "product": 9197,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8831,
+        "count": 3
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 240,
+    "yellow": 255,
+    "grey": 295
+  },
+  {
+    "id": 22808,
+    "name": "Draught of Greater Water Breathing",
+    "product": 18294,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 7972,
+        "count": 1
+      },
+      {
+        "itemId": 8831,
+        "count": 2
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 230,
+    "grey": 270
+  },
+  {
+    "id": 2365,
+    "name": "Draught of Tongues",
+    "product": 2460,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 2449,
+        "count": 2
+      },
+      {
+        "itemId": 785,
+        "count": 2
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": 70,
+    "yellow": 100,
+    "grey": 140
+  },
+  {
+    "id": 7179,
+    "name": "Draught of Water Breathing",
+    "product": 5996,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3820,
+        "count": 1
+      },
+      {
+        "itemId": 6370,
+        "count": 2
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 120,
+    "grey": 160
+  },
+  {
+    "id": 11447,
+    "name": "Draught of Water Walking",
+    "product": 8827,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 6370,
+        "count": 1
+      },
+      {
+        "itemId": 3357,
+        "count": 1
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 180,
+    "yellow": 190,
+    "grey": 230
+  },
+  {
+    "id": 15833,
+    "name": "Dreamless Sleep Potion",
+    "product": 12190,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8831,
+        "count": 3
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 245,
+    "grey": 285
+  },
+  {
+    "id": 11449,
+    "name": "Elixir of Agility",
+    "product": 8949,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3820,
+        "count": 1
+      },
+      {
+        "itemId": 3821,
+        "count": 1
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 205,
+    "grey": 245
+  },
+  {
+    "id": 1213571,
+    "name": "Elixir of Alacrity",
+    "product": 233977,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 13463,
+        "count": 2
+      },
+      {
+        "itemId": 234012,
+        "count": 2
+      },
+      {
+        "itemId": 234011,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 300,
+    "yellow": 315,
+    "grey": 330
+  },
+  {
+    "id": 17557,
+    "name": "Elixir of Brute Force",
+    "product": 13453,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8846,
+        "count": 2
+      },
+      {
+        "itemId": 13466,
+        "count": 2
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 275,
+    "yellow": 290,
+    "grey": 330
+  },
+  {
+    "id": 426607,
+    "name": "Elixir of Coalesced Regret",
+    "product": 210708,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3820,
+        "count": 5
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      },
+      {
+        "itemId": 3369,
+        "count": 5
+      },
+      {
+        "itemId": 11083,
+        "count": 1
+      }
+    ],
+    "skill": 90,
+    "yellow": 90,
+    "grey": 110
+  },
+  {
+    "id": 1250777,
+    "name": "Elixir of Cunning",
+    "product": 250328,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 13463,
+        "count": 3
+      },
+      {
+        "itemId": 8846,
+        "count": 2
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 275,
+    "yellow": 280,
+    "grey": 285
+  },
+  {
+    "id": 11450,
+    "name": "Elixir of Defense",
+    "product": 8951,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3355,
+        "count": 1
+      },
+      {
+        "itemId": 3821,
+        "count": 1
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 215,
+    "grey": 255
+  },
+  {
+    "id": 1250799,
+    "name": "Elixir of Ferocity",
+    "product": 250350,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8846,
+        "count": 3
+      },
+      {
+        "itemId": 8845,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 275,
+    "yellow": 280,
+    "grey": 285
+  },
+  {
+    "id": 7845,
+    "name": "Elixir of Fire Power",
+    "product": 6373,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 6371,
+        "count": 2
+      },
+      {
+        "itemId": 3356,
+        "count": 1
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 165,
+    "grey": 205
+  },
+  {
+    "id": 1250783,
+    "name": "Elixir of Fortitude",
+    "product": 250334,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3821,
+        "count": 4
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 150,
+    "yellow": 155,
+    "grey": 160
+  },
+  {
+    "id": 21923,
+    "name": "Elixir of Frost Power",
+    "product": 17708,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3819,
+        "count": 2
+      },
+      {
+        "itemId": 3358,
+        "count": 1
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 190,
+    "yellow": 210,
+    "grey": 250
+  },
+  {
+    "id": 8240,
+    "name": "Elixir of Giant Growth",
+    "product": 6662,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 6522,
+        "count": 1
+      },
+      {
+        "itemId": 2449,
+        "count": 1
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": 90,
+    "yellow": 120,
+    "grey": 160
+  },
+  {
+    "id": 11467,
+    "name": "Elixir of Greater Agility",
+    "product": 9187,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8838,
+        "count": 1
+      },
+      {
+        "itemId": 3821,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 255,
+    "grey": 295
+  },
+  {
+    "id": 17554,
+    "name": "Elixir of Greater Defense",
+    "product": 13445,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 13423,
+        "count": 2
+      },
+      {
+        "itemId": 8838,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 265,
+    "yellow": 280,
+    "grey": 320
+  },
+  {
+    "id": 1250784,
+    "name": "Elixir of Greater Fortitude",
+    "product": 250335,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8838,
+        "count": 4
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 200,
+    "yellow": 205,
+    "grey": 210
+  },
+  {
+    "id": 11465,
+    "name": "Elixir of Greater Intellect",
+    "product": 9179,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8839,
+        "count": 1
+      },
+      {
+        "itemId": 3358,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 250,
+    "grey": 290
+  },
+  {
+    "id": 1250796,
+    "name": "Elixir of Greater Spirit",
+    "product": 250347,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8836,
+        "count": 3
+      },
+      {
+        "itemId": 8831,
+        "count": 2
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 165,
+    "yellow": 170,
+    "grey": 175
+  },
+  {
+    "id": 11472,
+    "name": "Elixir of Greater Strength",
+    "product": 9206,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8838,
+        "count": 1
+      },
+      {
+        "itemId": 8846,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 245,
+    "yellow": 260,
+    "grey": 300
+  },
+  {
+    "id": 26277,
+    "name": "Elixir of Holy Power",
+    "product": 21546,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 6371,
+        "count": 3
+      },
+      {
+        "itemId": 4625,
+        "count": 3
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 250,
+    "yellow": 265,
+    "grey": 305
+  },
+  {
+    "id": 1250802,
+    "name": "Elixir of Intellect",
+    "product": 250354,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3358,
+        "count": 3
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 135,
+    "yellow": 140,
+    "grey": 145
+  },
+  {
+    "id": 2333,
+    "name": "Elixir of Lesser Agility",
+    "product": 3390,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3355,
+        "count": 1
+      },
+      {
+        "itemId": 2452,
+        "count": 1
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 140,
+    "yellow": 165,
+    "grey": 205
+  },
+  {
+    "id": 3177,
+    "name": "Elixir of Lesser Defense",
+    "product": 3389,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3355,
+        "count": 1
+      },
+      {
+        "itemId": 3820,
+        "count": 1
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 155,
+    "grey": 195
+  },
+  {
+    "id": 3450,
+    "name": "Elixir of Lesser Fortitude",
+    "product": 3825,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3355,
+        "count": 1
+      },
+      {
+        "itemId": 3821,
+        "count": 1
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 175,
+    "yellow": 195,
+    "grey": 235
+  },
+  {
+    "id": 1250801,
+    "name": "Elixir of Lesser Intellect",
+    "product": 250353,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3356,
+        "count": 3
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 95,
+    "yellow": 100,
+    "grey": 105
+  },
+  {
+    "id": 1250794,
+    "name": "Elixir of Lesser Spirit",
+    "product": 250345,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3355,
+        "count": 2
+      },
+      {
+        "itemId": 785,
+        "count": 1
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": 65,
+    "yellow": 70,
+    "grey": 75
+  },
+  {
+    "id": 3230,
+    "name": "Elixir of Minor Agility",
+    "product": 2457,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 2452,
+        "count": 1
+      },
+      {
+        "itemId": 765,
+        "count": 1
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": 50,
+    "yellow": 80,
+    "grey": 120
+  },
+  {
+    "id": 7183,
+    "name": "Elixir of Minor Defense",
+    "product": 5997,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 765,
+        "count": 1
+      },
+      {
+        "itemId": 2447,
+        "count": 1
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 55,
+    "grey": 95
+  },
+  {
+    "id": 1245250,
+    "name": "Elixir of Minor Force",
+    "product": 247755,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 765,
+        "count": 1
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 10,
+    "grey": 15
+  },
+  {
+    "id": 2334,
+    "name": "Elixir of Minor Fortitude",
+    "product": 2458,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 2449,
+        "count": 2
+      },
+      {
+        "itemId": 2447,
+        "count": 1
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": 50,
+    "yellow": 80,
+    "grey": 120
+  },
+  {
+    "id": 1250793,
+    "name": "Elixir of Minor Spirit",
+    "product": 250344,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 2449,
+        "count": 2
+      },
+      {
+        "itemId": 2447,
+        "count": 1
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": 15,
+    "yellow": 20,
+    "grey": 25
+  },
+  {
+    "id": 2329,
+    "name": "Elixir of Minor Strength",
+    "product": 2454,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 2449,
+        "count": 1
+      },
+      {
+        "itemId": 765,
+        "count": 1
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 55,
+    "grey": 95
+  },
+  {
+    "id": 1250792,
+    "name": "Elixir of Nature Power",
+    "product": 250343,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 13464,
+        "count": 4
+      },
+      {
+        "itemId": 8838,
+        "count": 2
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 285,
+    "yellow": 290,
+    "grey": 295
+  },
+  {
+    "id": 3188,
+    "name": "Elixir of Ogre Strength",
+    "product": 3391,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 2449,
+        "count": 1
+      },
+      {
+        "itemId": 3356,
+        "count": 1
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 150,
+    "yellow": 175,
+    "grey": 215
+  },
+  {
+    "id": 1250787,
+    "name": "Elixir of Sages",
+    "product": 250338,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 13463,
+        "count": 4
+      },
+      {
+        "itemId": 13464,
+        "count": 2
+      },
+      {
+        "itemId": 18256,
+        "count": 1
+      }
+    ],
+    "skill": 275,
+    "yellow": 280,
+    "grey": 285
+  },
+  {
+    "id": 11476,
+    "name": "Elixir of Shadow Power",
+    "product": 9264,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8845,
+        "count": 3
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 250,
+    "yellow": 265,
+    "grey": 305
+  },
+  {
+    "id": 1250795,
+    "name": "Elixir of Spirit",
+    "product": 250346,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3358,
+        "count": 3
+      },
+      {
+        "itemId": 3356,
+        "count": 1
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 115,
+    "yellow": 120,
+    "grey": 125
+  },
+  {
+    "id": 1250798,
+    "name": "Elixir of Strength",
+    "product": 250349,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3355,
+        "count": 3
+      },
+      {
+        "itemId": 3821,
+        "count": 1
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 150,
+    "yellow": 155,
+    "grey": 160
+  },
+  {
+    "id": 1250800,
+    "name": "Elixir of the Grizzly",
+    "product": 250351,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8846,
+        "count": 3
+      },
+      {
+        "itemId": 8839,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 300,
+    "yellow": 305,
+    "grey": 310
+  },
+  {
+    "id": 1213559,
+    "name": "Elixir of the Honey Badger",
+    "product": 233967,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 13465,
+        "count": 2
+      },
+      {
+        "itemId": 234012,
+        "count": 2
+      },
+      {
+        "itemId": 234011,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 300,
+    "yellow": 315,
+    "grey": 330
+  },
+  {
+    "id": 1213565,
+    "name": "Elixir of the Ironside",
+    "product": 233969,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 13467,
+        "count": 2
+      },
+      {
+        "itemId": 234012,
+        "count": 2
+      },
+      {
+        "itemId": 234011,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 300,
+    "yellow": 315,
+    "grey": 330
+  },
+  {
+    "id": 1213563,
+    "name": "Elixir of the Mage-Lord",
+    "product": 233968,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 13466,
+        "count": 2
+      },
+      {
+        "itemId": 234012,
+        "count": 2
+      },
+      {
+        "itemId": 234011,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 300,
+    "yellow": 315,
+    "grey": 330
+  },
+  {
+    "id": 17571,
+    "name": "Elixir of the Mongoose",
+    "product": 13452,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 13465,
+        "count": 2
+      },
+      {
+        "itemId": 13466,
+        "count": 2
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 280,
+    "yellow": 295,
+    "grey": 335
+  },
+  {
+    "id": 1250786,
+    "name": "Elixir of the Owl",
+    "product": 250337,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 13463,
+        "count": 4
+      },
+      {
+        "itemId": 13465,
+        "count": 2
+      },
+      {
+        "itemId": 18256,
+        "count": 1
+      }
+    ],
+    "skill": 280,
+    "yellow": 285,
+    "grey": 290
+  },
+  {
+    "id": 1250778,
+    "name": "Elixir of the Phalanx",
+    "product": 250329,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 13464,
+        "count": 2
+      },
+      {
+        "itemId": 8838,
+        "count": 4
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 250,
+    "yellow": 255,
+    "grey": 260
+  },
+  {
+    "id": 17555,
+    "name": "Elixir of the Sages",
+    "product": 13447,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 13463,
+        "count": 1
+      },
+      {
+        "itemId": 13466,
+        "count": 2
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 270,
+    "yellow": 285,
+    "grey": 325
+  },
+  {
+    "id": 1250797,
+    "name": "Elixir of the Whale",
+    "product": 250348,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 13463,
+        "count": 3
+      },
+      {
+        "itemId": 8846,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 275,
+    "yellow": 280,
+    "grey": 285
+  },
+  {
+    "id": 1250785,
+    "name": "Elixir of Wicked Regeneration",
+    "product": 250336,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 13464,
+        "count": 3
+      },
+      {
+        "itemId": 13463,
+        "count": 2
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 285,
+    "yellow": 290,
+    "grey": 295
+  },
+  {
+    "id": 3171,
+    "name": "Elixir of Wisdom",
+    "product": 3383,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 785,
+        "count": 1
+      },
+      {
+        "itemId": 2450,
+        "count": 2
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 120,
+    "grey": 160
+  },
+  {
+    "id": 1263005,
+    "name": "Fermenter",
+    "product": 279970,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3372,
+        "count": 1
+      },
+      {
+        "itemId": 3356,
+        "count": 1
+      },
+      {
+        "itemId": 2452,
+        "count": 1
+      }
+    ],
+    "skill": 140,
+    "yellow": 140,
+    "grey": 140
+  },
+  {
+    "id": 7837,
+    "name": "Fire Oil",
+    "product": 6371,
+    "qty": 2,
+    "reagents": [
+      {
+        "itemId": 6359,
+        "count": 2
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 150,
+    "grey": 170
+  },
+  {
+    "id": 7257,
+    "name": "Fire Protection Potion",
+    "product": 6049,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 4402,
+        "count": 1
+      },
+      {
+        "itemId": 6371,
+        "count": 1
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 165,
+    "yellow": 210,
+    "grey": 250
+  },
+  {
+    "id": 1213546,
+    "name": "Flask of Ancient Knowledge",
+    "product": 233964,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 16203,
+        "count": 1
+      },
+      {
+        "itemId": 234011,
+        "count": 1
+      },
+      {
+        "itemId": 13512,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 300,
+    "yellow": 315,
+    "grey": 330
+  },
+  {
+    "id": 17638,
+    "name": "Flask of Chromatic Resistance",
+    "product": 13513,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 13467,
+        "count": 30
+      },
+      {
+        "itemId": 13465,
+        "count": 10
+      },
+      {
+        "itemId": 13468,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 300,
+    "yellow": 315,
+    "grey": 330
+  },
+  {
+    "id": 17636,
+    "name": "Flask of Distilled Wisdom",
+    "product": 13511,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 13463,
+        "count": 30
+      },
+      {
+        "itemId": 13467,
+        "count": 10
+      },
+      {
+        "itemId": 13468,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 300,
+    "yellow": 315,
+    "grey": 330
+  },
+  {
+    "id": 446226,
+    "name": "Flask of Everlasting Nightmares",
+    "product": 221024,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 221021,
+        "count": 10
+      },
+      {
+        "itemId": 220688,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 250,
+    "grey": 260
+  },
+  {
+    "id": 1213552,
+    "name": "Flask of Madness",
+    "product": 233962,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 16203,
+        "count": 1
+      },
+      {
+        "itemId": 234010,
+        "count": 1
+      },
+      {
+        "itemId": 13513,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 300,
+    "yellow": 315,
+    "grey": 330
+  },
+  {
+    "id": 1293559,
+    "name": "Flask of Natural Accuracy",
+    "product": 274273,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 248822,
+        "count": 1
+      },
+      {
+        "itemId": 248821,
+        "count": 12
+      },
+      {
+        "itemId": 13464,
+        "count": 9
+      },
+      {
+        "itemId": 18256,
+        "count": 1
+      }
+    ],
+    "skill": 300,
+    "yellow": 320,
+    "grey": 330
+  },
+  {
+    "id": 1293560,
+    "name": "Flask of Natural Aggression",
+    "product": 274274,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 248822,
+        "count": 1
+      },
+      {
+        "itemId": 248821,
+        "count": 18
+      },
+      {
+        "itemId": 13465,
+        "count": 6
+      },
+      {
+        "itemId": 18256,
+        "count": 1
+      }
+    ],
+    "skill": 300,
+    "yellow": 320,
+    "grey": 330
+  },
+  {
+    "id": 1293561,
+    "name": "Flask of Natural Precision",
+    "product": 274275,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 248822,
+        "count": 1
+      },
+      {
+        "itemId": 248823,
+        "count": 12
+      },
+      {
+        "itemId": 13463,
+        "count": 9
+      },
+      {
+        "itemId": 18256,
+        "count": 1
+      }
+    ],
+    "skill": 300,
+    "yellow": 320,
+    "grey": 330
+  },
+  {
+    "id": 1293562,
+    "name": "Flask of Natural Swiftness",
+    "product": 274276,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 248822,
+        "count": 1
+      },
+      {
+        "itemId": 248823,
+        "count": 18
+      },
+      {
+        "itemId": 13467,
+        "count": 6
+      },
+      {
+        "itemId": 18256,
+        "count": 1
+      }
+    ],
+    "skill": 300,
+    "yellow": 320,
+    "grey": 330
+  },
+  {
+    "id": 17634,
+    "name": "Flask of Petrification",
+    "product": 13506,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 13423,
+        "count": 30
+      },
+      {
+        "itemId": 13465,
+        "count": 10
+      },
+      {
+        "itemId": 13468,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 300,
+    "yellow": 315,
+    "grey": 330
+  },
+  {
+    "id": 448085,
+    "name": "Flask of Restless Dreams",
+    "product": 222952,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 221021,
+        "count": 10
+      },
+      {
+        "itemId": 220688,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 250,
+    "grey": 260
+  },
+  {
+    "id": 17637,
+    "name": "Flask of Supreme Power",
+    "product": 13512,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 13463,
+        "count": 30
+      },
+      {
+        "itemId": 13465,
+        "count": 10
+      },
+      {
+        "itemId": 13468,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 300,
+    "yellow": 315,
+    "grey": 330
+  },
+  {
+    "id": 1213548,
+    "name": "Flask of the Old Gods",
+    "product": 233965,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 16203,
+        "count": 1
+      },
+      {
+        "itemId": 234006,
+        "count": 1
+      },
+      {
+        "itemId": 13510,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 300,
+    "yellow": 315,
+    "grey": 330
+  },
+  {
+    "id": 17635,
+    "name": "Flask of the Titans",
+    "product": 13510,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8846,
+        "count": 30
+      },
+      {
+        "itemId": 13423,
+        "count": 10
+      },
+      {
+        "itemId": 13468,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 300,
+    "yellow": 315,
+    "grey": 330
+  },
+  {
+    "id": 1213544,
+    "name": "Flask of Unyielding Sorrow",
+    "product": 233966,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 16203,
+        "count": 1
+      },
+      {
+        "itemId": 234012,
+        "count": 1
+      },
+      {
+        "itemId": 13511,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 300,
+    "yellow": 315,
+    "grey": 330
+  },
+  {
+    "id": 6624,
+    "name": "Free Action Potion",
+    "product": 5634,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 6370,
+        "count": 2
+      },
+      {
+        "itemId": 3820,
+        "count": 1
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 150,
+    "yellow": 175,
+    "grey": 215
+  },
+  {
+    "id": 1251737,
+    "name": "Frenzy Potion",
+    "product": 250940,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3818,
+        "count": 2
+      },
+      {
+        "itemId": 2450,
+        "count": 2
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 140,
+    "yellow": 145,
+    "grey": 150
+  },
+  {
+    "id": 3454,
+    "name": "Frost Oil",
+    "product": 3829,
+    "qty": 2,
+    "reagents": [
+      {
+        "itemId": 3358,
+        "count": 4
+      },
+      {
+        "itemId": 3819,
+        "count": 2
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 200,
+    "yellow": 220,
+    "grey": 260
+  },
+  {
+    "id": 7258,
+    "name": "Frost Protection Potion",
+    "product": 6050,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3819,
+        "count": 1
+      },
+      {
+        "itemId": 3821,
+        "count": 1
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 190,
+    "yellow": 205,
+    "grey": 245
+  },
+  {
+    "id": 11473,
+    "name": "Ghost Dye",
+    "product": 9210,
+    "qty": 2,
+    "reagents": [
+      {
+        "itemId": 8845,
+        "count": 2
+      },
+      {
+        "itemId": 4342,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 245,
+    "yellow": 260,
+    "grey": 300
+  },
+  {
+    "id": 11466,
+    "name": "Gift of Arthas",
+    "product": 9088,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8836,
+        "count": 1
+      },
+      {
+        "itemId": 8839,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 240,
+    "yellow": 255,
+    "grey": 295
+  },
+  {
+    "id": 11456,
+    "name": "Goblin Rocket Fuel",
+    "product": 9061,
+    "qty": 2,
+    "reagents": [
+      {
+        "itemId": 4625,
+        "count": 1
+      },
+      {
+        "itemId": 9260,
+        "count": 1
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 210,
+    "yellow": 225,
+    "grey": 265
+  },
+  {
+    "id": 6618,
+    "name": "Great Rage Potion",
+    "product": 5633,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 5637,
+        "count": 1
+      },
+      {
+        "itemId": 3356,
+        "count": 1
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 175,
+    "yellow": 195,
+    "grey": 235
+  },
+  {
+    "id": 17573,
+    "name": "Greater Arcane Elixir",
+    "product": 13454,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 13463,
+        "count": 3
+      },
+      {
+        "itemId": 13465,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 285,
+    "yellow": 300,
+    "grey": 340
+  },
+  {
+    "id": 17577,
+    "name": "Greater Arcane Protection Potion",
+    "product": 13461,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 11176,
+        "count": 1
+      },
+      {
+        "itemId": 13463,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 290,
+    "yellow": 305,
+    "grey": 345
+  },
+  {
+    "id": 1250782,
+    "name": "Greater Cleric's Elixir",
+    "product": 250333,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8836,
+        "count": 3
+      },
+      {
+        "itemId": 8831,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 195,
+    "yellow": 200,
+    "grey": 205
+  },
+  {
+    "id": 1244647,
+    "name": "Greater Discolored Healing Potion",
+    "product": 247241,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3372,
+        "count": 1
+      },
+      {
+        "itemId": 3356,
+        "count": 1
+      },
+      {
+        "itemId": 730,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 175,
+    "grey": 215
+  },
+  {
+    "id": 24366,
+    "name": "Greater Dreamless Sleep Potion",
+    "product": 20002,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 13463,
+        "count": 2
+      },
+      {
+        "itemId": 13464,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 275,
+    "yellow": 290,
+    "grey": 330
+  },
+  {
+    "id": 17574,
+    "name": "Greater Fire Protection Potion",
+    "product": 13457,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 7068,
+        "count": 1
+      },
+      {
+        "itemId": 13463,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 290,
+    "yellow": 305,
+    "grey": 345
+  },
+  {
+    "id": 1251738,
+    "name": "Greater Frenzy Potion",
+    "product": 250941,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 4625,
+        "count": 3
+      },
+      {
+        "itemId": 3818,
+        "count": 2
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 190,
+    "yellow": 195,
+    "grey": 200
+  },
+  {
+    "id": 17575,
+    "name": "Greater Frost Protection Potion",
+    "product": 13456,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 7070,
+        "count": 1
+      },
+      {
+        "itemId": 13463,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 290,
+    "yellow": 305,
+    "grey": 345
+  },
+  {
+    "id": 17579,
+    "name": "Greater Holy Protection Potion",
+    "product": 13460,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 7069,
+        "count": 1
+      },
+      {
+        "itemId": 13463,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 290,
+    "yellow": 305,
+    "grey": 345
+  },
+  {
+    "id": 1250790,
+    "name": "Greater Mageblood Elixir",
+    "product": 250341,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8839,
+        "count": 3
+      },
+      {
+        "itemId": 8836,
+        "count": 2
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 175,
+    "yellow": 180,
+    "grey": 185
+  },
+  {
+    "id": 11448,
+    "name": "Greater Mana Potion",
+    "product": 6149,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3358,
+        "count": 1
+      },
+      {
+        "itemId": 3821,
+        "count": 1
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 220,
+    "grey": 260
+  },
+  {
+    "id": 1251744,
+    "name": "Greater Mender's Potion",
+    "product": 250947,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8836,
+        "count": 2
+      },
+      {
+        "itemId": 8831,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 180,
+    "yellow": 185,
+    "grey": 190
+  },
+  {
+    "id": 17576,
+    "name": "Greater Nature Protection Potion",
+    "product": 13458,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 7067,
+        "count": 1
+      },
+      {
+        "itemId": 13463,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 290,
+    "yellow": 305,
+    "grey": 345
+  },
+  {
+    "id": 17578,
+    "name": "Greater Shadow Protection Potion",
+    "product": 13459,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3824,
+        "count": 1
+      },
+      {
+        "itemId": 13463,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 290,
+    "yellow": 305,
+    "grey": 345
+  },
+  {
+    "id": 1251732,
+    "name": "Greater Spellblasting Potion",
+    "product": 250935,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3356,
+        "count": 2
+      },
+      {
+        "itemId": 3818,
+        "count": 1
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 185,
+    "yellow": 190,
+    "grey": 195
+  },
+  {
+    "id": 17570,
+    "name": "Greater Stoneshield Potion",
+    "product": 13455,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 13423,
+        "count": 3
+      },
+      {
+        "itemId": 10620,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 280,
+    "yellow": 295,
+    "grey": 335
+  },
+  {
+    "id": 24266,
+    "name": "Gurubashi Mojo Madness",
+    "product": 19931,
+    "qty": 3,
+    "reagents": [
+      {
+        "itemId": 12938,
+        "count": 1
+      },
+      {
+        "itemId": 19943,
+        "count": 1
+      },
+      {
+        "itemId": 12804,
+        "count": 6
+      },
+      {
+        "itemId": 13468,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 315,
+    "grey": 330
+  },
+  {
+    "id": 7255,
+    "name": "Holy Protection Potion",
+    "product": 6051,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 2453,
+        "count": 1
+      },
+      {
+        "itemId": 2452,
+        "count": 1
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": 100,
+    "yellow": 130,
+    "grey": 170
+  },
+  {
+    "id": 435969,
+    "name": "Insulating Gniodine",
+    "product": 213372,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3372,
+        "count": 1
+      },
+      {
+        "itemId": 213371,
+        "count": 5
+      }
+    ],
+    "skill": 200,
+    "yellow": 200,
+    "grey": 220
+  },
+  {
+    "id": 11464,
+    "name": "Invisibility Potion",
+    "product": 9172,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8845,
+        "count": 1
+      },
+      {
+        "itemId": 8838,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 235,
+    "yellow": 250,
+    "grey": 290
+  },
+  {
+    "id": 446851,
+    "name": "Jar of Nightmarish Mojo",
+    "product": 221313,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 221021,
+        "count": 5
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      },
+      {
+        "itemId": 221312,
+        "count": 5
+      }
+    ],
+    "skill": null,
+    "yellow": 250,
+    "grey": 260
+  },
+  {
+    "id": 439960,
+    "name": "Lesser Arcane Elixir",
+    "product": 217398,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3356,
+        "count": 1
+      },
+      {
+        "itemId": 3821,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 190,
+    "yellow": 210,
+    "grey": 215
+  },
+  {
+    "id": 1250791,
+    "name": "Lesser Arcane Elixir",
+    "product": 250342,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3356,
+        "count": 4
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 120,
+    "yellow": 125,
+    "grey": 130
+  },
+  {
+    "id": 1250780,
+    "name": "Lesser Cleric's Elixir",
+    "product": 250331,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3356,
+        "count": 2
+      },
+      {
+        "itemId": 3357,
+        "count": 2
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 95,
+    "yellow": 100,
+    "grey": 105
+  },
+  {
+    "id": 1244645,
+    "name": "Lesser Discolored Healing Potion",
+    "product": 247239,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3371,
+        "count": 1
+      },
+      {
+        "itemId": 2450,
+        "count": 1
+      },
+      {
+        "itemId": 730,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 85,
+    "grey": 125
+  },
+  {
+    "id": 1251736,
+    "name": "Lesser Frenzy Potion",
+    "product": 250939,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 2450,
+        "count": 1
+      },
+      {
+        "itemId": 2449,
+        "count": 2
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": 90,
+    "yellow": 95,
+    "grey": 100
+  },
+  {
+    "id": 3448,
+    "name": "Lesser Invisibility Potion",
+    "product": 3823,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3818,
+        "count": 1
+      },
+      {
+        "itemId": 3355,
+        "count": 1
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 185,
+    "grey": 225
+  },
+  {
+    "id": 1250789,
+    "name": "Lesser Mageblood Elixir",
+    "product": 250340,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3356,
+        "count": 3
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": 75,
+    "yellow": 80,
+    "grey": 85
+  },
+  {
+    "id": 3173,
+    "name": "Lesser Mana Potion",
+    "product": 3385,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 785,
+        "count": 1
+      },
+      {
+        "itemId": 3820,
+        "count": 1
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 145,
+    "grey": 185
+  },
+  {
+    "id": 1251742,
+    "name": "Lesser Mender's Potion",
+    "product": 250945,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3356,
+        "count": 2
+      },
+      {
+        "itemId": 3357,
+        "count": 2
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 80,
+    "yellow": 85,
+    "grey": 90
+  },
+  {
+    "id": 1251730,
+    "name": "Lesser Spellblasting Potion",
+    "product": 250933,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 785,
+        "count": 1
+      },
+      {
+        "itemId": 765,
+        "count": 2
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": 85,
+    "yellow": 90,
+    "grey": 95
+  },
+  {
+    "id": 4942,
+    "name": "Lesser Stoneshield Potion",
+    "product": 4623,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3858,
+        "count": 1
+      },
+      {
+        "itemId": 3821,
+        "count": 1
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 215,
+    "yellow": 230,
+    "grey": 270
+  },
+  {
+    "id": 3176,
+    "name": "Lesser Troll's Blood Elixir",
+    "product": 3388,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 2453,
+        "count": 2
+      },
+      {
+        "itemId": 2450,
+        "count": 2
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 150,
+    "grey": 190
+  },
+  {
+    "id": 3175,
+    "name": "Limited Invulnerability Potion",
+    "product": 3387,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8839,
+        "count": 2
+      },
+      {
+        "itemId": 8845,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 250,
+    "yellow": 275,
+    "grey": 315
+  },
+  {
+    "id": 24367,
+    "name": "Living Action Potion",
+    "product": 20008,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 13467,
+        "count": 2
+      },
+      {
+        "itemId": 13465,
+        "count": 2
+      },
+      {
+        "itemId": 10286,
+        "count": 2
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 285,
+    "yellow": 300,
+    "grey": 340
+  },
+  {
+    "id": 24365,
+    "name": "Mageblood Elixir",
+    "product": 20007,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 13463,
+        "count": 1
+      },
+      {
+        "itemId": 13466,
+        "count": 2
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 275,
+    "yellow": 290,
+    "grey": 330
+  },
+  {
+    "id": 1249631,
+    "name": "Magenta Dye",
+    "product": 249430,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 249424,
+        "count": 2
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 130,
+    "grey": 155
+  },
+  {
+    "id": 11453,
+    "name": "Magic Resistance Potion",
+    "product": 9036,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3358,
+        "count": 1
+      },
+      {
+        "itemId": 8831,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 210,
+    "yellow": 225,
+    "grey": 265
+  },
+  {
+    "id": 1231583,
+    "name": "Major Discolored Healing Potion",
+    "product": 241650,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8925,
+        "count": 1
+      },
+      {
+        "itemId": 13466,
+        "count": 1
+      },
+      {
+        "itemId": 730,
+        "count": 1
+      }
+    ],
+    "skill": 250,
+    "yellow": 290,
+    "grey": 330
+  },
+  {
+    "id": 1251740,
+    "name": "Major Frenzy Potion",
+    "product": 250943,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 13466,
+        "count": 3
+      },
+      {
+        "itemId": 8839,
+        "count": 2
+      },
+      {
+        "itemId": 18256,
+        "count": 1
+      }
+    ],
+    "skill": 290,
+    "yellow": 295,
+    "grey": 300
+  },
+  {
+    "id": 17580,
+    "name": "Major Mana Potion",
+    "product": 13444,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 13463,
+        "count": 3
+      },
+      {
+        "itemId": 13467,
+        "count": 2
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 295,
+    "yellow": 310,
+    "grey": 350
+  },
+  {
+    "id": 1251747,
+    "name": "Major Mender's Potion",
+    "product": 250949,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 13463,
+        "count": 3
+      },
+      {
+        "itemId": 8838,
+        "count": 1
+      },
+      {
+        "itemId": 18256,
+        "count": 1
+      }
+    ],
+    "skill": 280,
+    "yellow": 285,
+    "grey": 290
+  },
+  {
+    "id": 22732,
+    "name": "Major Rejuvenation Potion",
+    "product": 18253,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 10286,
+        "count": 1
+      },
+      {
+        "itemId": 13464,
+        "count": 4
+      },
+      {
+        "itemId": 13463,
+        "count": 4
+      },
+      {
+        "itemId": 18256,
+        "count": 1
+      }
+    ],
+    "skill": 300,
+    "yellow": 310,
+    "grey": 330
+  },
+  {
+    "id": 1251734,
+    "name": "Major Spellblasting Potion",
+    "product": 250937,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 13463,
+        "count": 2
+      },
+      {
+        "itemId": 13465,
+        "count": 1
+      },
+      {
+        "itemId": 18256,
+        "count": 1
+      }
+    ],
+    "skill": 285,
+    "yellow": 290,
+    "grey": 295
+  },
+  {
+    "id": 24368,
+    "name": "Major Troll's Blood Elixir",
+    "product": 20004,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8846,
+        "count": 1
+      },
+      {
+        "itemId": 13466,
+        "count": 2
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 290,
+    "yellow": 305,
+    "grey": 345
+  },
+  {
+    "id": 3452,
+    "name": "Mana Potion",
+    "product": 3827,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3820,
+        "count": 1
+      },
+      {
+        "itemId": 3356,
+        "count": 1
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 180,
+    "grey": 220
+  },
+  {
+    "id": 1230564,
+    "name": "Mana Well",
+    "product": 279956,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 2447,
+        "count": 1
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 20,
+    "grey": 20
+  },
+  {
+    "id": 1251743,
+    "name": "Mender's Potion",
+    "product": 250946,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3819,
+        "count": 2
+      },
+      {
+        "itemId": 4625,
+        "count": 2
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 130,
+    "yellow": 135,
+    "grey": 140
+  },
+  {
+    "id": 17552,
+    "name": "Mighty Rage Potion",
+    "product": 13442,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8846,
+        "count": 3
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 255,
+    "yellow": 270,
+    "grey": 310
+  },
+  {
+    "id": 435971,
+    "name": "Mildly Irradiated Rejuvenation Potion",
+    "product": 215162,
+    "qty": 5,
+    "reagents": [
+      {
+        "itemId": 213371,
+        "count": 1
+      },
+      {
+        "itemId": 2456,
+        "count": 1
+      },
+      {
+        "itemId": 215430,
+        "count": 3
+      },
+      {
+        "itemId": 8925,
+        "count": 5
+      }
+    ],
+    "skill": 225,
+    "yellow": 225,
+    "grey": 235
+  },
+  {
+    "id": 1245246,
+    "name": "Minor Arcane Elixir",
+    "product": 247754,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 2447,
+        "count": 1
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 10,
+    "grey": 15
+  },
+  {
+    "id": 1250779,
+    "name": "Minor Cleric's Elixir",
+    "product": 250330,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 785,
+        "count": 2
+      },
+      {
+        "itemId": 2453,
+        "count": 1
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": 45,
+    "yellow": 50,
+    "grey": 55
+  },
+  {
+    "id": 4508,
+    "name": "Minor Discolored Healing Potion",
+    "product": 4596,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3371,
+        "count": 1
+      },
+      {
+        "itemId": 2447,
+        "count": 1
+      },
+      {
+        "itemId": 730,
+        "count": 1
+      }
+    ],
+    "skill": 50,
+    "yellow": 55,
+    "grey": 95
+  },
+  {
+    "id": 1251735,
+    "name": "Minor Frenzy Potion",
+    "product": 250938,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 2449,
+        "count": 1
+      },
+      {
+        "itemId": 765,
+        "count": 1
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": 40,
+    "yellow": 45,
+    "grey": 50
+  },
+  {
+    "id": 1250788,
+    "name": "Minor Mageblood Elixir",
+    "product": 250339,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 785,
+        "count": 2
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": 25,
+    "yellow": 30,
+    "grey": 35
+  },
+  {
+    "id": 3172,
+    "name": "Minor Magic Resistance Potion",
+    "product": 3384,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 785,
+        "count": 3
+      },
+      {
+        "itemId": 3355,
+        "count": 1
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": 110,
+    "yellow": 135,
+    "grey": 175
+  },
+  {
+    "id": 2331,
+    "name": "Minor Mana Potion",
+    "product": 2455,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 785,
+        "count": 1
+      },
+      {
+        "itemId": 2447,
+        "count": 1
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 65,
+    "grey": 105
+  },
+  {
+    "id": 1251741,
+    "name": "Minor Mender's Potion",
+    "product": 250944,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 785,
+        "count": 2
+      },
+      {
+        "itemId": 2453,
+        "count": 1
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": 30,
+    "yellow": 35,
+    "grey": 40
+  },
+  {
+    "id": 2332,
+    "name": "Minor Rejuvenation Potion",
+    "product": 2456,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 785,
+        "count": 2
+      },
+      {
+        "itemId": 2447,
+        "count": 1
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 70,
+    "grey": 110
+  },
+  {
+    "id": 1251729,
+    "name": "Minor Spellblasting Potion",
+    "product": 250932,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 765,
+        "count": 1
+      },
+      {
+        "itemId": 2447,
+        "count": 1
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": 35,
+    "yellow": 40,
+    "grey": 45
+  },
+  {
+    "id": 3170,
+    "name": "Minor Troll's Blood Elixir",
+    "product": 3382,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 2447,
+        "count": 1
+      },
+      {
+        "itemId": 2449,
+        "count": 2
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 60,
+    "grey": 100
+  },
+  {
+    "id": 7259,
+    "name": "Nature Protection Potion",
+    "product": 6052,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3357,
+        "count": 1
+      },
+      {
+        "itemId": 3820,
+        "count": 1
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 190,
+    "yellow": 210,
+    "grey": 250
+  },
+  {
+    "id": 11451,
+    "name": "Oil of Immolation",
+    "product": 8956,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 4625,
+        "count": 1
+      },
+      {
+        "itemId": 3821,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 220,
+    "grey": 260
+  },
+  {
+    "id": 11459,
+    "name": "Philosopher's Stone",
+    "product": 9149,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3575,
+        "count": 4
+      },
+      {
+        "itemId": 9262,
+        "count": 1
+      },
+      {
+        "itemId": 8831,
+        "count": 4
+      },
+      {
+        "itemId": 4625,
+        "count": 4
+      }
+    ],
+    "skill": 225,
+    "yellow": 240,
+    "grey": 280
+  },
+  {
+    "id": 1251753,
+    "name": "Potion of Beast Slaying",
+    "product": 250955,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8846,
+        "count": 2
+      },
+      {
+        "itemId": 13466,
+        "count": 2
+      },
+      {
+        "itemId": 18256,
+        "count": 1
+      }
+    ],
+    "skill": 280,
+    "yellow": 285,
+    "grey": 290
+  },
+  {
+    "id": 11477,
+    "name": "Potion of Demon Slaying",
+    "product": 9224,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8846,
+        "count": 1
+      },
+      {
+        "itemId": 8845,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 250,
+    "yellow": 265,
+    "grey": 305
+  },
+  {
+    "id": 1251752,
+    "name": "Potion of Elemental Purging",
+    "product": 250954,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 4625,
+        "count": 2
+      },
+      {
+        "itemId": 3819,
+        "count": 2
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 280,
+    "yellow": 285,
+    "grey": 290
+  },
+  {
+    "id": 3174,
+    "name": "Potion of Poison Cleansing",
+    "product": 3386,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 1288,
+        "count": 1
+      },
+      {
+        "itemId": 2453,
+        "count": 1
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 120,
+    "yellow": 145,
+    "grey": 185
+  },
+  {
+    "id": 1250776,
+    "name": "Potion of Predatory Senses",
+    "product": 250327,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3818,
+        "count": 2
+      },
+      {
+        "itemId": 3821,
+        "count": 2
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 195,
+    "yellow": 200,
+    "grey": 205
+  },
+  {
+    "id": 1251748,
+    "name": "Potion of Venomous Blood",
+    "product": 250950,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8846,
+        "count": 3
+      },
+      {
+        "itemId": 13466,
+        "count": 2
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 275,
+    "yellow": 280,
+    "grey": 285
+  },
+  {
+    "id": 17572,
+    "name": "Purification Potion",
+    "product": 13462,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 13467,
+        "count": 2
+      },
+      {
+        "itemId": 13466,
+        "count": 2
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 285,
+    "yellow": 300,
+    "grey": 340
+  },
+  {
+    "id": 6617,
+    "name": "Rage Potion",
+    "product": 5631,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 5635,
+        "count": 1
+      },
+      {
+        "itemId": 2450,
+        "count": 1
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": 60,
+    "yellow": 90,
+    "grey": 130
+  },
+  {
+    "id": 22430,
+    "name": "Refined Scale of Onyxia",
+    "product": 17967,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 15410,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 315,
+    "grey": 330
+  },
+  {
+    "id": 11452,
+    "name": "Restorative Potion",
+    "product": 9030,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 7067,
+        "count": 1
+      },
+      {
+        "itemId": 3821,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 225,
+    "grey": 265
+  },
+  {
+    "id": 1250775,
+    "name": "Revealing Draught",
+    "product": 250326,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3818,
+        "count": 3
+      },
+      {
+        "itemId": 3358,
+        "count": 1
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 205,
+    "grey": 210
+  },
+  {
+    "id": 3449,
+    "name": "Shadow Oil",
+    "product": 3824,
+    "qty": 2,
+    "reagents": [
+      {
+        "itemId": 3818,
+        "count": 4
+      },
+      {
+        "itemId": 3369,
+        "count": 4
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 165,
+    "yellow": 190,
+    "grey": 230
+  },
+  {
+    "id": 7256,
+    "name": "Shadow Protection Potion",
+    "product": 6048,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3369,
+        "count": 1
+      },
+      {
+        "itemId": 3356,
+        "count": 1
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 135,
+    "yellow": 160,
+    "grey": 200
+  },
+  {
+    "id": 1251731,
+    "name": "Spellblasting Potion",
+    "product": 250934,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3355,
+        "count": 1
+      },
+      {
+        "itemId": 3369,
+        "count": 1
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": 135,
+    "yellow": 140,
+    "grey": 145
+  },
+  {
+    "id": 17551,
+    "name": "Stonescale Oil",
+    "product": 13423,
+    "qty": 2,
+    "reagents": [
+      {
+        "itemId": 13422,
+        "count": 1
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 250,
+    "grey": 260
+  },
+  {
+    "id": 1249633,
+    "name": "Sulfuric Acid",
+    "product": 249410,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 249391,
+        "count": 2
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 50,
+    "grey": 90
+  },
+  {
+    "id": 1244648,
+    "name": "Superior Discolored Healing Potion",
+    "product": 247242,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8925,
+        "count": 1
+      },
+      {
+        "itemId": 8838,
+        "count": 1
+      },
+      {
+        "itemId": 730,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 230,
+    "grey": 270
+  },
+  {
+    "id": 1251739,
+    "name": "Superior Frenzy Potion",
+    "product": 250942,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8839,
+        "count": 3
+      },
+      {
+        "itemId": 4625,
+        "count": 2
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 240,
+    "yellow": 245,
+    "grey": 250
+  },
+  {
+    "id": 17553,
+    "name": "Superior Mana Potion",
+    "product": 13443,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8838,
+        "count": 2
+      },
+      {
+        "itemId": 8839,
+        "count": 2
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 260,
+    "yellow": 275,
+    "grey": 315
+  },
+  {
+    "id": 1251745,
+    "name": "Superior Mender's Potion",
+    "product": 250948,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8838,
+        "count": 2
+      },
+      {
+        "itemId": 8836,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 230,
+    "yellow": 235,
+    "grey": 240
+  },
+  {
+    "id": 1251733,
+    "name": "Superior Spellblasting Potion",
+    "product": 250936,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3819,
+        "count": 2
+      },
+      {
+        "itemId": 3358,
+        "count": 2
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 235,
+    "yellow": 240,
+    "grey": 245
+  },
+  {
+    "id": 2335,
+    "name": "Swiftness Potion",
+    "product": 2459,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 2452,
+        "count": 1
+      },
+      {
+        "itemId": 2450,
+        "count": 1
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": 60,
+    "yellow": 90,
+    "grey": 130
+  },
+  {
+    "id": 7841,
+    "name": "Swim Speed Potion",
+    "product": 6372,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 2452,
+        "count": 1
+      },
+      {
+        "itemId": 6370,
+        "count": 1
+      },
+      {
+        "itemId": 3371,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 130,
+    "grey": 170
+  },
+  {
+    "id": 17559,
+    "name": "Transmute: Air to Fire",
+    "product": 7078,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 7082,
+        "count": 1
+      }
+    ],
+    "skill": 275,
+    "yellow": 275,
+    "grey": 290
+  },
+  {
+    "id": 17187,
+    "name": "Transmute: Arcanite",
+    "product": 12360,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 12359,
+        "count": 1
+      },
+      {
+        "itemId": 12363,
+        "count": 1
+      }
+    ],
+    "skill": 275,
+    "yellow": 275,
+    "grey": 290
+  },
+  {
+    "id": 17566,
+    "name": "Transmute: Earth to Life",
+    "product": 12803,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 7076,
+        "count": 1
+      }
+    ],
+    "skill": 275,
+    "yellow": 275,
+    "grey": 290
+  },
+  {
+    "id": 17561,
+    "name": "Transmute: Earth to Water",
+    "product": 7080,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 7076,
+        "count": 1
+      }
+    ],
+    "skill": 275,
+    "yellow": 275,
+    "grey": 290
+  },
+  {
+    "id": 25146,
+    "name": "Transmute: Elemental Fire",
+    "product": 7068,
+    "qty": 3,
+    "reagents": [
+      {
+        "itemId": 7077,
+        "count": 1
+      }
+    ],
+    "skill": 300,
+    "yellow": 301,
+    "grey": 310
+  },
+  {
+    "id": 17560,
+    "name": "Transmute: Fire to Earth",
+    "product": 7076,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 7078,
+        "count": 1
+      }
+    ],
+    "skill": 275,
+    "yellow": 275,
+    "grey": 290
+  },
+  {
+    "id": 11479,
+    "name": "Transmute: Iron to Gold",
+    "product": 3577,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3575,
+        "count": 1
+      }
+    ],
+    "skill": 225,
+    "yellow": 240,
+    "grey": 280
+  },
+  {
+    "id": 1317279,
+    "name": "Transmute: Legionite",
+    "product": 251290,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 251291,
+        "count": 1
+      },
+      {
+        "itemId": 248819,
+        "count": 1
+      }
+    ],
+    "skill": 275,
+    "yellow": 275,
+    "grey": 290
+  },
+  {
+    "id": 17565,
+    "name": "Transmute: Life to Earth",
+    "product": 7076,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 12803,
+        "count": 1
+      }
+    ],
+    "skill": 275,
+    "yellow": 275,
+    "grey": 290
+  },
+  {
+    "id": 11480,
+    "name": "Transmute: Mithril to Truesilver",
+    "product": 6037,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3860,
+        "count": 1
+      }
+    ],
+    "skill": 225,
+    "yellow": 240,
+    "grey": 280
+  },
+  {
+    "id": 17563,
+    "name": "Transmute: Undeath to Water",
+    "product": 7080,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 12808,
+        "count": 1
+      }
+    ],
+    "skill": 275,
+    "yellow": 275,
+    "grey": 290
+  },
+  {
+    "id": 17562,
+    "name": "Transmute: Water to Air",
+    "product": 7082,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 7080,
+        "count": 1
+      }
+    ],
+    "skill": 275,
+    "yellow": 275,
+    "grey": 290
+  },
+  {
+    "id": 17564,
+    "name": "Transmute: Water to Undeath",
+    "product": 12808,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 7080,
+        "count": 1
+      }
+    ],
+    "skill": 275,
+    "yellow": 275,
+    "grey": 290
+  },
+  {
+    "id": 3451,
+    "name": "Troll's Blood Elixir",
+    "product": 3826,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 3357,
+        "count": 1
+      },
+      {
+        "itemId": 2453,
+        "count": 1
+      },
+      {
+        "itemId": 3372,
+        "count": 1
+      }
+    ],
+    "skill": 180,
+    "yellow": 200,
+    "grey": 240
+  },
+  {
+    "id": 1249632,
+    "name": "Viridian Dye",
+    "product": 249431,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 249274,
+        "count": 2
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": null,
+    "yellow": 230,
+    "grey": 270
+  },
+  {
+    "id": 11458,
+    "name": "Wildvine Potion",
+    "product": 9144,
+    "qty": 1,
+    "reagents": [
+      {
+        "itemId": 8153,
+        "count": 1
+      },
+      {
+        "itemId": 8831,
+        "count": 1
+      },
+      {
+        "itemId": 8925,
+        "count": 1
+      }
+    ],
+    "skill": 225,
+    "yellow": 225,
+    "grey": 250
+  }
+]
