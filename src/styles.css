@@ -80,3 +80,13 @@ input.invalid { border-color: var(--neg); }
 .steppers button:first-child { border-top-right-radius: 6px; border-bottom: 0; }
 .steppers button:last-child { border-bottom-right-radius: 6px; }
 .fast { color: var(--pos); } .slow { color: var(--neg); }
+.source-cell { display: inline-flex; gap: 4px; align-items: center; }
+.source-tag { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 12px; font-weight: 600; cursor: help;
+  background: #2a2a31; color: var(--muted); }
+.source-trainer { background: #23324a; color: #8fb4f0; }
+.source-vendor { background: #2c3a24; color: #9fd27f; }
+.source-drop { background: #3d2a4a; color: #c99af0; }
+.source-quest { background: #4a3a1c; color: var(--accent); }
+.ah-badge { padding: 1px 5px; border-radius: 4px; font-size: 11px; font-weight: 700; border: 1px solid var(--accent); color: var(--accent); cursor: help; }
+.how-to-learn { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin-bottom: 12px;
+  display: grid; gap: 4px; }

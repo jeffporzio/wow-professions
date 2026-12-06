@@ -3,10 +3,12 @@ import { Link } from 'react-router-dom';
 import { calculate } from '../calc/calculate';
 import type { CalcResult } from '../calc/types';
 import { items as allItems, recipes as allRecipes } from '../data/recipes';
+import { recipeSource, recipeSources, type LearnedFrom } from '../data/sources';
 import type { ItemInfo, Recipe } from '../data/types';
+import type { RecipeSource } from '../data/wikiSource';
 import { ItemIcon, ThinIcon } from '../ui/ItemIcon';
 import { useMarket } from '../ui/market';
-import { parseCopper } from '../money/format';
+import { formatCopper, parseCopper } from '../money/format';
 import { Money } from '../ui/Money';
 import { Page } from '../ui/Page';
 import { StepInput } from '../ui/StepInput';
@@ -28,7 +30,15 @@ interface Row {
   days: number | null;
   skill: number | null;
   thin: boolean;
+  learned: LearnedFrom;
+  /** Price of the recipe item on this house, when any are listed. */
+  recipeOnAh: { price: number | null; qty: number } | null;
 }
+
+type SourceFilter = '' | 'trainer' | 'vendor' | 'drop' | 'quest' | 'unknown' | 'ah';
+const SOURCE_LABEL: Record<LearnedFrom['kind'], string> = {
+  trainer: 'Trainer', vendor: 'Vendor', drop: 'Drop', quest: 'Quest', unknown: 'Unknown',
+};
 
 type FilterKey = Exclude<SortKey, 'name'>;
 type FilterKind = 'money' | 'percent' | 'number';
@@ -100,12 +110,15 @@ export function sortRows(rows: Row[], key: SortKey, desc: boolean): Row[] {
   });
 }
 
-export function RecipeList({ recipes = allRecipes, items = allItems }: { recipes?: Recipe[]; items?: Record<number, ItemInfo> }) {
+export function RecipeList({ recipes = allRecipes, items = allItems, sources = recipeSources }: {
+  recipes?: Recipe[]; items?: Record<number, ItemInfo>; sources?: Record<number, RecipeSource>;
+}) {
   const { ctx, loading } = useMarket();
   const [sort, setSort] = useState<{ key: SortKey; desc: boolean }>({ key: 'profit', desc: true });
   const [query, setQuery] = useState('');
   const [filters, setFilters] = useState(EMPTY_FILTERS);
   const [hideThin, setHideThin] = useState(false);
+  const [source, setSource] = useState<SourceFilter>('');
 
   const rows = useMemo<Row[]>(() => {
     if (!ctx) return [];
@@ -116,6 +129,8 @@ export function RecipeList({ recipes = allRecipes, items = allItems }: { recipes
       const rec = ctx.snapshot.prices.get(recipe.product);
       const sold = rec?.soldPerDay ?? null;
       const listed = rec ? rec.qty : null;
+      const learned = recipeSource(recipe, sources, items);
+      const recipeRec = learned.itemId === null ? undefined : ctx.snapshot.prices.get(learned.itemId);
       const invest = result.cost === null ? null : Math.round(result.cost / result.crafts);
       return {
         recipe,
@@ -128,9 +143,11 @@ export function RecipeList({ recipes = allRecipes, items = allItems }: { recipes
         days: listed !== null && sold !== null && sold > 0 ? listed / sold : null,
         skill: recipe.skill ?? recipe.yellow,
         thin: all.some((l) => l.thin),
+        learned,
+        recipeOnAh: recipeRec && recipeRec.qty > 0 ? { price: recipeRec[ctx.basis] ?? recipeRec.minp, qty: recipeRec.qty } : null,
       };
     });
-  }, [recipes, ctx]);
+  }, [recipes, ctx, sources, items]);
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -145,6 +162,7 @@ export function RecipeList({ recipes = allRecipes, items = allItems }: { recipes
         if (!names.some((n) => n.toLowerCase().includes(q))) return false;
       }
       if (hideThin && r.thin) return false;
+      if (source === 'ah' ? !r.recipeOnAh : source && r.learned.kind !== source) return false;
       for (const b of bounds) {
         const v = sortValue(r, b.key) as number | null;
         if (v === null) return false;
@@ -154,7 +172,7 @@ export function RecipeList({ recipes = allRecipes, items = allItems }: { recipes
       return true;
     });
     return sortRows(filtered, sort.key, sort.desc);
-  }, [rows, query, filters, hideThin, sort, items]);
+  }, [rows, query, filters, hideThin, source, sort, items]);
 
   const clickSort = (key: SortKey) =>
     setSort((s) => (s.key === key ? { key, desc: !s.desc } : { key, desc: key !== 'name' }));
@@ -165,7 +183,18 @@ export function RecipeList({ recipes = allRecipes, items = allItems }: { recipes
         <input type="search" placeholder="Search recipes or reagents…" value={query} onChange={(e) => setQuery(e.target.value)} />
         <label><input type="checkbox" checked={hideThin} onChange={(e) => setHideThin(e.target.checked)} /> Hide thin markets</label>
         <span className="muted">{visible.length} of {rows.length} recipes</span>
-        <button type="button" onClick={() => { setFilters(EMPTY_FILTERS); setHideThin(false); setQuery(''); }}>Clear filters</button>
+        <label>Source{' '}
+          <select aria-label="Source" value={source} onChange={(e) => setSource(e.target.value as SourceFilter)}>
+            <option value="">Any</option>
+            <option value="trainer">Trainer</option>
+            <option value="vendor">Vendor</option>
+            <option value="drop">Drop</option>
+            <option value="quest">Quest</option>
+            <option value="unknown">Unknown</option>
+            <option value="ah">Recipe on AH</option>
+          </select>
+        </label>
+        <button type="button" onClick={() => { setFilters(EMPTY_FILTERS); setHideThin(false); setQuery(''); setSource(''); }}>Clear filters</button>
       </div>
       <div className="ranges">
         {FILTERS.map((f) => (
@@ -193,7 +222,9 @@ export function RecipeList({ recipes = allRecipes, items = allItems }: { recipes
             <tr>
               {COLUMNS.slice(0, 1).map((c) => <SortHeader key={c.key} col={c} sort={sort} onClick={clickSort} />)}
               <th>Reagents</th>
-              {COLUMNS.slice(1).map((c) => <SortHeader key={c.key} col={c} sort={sort} onClick={clickSort} />)}
+              {COLUMNS.slice(1, -1).map((c) => <SortHeader key={c.key} col={c} sort={sort} onClick={clickSort} />)}
+              <th>Source</th>
+              {COLUMNS.slice(-1).map((c) => <SortHeader key={c.key} col={c} sort={sort} onClick={clickSort} />)}
             </tr>
           </thead>
           <tbody>
@@ -215,6 +246,7 @@ export function RecipeList({ recipes = allRecipes, items = allItems }: { recipes
                 <td>{r.sold === null ? '—' : Math.round(r.sold).toLocaleString()}</td>
                 <td data-testid="listed">{r.listed === null ? '—' : r.listed.toLocaleString()}</td>
                 <td data-testid="days" className={daysClass(r.days)}>{formatDays(r.days)}</td>
+                <td data-testid="source"><SourceTag learned={r.learned} onAh={r.recipeOnAh} /></td>
                 <td data-testid="skill" className={r.recipe.skill === null ? 'muted' : undefined}
                   title={r.recipe.skill === null ? 'Trainer recipe: showing the level it turns yellow' : undefined}>
                   {r.skill ?? '—'}
@@ -263,4 +295,17 @@ function formatDays(d: number | null): string {
 function daysClass(d: number | null): string | undefined {
   if (d === null) return undefined;
   return d <= 2 ? 'fast' : d >= 14 ? 'slow' : undefined;
+}
+
+export function SourceTag({ learned, onAh }: { learned: LearnedFrom; onAh: { price: number | null; qty: number } | null }) {
+  const label = SOURCE_LABEL[learned.kind];
+  const title = learned.kind === 'trainer' ? 'Learned from a trainer' : learned.source?.text || 'Source unknown';
+  return (
+    <span className="source-cell">
+      <span className={`source-tag source-${learned.kind}`} title={title}>{label}</span>
+      {onAh && (
+        <span className="ah-badge" title={`Recipe listed on this AH: ${onAh.qty} at ${formatCopper(onAh.price)}`}>AH</span>
+      )}
+    </span>
+  );
 }

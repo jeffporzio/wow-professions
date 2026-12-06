@@ -26,7 +26,7 @@ export function recipe(id: number, product: number, qty: number, reagents: [numb
   return {
     id, name: `R${id}`, product, qty,
     reagents: reagents.map(([itemId, count]) => ({ itemId, count })),
-    skill: 100, yellow: 110, grey: 130,
+    skill: 100, yellow: 110, grey: 130, recipeItems: [],
   };
 }
 

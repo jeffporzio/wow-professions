@@ -1,13 +1,13 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { loadOverrides } from '../overrides/overrides';
-import { fxItems, fxMarket, fxRecipes, renderWithMarket } from '../test-utils';
+import { fxItems, fxMarket, fxRecipes, fxSources, renderWithMarket } from '../test-utils';
 import { RecipeDetail } from './RecipeDetail';
 
 const oilFlask = { ...fxRecipes[0], id: 5, name: 'Oil Flask', product: 100, reagents: [{ itemId: 103, count: 1 }] };
 const all = [...fxRecipes, oilFlask];
 const view = (id: number, market = fxMarket()) =>
-  renderWithMarket(<RecipeDetail recipes={all} items={fxItems} />, market, `/recipe/${id}`, '/recipe/:spellId');
+  renderWithMarket(<RecipeDetail recipes={all} items={fxItems} sources={fxSources} />, market, `/recipe/${id}`, '/recipe/:spellId');
 const row = (name: string) => screen.getByTestId(`reagent-${name}`);
 const total = (label: string) => screen.getByTestId(`total-${label}`);
 
@@ -175,4 +175,29 @@ test('price input has steppers starting from the market price', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Increase Price Peacebloom' }));
   // starts from the shown market price (1s), steps by its largest coin: 2s
   expect(screen.getByLabelText('Price Peacebloom')).toHaveValue('2s');
+});
+
+describe('how to learn', () => {
+  test('trainer recipe', () => {
+    view(1);
+    expect(screen.getByTestId('how-to-learn')).toHaveTextContent('Learned from an alchemy trainer');
+  });
+
+  test('vendor recipe: wiki text, Classic label, link, not on AH', () => {
+    view(2);
+    const box = screen.getByTestId('how-to-learn');
+    expect(box).toHaveTextContent('Vendor');
+    expect(box).toHaveTextContent('Sold by Hagrus in Durotar for 20s.');
+    expect(box).toHaveTextContent('Classic source');
+    expect(within(box).getByRole('link', { name: /warcraft.wiki.gg/ })).toHaveAttribute('href', fxSources[500].url);
+    expect(box).toHaveTextContent('Recipe: Losing Potion is not listed on this auction house');
+  });
+
+  test('drop recipe on the AH shows its price and count, Forever label', () => {
+    view(3);
+    const box = screen.getByTestId('how-to-learn');
+    expect(box).toHaveTextContent('Forever');
+    expect(box).not.toHaveTextContent('Classic source');
+    expect(box).toHaveTextContent('Recipe: Unlisted Potion on this AH: 3 listed at 2g 50s');
+  });
 });

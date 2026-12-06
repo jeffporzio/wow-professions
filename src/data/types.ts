@@ -13,6 +13,8 @@ export interface Recipe {
   skill: number | null;
   yellow: number | null;
   grey: number | null;
+  /** Items that teach this recipe; empty means a trainer teaches it. */
+  recipeItems: number[];
 }
 
 export interface ItemInfo {

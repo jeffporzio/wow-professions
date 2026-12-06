@@ -1,9 +1,9 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { fxItems, fxMarket, fxRecipes, renderWithMarket } from '../test-utils';
+import { fxItems, fxMarket, fxRecipes, fxSources, renderWithMarket } from '../test-utils';
 import { RecipeList } from './RecipeList';
 
-const view = (m = fxMarket()) => renderWithMarket(<RecipeList recipes={fxRecipes} items={fxItems} />, m);
+const view = (m = fxMarket()) => renderWithMarket(<RecipeList recipes={fxRecipes} items={fxItems} sources={fxSources} />, m);
 const names = () => screen.getAllByTestId('recipe-row').map((r) => within(r).getByRole('link').textContent);
 
 test('sorts by profit per craft desc by default, null profit last', () => {
@@ -187,4 +187,22 @@ describe('churn', () => {
     await userEvent.click(screen.getByRole('button', { name: /^listed/i }));
     expect(names()).toHaveLength(4);
   });
+});
+
+test('source column: trainer, vendor, drop with an AH badge when the recipe is listed', () => {
+  view();
+  const src = (name: string) => within(screen.getAllByTestId('recipe-row').find((r) => r.textContent!.includes(name))!).getByTestId('source');
+  expect(src('Profitable Potion')).toHaveTextContent('Trainer');
+  expect(src('Losing Potion')).toHaveTextContent('Vendor');
+  expect(src('Losing Potion')).not.toHaveTextContent('AH');
+  expect(src('Unlisted Potion')).toHaveTextContent('Drop');
+  expect(within(src('Unlisted Potion')).getByText('AH')).toHaveAttribute('title', expect.stringContaining('2g 50s'));
+});
+
+test('source filter', async () => {
+  view();
+  await userEvent.selectOptions(screen.getByLabelText('Source'), 'trainer');
+  expect(names()).toEqual(['Profitable Potion', 'Fire Oil Test']);
+  await userEvent.selectOptions(screen.getByLabelText('Source'), 'ah');
+  expect(names()).toEqual(['Unlisted Potion']);
 });

@@ -4,9 +4,12 @@ import { breakdown } from '../calc/breakdown';
 import { calculate } from '../calc/calculate';
 import type { LineOverride, OutputLine, ReagentLine, RecipeOverrides } from '../calc/types';
 import { items as allItems, recipes as allRecipes } from '../data/recipes';
+import { recipeSource, recipeSources } from '../data/sources';
 import type { ItemInfo, Recipe } from '../data/types';
+import type { RecipeSource } from '../data/wikiSource';
 import { formatCopper, parseCopper } from '../money/format';
 import { loadOverrides, saveOverrides } from '../overrides/overrides';
+import { HowToLearn } from '../ui/HowToLearn';
 import { IngredientTree } from '../ui/IngredientTree';
 import { ItemIcon, ThinIcon } from '../ui/ItemIcon';
 import { useMarket } from '../ui/market';
@@ -18,9 +21,10 @@ import { StepInput } from '../ui/StepInput';
 interface Props {
   recipes?: Recipe[];
   items?: Record<number, ItemInfo>;
+  sources?: Record<number, RecipeSource>;
 }
 
-export function RecipeDetail({ recipes = allRecipes, items = allItems }: Props) {
+export function RecipeDetail({ recipes = allRecipes, items = allItems, sources = recipeSources }: Props) {
   const { spellId } = useParams();
   const recipe = recipes.find((r) => String(r.id) === spellId);
   if (!recipe) {
@@ -31,10 +35,10 @@ export function RecipeDetail({ recipes = allRecipes, items = allItems }: Props) 
       </Page>
     );
   }
-  return <Detail recipe={recipe} items={items} />;
+  return <Detail recipe={recipe} items={items} sources={sources} />;
 }
 
-function Detail({ recipe, items }: { recipe: Recipe; items: Record<number, ItemInfo> }) {
+function Detail({ recipe, items, sources }: { recipe: Recipe; items: Record<number, ItemInfo>; sources: Record<number, RecipeSource> }) {
   const { ctx, house } = useMarket();
   const houseId = house ? `${house.region}:${house.id}` : '';
   const [o, setO] = useState<RecipeOverrides>(() => loadOverrides(houseId, recipe.id));
@@ -84,6 +88,7 @@ function Detail({ recipe, items }: { recipe: Recipe; items: Record<number, ItemI
           Reset
         </button>
       </div>
+      <HowToLearn learned={recipeSource(recipe, sources, items)} items={items} />
       {!result ? (
         <p className="muted">Waiting for prices…</p>
       ) : (

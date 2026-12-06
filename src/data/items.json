@@ -111,6 +111,34 @@
     "cls": null,
     "sub": null
   },
+  "2553": {
+    "name": "Recipe: Elixir of Minor Agility",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "2554": {
+    "name": "Deprecated Recipe: Elixir of Fortitude",
+    "icon": "inv_scroll_05",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "2555": {
+    "name": "Recipe: Swiftness Potion",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "2556": {
+    "name": "Item 2556",
+    "icon": "inv_misc_questionmark",
+    "q": 1,
+    "cls": null,
+    "sub": null
+  },
   "3355": {
     "name": "Wild Steelbloom",
     "icon": "inv_misc_flower_01",
@@ -230,6 +258,34 @@
     "cls": 0,
     "sub": 2
   },
+  "3393": {
+    "name": "Recipe: Minor Magic Resistance Potion",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "3394": {
+    "name": "Recipe: Potion of Poison Cleansing",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "3395": {
+    "name": "Recipe: Limited Invulnerability Potion",
+    "icon": "inv_scroll_03",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "3396": {
+    "name": "Recipe: Elixir of Lesser Agility",
+    "icon": "inv_scroll_03",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
   "3575": {
     "name": "Iron Bar",
     "icon": "inv_ingot_iron",
@@ -321,6 +377,27 @@
     "cls": 0,
     "sub": 8
   },
+  "3830": {
+    "name": "Recipe: Elixir of Lesser Fortitude",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "3831": {
+    "name": "Recipe: Troll's Blood Elixir",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "3832": {
+    "name": "Recipe: Elixir of Detect Lesser Invisibility",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
   "3858": {
     "name": "Mithril Ore",
     "icon": "inv_ore_mithril_02",
@@ -356,12 +433,26 @@
     "cls": 0,
     "sub": 1
   },
+  "4597": {
+    "name": "Recipe: Minor Discolored Healing Potion",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
   "4623": {
     "name": "Lesser Stoneshield Potion",
     "icon": "inv_potion_67",
     "q": 1,
     "cls": 0,
     "sub": 1
+  },
+  "4624": {
+    "name": "Recipe: Lesser Stoneshield Potion",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
   },
   "4625": {
     "name": "Firebloom",
@@ -404,6 +495,27 @@
     "q": 1,
     "cls": 7,
     "sub": 11
+  },
+  "5640": {
+    "name": "Recipe: Rage Potion",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "5642": {
+    "name": "Recipe: Free Action Potion",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "5643": {
+    "name": "Recipe: Great Rage Potion",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
   },
   "5996": {
     "name": "Draught of Water Breathing",
@@ -461,12 +573,61 @@
     "cls": 0,
     "sub": 1
   },
+  "6053": {
+    "name": "Recipe: Holy Protection Potion",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "6054": {
+    "name": "Recipe: Shadow Protection Potion",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "6055": {
+    "name": "Recipe: Fire Protection Potion",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "6056": {
+    "name": "Recipe: Frost Protection Potion",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "6057": {
+    "name": "Recipe: Nature Protection Potion",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "6068": {
+    "name": "Recipe: Shadow Oil",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
   "6149": {
     "name": "Greater Mana Potion",
     "icon": "inv_potion_73",
     "q": 1,
     "cls": 0,
     "sub": 1
+  },
+  "6211": {
+    "name": "Recipe: Elixir of Ogre's Strength",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
   },
   "6358": {
     "name": "Oily Blackmouth",
@@ -523,6 +684,13 @@
     "q": 1,
     "cls": 0,
     "sub": 2
+  },
+  "6663": {
+    "name": "Recipe: Elixir of Giant Growth",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
   },
   "7067": {
     "name": "Elemental Earth",
@@ -811,6 +979,90 @@
     "cls": 0,
     "sub": 2
   },
+  "9293": {
+    "name": "Recipe: Magic Resistance Potion",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "9294": {
+    "name": "Recipe: Wildvine Potion",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "9295": {
+    "name": "Recipe: Invisibility Potion",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "9296": {
+    "name": "Recipe: Gift of Arthas",
+    "icon": "inv_scroll_05",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "9297": {
+    "name": "Recipe: Draught of Dream Vision",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "9298": {
+    "name": "Recipe: Elixir of Giants",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "9300": {
+    "name": "Recipe: Potion of Demon Slaying",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "9301": {
+    "name": "Recipe: Elixir of Shadow Power",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "9302": {
+    "name": "Recipe: Ghost Dye",
+    "icon": "inv_scroll_05",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "9303": {
+    "name": "Recipe: Philosopher's Stone",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "9304": {
+    "name": "Recipe: Transmute Iron to Gold",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "9305": {
+    "name": "Recipe: Transmute Mithril to Truesilver",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
   "10286": {
     "name": "Heart of the Wild",
     "icon": "inv_misc_herb_08",
@@ -831,6 +1083,13 @@
     "q": 1,
     "cls": 7,
     "sub": 7
+  },
+  "10644": {
+    "name": "Recipe: Goblin Rocket Fuel",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
   },
   "11083": {
     "name": "Soul Dust",
@@ -901,6 +1160,13 @@
     "q": 1,
     "cls": 12,
     "sub": 0
+  },
+  "12958": {
+    "name": "Recipe: Transmute Arcanite",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
   },
   "13422": {
     "name": "Stonescale Eel",
@@ -1070,6 +1336,174 @@
     "cls": 7,
     "sub": 9
   },
+  "13476": {
+    "name": "Recipe: Mighty Rage Potion",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "13477": {
+    "name": "Recipe: Superior Mana Potion",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "13478": {
+    "name": "Recipe: Elixir of Superior Defense",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "13479": {
+    "name": "Recipe: Elixir of the Sages",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "13481": {
+    "name": "Recipe: Elixir of Brute Force",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "13482": {
+    "name": "Recipe: Transmute Air to Fire",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "13483": {
+    "name": "Recipe: Transmute Fire to Earth",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "13484": {
+    "name": "Recipe: Transmute Earth to Water",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "13485": {
+    "name": "Recipe: Transmute Water to Air",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "13486": {
+    "name": "Recipe: Transmute Undeath to Water",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "13487": {
+    "name": "Recipe: Transmute Water to Undeath",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "13488": {
+    "name": "Recipe: Transmute Life to Earth",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "13489": {
+    "name": "Recipe: Transmute Earth to Life",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "13490": {
+    "name": "Recipe: Greater Stoneshield Potion",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "13491": {
+    "name": "Recipe: Elixir of the Mongoose",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "13492": {
+    "name": "Recipe: Purification Potion",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "13493": {
+    "name": "Recipe: Greater Arcane Elixir",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "13494": {
+    "name": "Recipe: Greater Fire Protection Potion",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "13495": {
+    "name": "Recipe: Greater Frost Protection Potion",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "13496": {
+    "name": "Recipe: Greater Nature Protection Potion",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "13497": {
+    "name": "Recipe: Greater Arcane Protection Potion",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "13499": {
+    "name": "Recipe: Greater Shadow Protection Potion",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "13500": {
+    "name": "Recipe: Greater Holy Protection Potion",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "13501": {
+    "name": "Recipe: Major Mana Potion",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
   "13503": {
     "name": "Alchemist's Stone",
     "icon": "inv_misc_orb_02",
@@ -1112,6 +1546,55 @@
     "cls": 0,
     "sub": 3
   },
+  "13517": {
+    "name": "Recipe: Alchemist's Stone",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "13518": {
+    "name": "Recipe: Flask of Petrification",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "13519": {
+    "name": "Recipe: Flask of the Titans",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "13520": {
+    "name": "Recipe: Flask of Distilled Wisdom",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "13521": {
+    "name": "Recipe: Flask of Supreme Power",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "13522": {
+    "name": "Recipe: Flask of Chromatic Resistance",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "14634": {
+    "name": "Recipe: Frost Oil",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
   "15410": {
     "name": "Scale of Onyxia",
     "icon": "inv_misc_monsterscales_07",
@@ -1133,6 +1616,13 @@
     "cls": 0,
     "sub": 2
   },
+  "17709": {
+    "name": "Recipe: Elixir of Frost Power",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
   "17967": {
     "name": "Refined Scale of Onyxia",
     "icon": "inv_misc_monsterscales_07",
@@ -1153,6 +1643,13 @@
     "q": 1,
     "cls": 7,
     "sub": 11
+  },
+  "18257": {
+    "name": "Recipe: Major Rejuvenation Potion",
+    "icon": "inv_scroll_05",
+    "q": 3,
+    "cls": 9,
+    "sub": 6
   },
   "18294": {
     "name": "Draught of Greater Water Breathing",
@@ -1203,6 +1700,41 @@
     "cls": 0,
     "sub": 1
   },
+  "20011": {
+    "name": "Recipe: Mageblood Elixir",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "20012": {
+    "name": "Recipe: Greater Dreamless Sleep",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "20013": {
+    "name": "Recipe: Living Action Potion",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "20014": {
+    "name": "Recipe: Major Troll's Blood Elixir",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "20761": {
+    "name": "Recipe: Transmute Elemental Fire",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
   "21546": {
     "name": "Elixir of Holy Power",
     "icon": "inv_potion_62",
@@ -1210,12 +1742,26 @@
     "cls": 0,
     "sub": 2
   },
+  "21547": {
+    "name": "Recipe: Elixir of Holy Power",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
   "210708": {
     "name": "Elixir of Coalesced Regret",
     "icon": "inv_potion_19",
     "q": 1,
     "cls": 0,
     "sub": 8
+  },
+  "210709": {
+    "name": "Recipe: Elixir of Coalesced Regret",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
   },
   "213371": {
     "name": "Crate of Tainted Gniodine Solution",
@@ -1238,6 +1784,13 @@
     "cls": null,
     "sub": null
   },
+  "215163": {
+    "name": "Recipe: Mildly-Irradiated Rejuvenation Potion",
+    "icon": "inv_scroll_03",
+    "q": 4,
+    "cls": 9,
+    "sub": 6
+  },
   "215430": {
     "name": "Gnomeregan Fallout",
     "icon": "inv_misc_powder_feliron",
@@ -1245,12 +1798,33 @@
     "cls": 7,
     "sub": 1
   },
+  "215433": {
+    "name": "Recipe: Insulating Gniodine",
+    "icon": "inv_scroll_03",
+    "q": 3,
+    "cls": 9,
+    "sub": 6
+  },
+  "215434": {
+    "name": "UNUSED",
+    "icon": "inv_scroll_03",
+    "q": 4,
+    "cls": 9,
+    "sub": 6
+  },
   "217398": {
     "name": "Lesser Arcane Elixir",
     "icon": "inv_potion_108",
     "q": 1,
     "cls": 0,
     "sub": 2
+  },
+  "217399": {
+    "name": "Recipe: Lesser Arcane Elixir",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
   },
   "220688": {
     "name": "Item 220688",
@@ -1378,12 +1952,82 @@
     "cls": 7,
     "sub": 9
   },
+  "234252": {
+    "name": "Item 234252",
+    "icon": "inv_misc_questionmark",
+    "q": 1,
+    "cls": null,
+    "sub": null
+  },
+  "234253": {
+    "name": "Item 234253",
+    "icon": "inv_misc_questionmark",
+    "q": 1,
+    "cls": null,
+    "sub": null
+  },
+  "234255": {
+    "name": "Item 234255",
+    "icon": "inv_misc_questionmark",
+    "q": 1,
+    "cls": null,
+    "sub": null
+  },
+  "234256": {
+    "name": "Item 234256",
+    "icon": "inv_misc_questionmark",
+    "q": 1,
+    "cls": null,
+    "sub": null
+  },
+  "234257": {
+    "name": "Item 234257",
+    "icon": "inv_misc_questionmark",
+    "q": 1,
+    "cls": null,
+    "sub": null
+  },
+  "234258": {
+    "name": "Item 234258",
+    "icon": "inv_misc_questionmark",
+    "q": 1,
+    "cls": null,
+    "sub": null
+  },
+  "234259": {
+    "name": "Item 234259",
+    "icon": "inv_misc_questionmark",
+    "q": 1,
+    "cls": null,
+    "sub": null
+  },
+  "234260": {
+    "name": "Item 234260",
+    "icon": "inv_misc_questionmark",
+    "q": 1,
+    "cls": null,
+    "sub": null
+  },
+  "236754": {
+    "name": "Recipe: Distilled Firewater",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
   "241650": {
     "name": "Major Discolored Healing Potion",
     "icon": "inv_potion_40",
     "q": 1,
     "cls": 0,
     "sub": 1
+  },
+  "241651": {
+    "name": "Recipe: Major Discolored Healing Potion",
+    "icon": "inv_scroll_06",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
   },
   "246948": {
     "name": "Distilled Firewater",
@@ -1714,6 +2358,202 @@
     "cls": 0,
     "sub": 2
   },
+  "250362": {
+    "name": "Item 250362",
+    "icon": "inv_misc_questionmark",
+    "q": 1,
+    "cls": null,
+    "sub": null
+  },
+  "250363": {
+    "name": "Recipe: Potion of Predatory Senses",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250364": {
+    "name": "Recipe: Elixir of Cunning",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250365": {
+    "name": "Recipe: Elixir of the Phalanx",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250366": {
+    "name": "Recipe: Minor Cleric's Elixir",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250367": {
+    "name": "Recipe: Lesser Cleric's Elixir",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250368": {
+    "name": "Recipe: Cleric's Elixir",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250369": {
+    "name": "Recipe: Greater Cleric's Elixir",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250370": {
+    "name": "Recipe: Elixir of Fortitude",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250371": {
+    "name": "Recipe: Elixir of Greater Fortitude",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250372": {
+    "name": "Recipe: Elixir of Wicked Regeneration",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250373": {
+    "name": "Recipe: Elixir of the Owl",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250374": {
+    "name": "Recipe: Elixir of Sages",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250375": {
+    "name": "Recipe: Minor Mageblood Elixir",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250376": {
+    "name": "Recipe: Lesser Mageblood Elixir",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250377": {
+    "name": "Recipe: Greater Mageblood Elixir",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250378": {
+    "name": "Recipe: Lesser Arcane Elixir",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250379": {
+    "name": "Recipe: Elixir of Nature Power",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250380": {
+    "name": "Recipe: Elixir of Minor Spirit",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250381": {
+    "name": "Recipe: Elixir of Lesser Spirit",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250382": {
+    "name": "Recipe: Elixir of Spirit",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250383": {
+    "name": "Recipe: Elixir of Greater Spirit",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250384": {
+    "name": "Recipe: Elixir of the Whale",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250385": {
+    "name": "Recipe: Elixir of Strength",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250386": {
+    "name": "Recipe: Elixir of Ferocity",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250387": {
+    "name": "Recipe: Elixir of the Grizzly",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250388": {
+    "name": "Recipe: Elixir of Lesser Intellect",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250389": {
+    "name": "Recipe: Elixir of Intellect",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
   "250932": {
     "name": "Minor Spellblasting Potion",
     "icon": "trade_alchemy_dpotion_d14",
@@ -1875,6 +2715,167 @@
     "cls": 0,
     "sub": 1
   },
+  "250976": {
+    "name": "Recipe: Minor Spellblasting Potion",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250977": {
+    "name": "Recipe: Lesser Spellblasting Potion",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250978": {
+    "name": "Recipe: Spellblasting Potion",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250979": {
+    "name": "Recipe: Greater Spellblasting Potion",
+    "icon": "inv_scroll_03",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "250980": {
+    "name": "Recipe: Superior Spellblasting Potion",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250981": {
+    "name": "Recipe: Major Spellblasting Potion",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250982": {
+    "name": "Recipe: Minor Frenzy Potion",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250983": {
+    "name": "Recipe: Lesser Frenzy Potion",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250984": {
+    "name": "Recipe: Frenzy Potion",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250985": {
+    "name": "Recipe: Greater Frenzy Potion",
+    "icon": "inv_scroll_03",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "250986": {
+    "name": "Recipe: Superior Frenzy Potion",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250987": {
+    "name": "Recipe: Major Frenzy Potion",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250988": {
+    "name": "Recipe: Minor Mender's Potion",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250989": {
+    "name": "Recipe: Lesser Mender's Potion",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250990": {
+    "name": "Recipe: Mender's Potion",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250991": {
+    "name": "Recipe: Greater Mender's Potion",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250992": {
+    "name": "Recipe: Superior Mender's Potion",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250993": {
+    "name": "Recipe: Major Mender's Potion",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250994": {
+    "name": "Recipe: Potion of Venomous Blood",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250995": {
+    "name": "Recipe: Caustic Smog Potion",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250997": {
+    "name": "Recipe: Dragonfire Potion",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250998": {
+    "name": "Recipe: Potion of Elemental Purging",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "250999": {
+    "name": "Recipe: Potion of Beast Slaying",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
   "251290": {
     "name": "Legionite Bar",
     "icon": "inv_blacksmithing_70_demonsteelbar",
@@ -1888,6 +2889,20 @@
     "q": 2,
     "cls": 7,
     "sub": 7
+  },
+  "273085": {
+    "name": "Blueprint: Fermenter",
+    "icon": "inv_garrison_blueprints3",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
+  },
+  "273112": {
+    "name": "Blueprint: Alchemy Laboratory",
+    "icon": "inv_garrison_blueprints3",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
   },
   "273125": {
     "name": "Lich's Index Finger",
@@ -1924,6 +2939,34 @@
     "cls": 0,
     "sub": 3
   },
+  "274277": {
+    "name": "Recipe: Flask of Natural Accuracy",
+    "icon": "inv_scroll_04",
+    "q": 3,
+    "cls": 9,
+    "sub": 6
+  },
+  "274278": {
+    "name": "Recipe: Flask of Natural Aggression",
+    "icon": "inv_scroll_04",
+    "q": 3,
+    "cls": 9,
+    "sub": 6
+  },
+  "274279": {
+    "name": "Recipe: Flask of Natural Precision",
+    "icon": "inv_scroll_04",
+    "q": 3,
+    "cls": 9,
+    "sub": 6
+  },
+  "274280": {
+    "name": "Recipe: Flask of Natural Swiftness",
+    "icon": "inv_scroll_04",
+    "q": 3,
+    "cls": 9,
+    "sub": 6
+  },
   "279956": {
     "name": "Mana Well",
     "icon": "spell_arcane_manatap",
@@ -1944,5 +2987,19 @@
     "q": 1,
     "cls": 0,
     "sub": 8
+  },
+  "284871": {
+    "name": "Recipe: Transmute Legionite",
+    "icon": "inv_scroll_03",
+    "q": 1,
+    "cls": 9,
+    "sub": 6
+  },
+  "288206": {
+    "name": "Recipe: Draught of Water Walking",
+    "icon": "inv_scroll_03",
+    "q": 2,
+    "cls": 9,
+    "sub": 6
   }
 }

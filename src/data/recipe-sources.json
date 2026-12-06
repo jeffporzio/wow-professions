@@ -1,0 +1,908 @@
+{
+  "2553": {
+    "kind": "drop",
+    "text": "This item is a world drop. The recipe does not bind and can be sold. Since it can only be used by alchemists, it is often sold in the auction house.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_Minor_Agility",
+    "forever": false
+  },
+  "2554": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Deprecated_Recipe:_Elixir_of_Fortitude",
+    "forever": false
+  },
+  "2555": {
+    "kind": "drop",
+    "text": "The Recipe: Swiftness Potion is a world drop from mobs around level 20. The relative difficulty of finding this recipe coupled with the great popularity of Swiftness Potions means that this recipe far too expensive for many beginning alchemists to buy, despite the low Alchemy requirement.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Swiftness_Potion",
+    "forever": false
+  },
+  "2556": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Item_2556",
+    "forever": false
+  },
+  "3393": {
+    "kind": "drop",
+    "text": "The Recipe: Minor Magic Resistance Potion is a world drop.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Minor_Magic_Resistance_Potion",
+    "forever": false
+  },
+  "3394": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Potion_of_Poison_Cleansing",
+    "forever": false
+  },
+  "3395": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Limited_Invulnerability_Potion",
+    "forever": false
+  },
+  "3396": {
+    "kind": "drop",
+    "text": "Recipe: Elixir of Lesser Agility is a world drop.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_Lesser_Agility",
+    "forever": false
+  },
+  "3830": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_Lesser_Fortitude",
+    "forever": false
+  },
+  "3831": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Troll's_Blood_Elixir",
+    "forever": false
+  },
+  "3832": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_Detect_Lesser_Invisibility",
+    "forever": false
+  },
+  "4597": {
+    "kind": "quest",
+    "text": "Recipe: Minor Discolored Healing Potion is a quest reward from My First Real Potion in Westfall or Wild Eyes in Silverpine Forest, offered to characters who have chosen Alchemy as one of their primary professions in . The recipe teaches Minor Discolored Healing Potion, the first in a series of six kiss-curse health potions.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Minor_Discolored_Healing_Potion",
+    "forever": true
+  },
+  "4624": {
+    "kind": "quest",
+    "text": "The Recipe: Lesser Stoneshield Potion was a quest reward from Liquid Stone.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Lesser_Stoneshield_Potion",
+    "forever": false
+  },
+  "5640": {
+    "kind": "vendor",
+    "text": "The Recipe: Rage Potion can be purchased for 1s from: Defias Profiteer in Westfall; Hagrus in Durotar; Xandar Goodbeard in Loch Modan; Ranik in The Barrens",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Rage_Potion",
+    "forever": false
+  },
+  "5642": {
+    "kind": "vendor",
+    "text": "Recipe: Free Action Potion can be purchased for 18s in limited quantity from the following: Ulthir in Darnassus; Soolie Berryfizz in Ironforge; Kor'geld in Orgrimmar",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Free_Action_Potion",
+    "forever": false
+  },
+  "5643": {
+    "kind": "vendor",
+    "text": "This item can be purchased for 20s from: Hagrus in Durotar; Ulthir in Teldrassil",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Great_Rage_Potion",
+    "forever": false
+  },
+  "6053": {
+    "kind": "vendor",
+    "text": "Recipe: Holy Protection Potion can be purchased for 8s from: Xandar Goodbeard in Loch Modan; Hula'mahi in The Barrens; Kzixx in Duskwood",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Holy_Protection_Potion",
+    "forever": false
+  },
+  "6054": {
+    "kind": "vendor",
+    "text": "The Recipe: Shadow Protection Potion can be purchased for 9s from: Christoph Jeffcoat in Hillsbrad Foothills; Harklan Moongrove in Ashenvale",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Shadow_Protection_Potion",
+    "forever": false
+  },
+  "6055": {
+    "kind": "vendor",
+    "text": "This item is sold by the following vendors: Jeeda in Stonetalon Mountains; Nandar Branson in Hillsbrad Foothills",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Fire_Protection_Potion",
+    "forever": false
+  },
+  "6056": {
+    "kind": "vendor",
+    "text": "Recipe: Frost Protection Potion is sold by the following vendors: Drovnar Strongbrew in Arathi Highlands; Glyx Brewright in Booty Bay",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Frost_Protection_Potion",
+    "forever": false
+  },
+  "6057": {
+    "kind": "vendor",
+    "text": "This item is sold by the following vendors: Bronk in Feralas; Logannas in Feralas; Glyx Brewright in Booty Bay; Alchemist Pestlezugg in Tanaris",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Nature_Protection_Potion",
+    "forever": false
+  },
+  "6068": {
+    "kind": "vendor",
+    "text": "The Recipe: Shadow Oil was sold by: icon=Goblin Male at Raven Hill in Duskwood; icon=Tauren Male at Freewind Post in Thousand Needles; Vendor-Tron 1000 in Desolace",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Shadow_Oil",
+    "forever": false
+  },
+  "6211": {
+    "kind": "drop",
+    "text": "Recipe: Elixir of Ogre's Strength is a world drop from mobs in the Eastern Kingdoms and Kalimdor.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_Ogre's_Strength",
+    "forever": false
+  },
+  "6663": {
+    "kind": "drop",
+    "text": "Recipe: Elixir of Giant Growth drops from mobs in the Northern Barrens and the Southern Barrens.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_Giant_Growth",
+    "forever": false
+  },
+  "9293": {
+    "kind": "drop",
+    "text": "The Recipe: Magic Resistance Potion is a world drop.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Magic_Resistance_Potion",
+    "forever": false
+  },
+  "9294": {
+    "kind": "drop",
+    "text": "The Recipe: Wildvine Potion drops from trolls in Stranglethorn Vale. Prior to the Cataclysm trolls in the Hinterlands could also be found dropping this item.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Wildvine_Potion",
+    "forever": false
+  },
+  "9295": {
+    "kind": "drop",
+    "text": "Recipe: Invisibility Potion is a random world drop from level 40-56 mobs.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Invisibility_Potion",
+    "forever": false
+  },
+  "9296": {
+    "kind": "drop",
+    "text": "The Recipe: Gift of Arthas drops from the following undead in the Western Plaguelands: Skeletal Flayer; Tracker; Putridius",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Gift_of_Arthas",
+    "forever": false
+  },
+  "9297": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Draught_of_Dream_Vision",
+    "forever": false
+  },
+  "9298": {
+    "kind": "drop",
+    "text": "World drop (levels 40–55).",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_Giants",
+    "forever": false
+  },
+  "9300": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Potion_of_Demon_Slaying",
+    "forever": false
+  },
+  "9301": {
+    "kind": "vendor",
+    "text": "The Recipe: Elixir of Shadow Power can be purchased for 1g from: Algernon in Tirisfal Glades; Maria Lumere in Stormwind City",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_Shadow_Power",
+    "forever": false
+  },
+  "9302": {
+    "kind": "vendor",
+    "text": "This item is sold for 22s 50c by: Logannas in Feathermoon Stronghold in Feralas; Bronk in Camp Mojache in Feralas",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Ghost_Dye",
+    "forever": false
+  },
+  "9303": {
+    "kind": "vendor",
+    "text": "Recipe: Philosopher's Stone is sold by Alchemist Pestlezugg in Tanaris for 80s.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Philosopher's_Stone",
+    "forever": false
+  },
+  "9304": {
+    "kind": "vendor",
+    "text": "Recipe: Transmute Iron to Gold can be purchased for 80s from Alchemist Pestlezugg in Tanaris.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Transmute_Iron_to_Gold",
+    "forever": false
+  },
+  "9305": {
+    "kind": "vendor",
+    "text": "Recipe: Transmute Mithril to Truesilver can be purchased for 80s from Alchemist Pestlezugg in Tanaris.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Transmute_Mithril_to_Truesilver",
+    "forever": false
+  },
+  "10644": {
+    "kind": "trainer",
+    "text": "Recipe: Goblin Rocket Fuel is created with Goblin Engineering (205); taught by the following trainers for 4g 10s:",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Goblin_Rocket_Fuel",
+    "forever": false
+  },
+  "12958": {
+    "kind": "vendor",
+    "text": "Recipe: Transmute Arcanite can be purchased for 5g from Alchemist Pestlezugg in Tanaris.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Transmute_Arcanite",
+    "forever": false
+  },
+  "13476": {
+    "kind": "drop",
+    "text": "Recipe: Mighty Rage Potion was dropped by Blackrock Slayer in Burning Steppes.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Mighty_Rage_Potion",
+    "forever": false
+  },
+  "13477": {
+    "kind": "vendor",
+    "text": "Recipe: Superior Mana Potion is sold in limited quantity by Algernon in the Undercity or Ulthir in Darnassus for 1g 35s.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Superior_Mana_Potion",
+    "forever": false
+  },
+  "13478": {
+    "kind": "vendor",
+    "text": "Recipe: Elixir of Superior Defense is sold in limited supply by in Ironforge and in Orgrimmar for 1g 30s.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_Superior_Defense",
+    "forever": false
+  },
+  "13479": {
+    "kind": "drop",
+    "text": "The Recipe: Elixir of the Sages dropped from the following members of the Scarlet Crusade in the Eastern Plaguelands: Scarlet Archmage; Scarlet Curate; Scarlet Enchanter; Scarlet Cleric; Scarlet Inquisitor",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_the_Sages",
+    "forever": false
+  },
+  "13481": {
+    "kind": "unknown",
+    "text": "The Recipe: Elixir of Brute Force was once found inside Small Brown-Wrapped Package.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_Brute_Force",
+    "forever": false
+  },
+  "13482": {
+    "kind": "vendor",
+    "text": "Recipe: Transmute Air to Fire is a reputation reward; you must be Honored with Argent Dawn to purchase it for 1g 50s from: Argent Quartermaster Hasana in Western Plaguelands; Quartermaster Miranda Breechlock in Eastern Plaguelands; Argent Quartermaster Lightspark in Western Plaguelands",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Transmute_Air_to_Fire",
+    "forever": false
+  },
+  "13483": {
+    "kind": "vendor",
+    "text": "=Source= The Transmute: Fire to Earth is a Limited Sale Recipe which is sold by the Plugger Spazzring at the bar in Blackrock Depths.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Transmute_Fire_to_Earth",
+    "forever": false
+  },
+  "13484": {
+    "kind": "vendor",
+    "text": "Recipe: Transmute Earth to Water is a reputation reward; you must be Friendly with Timbermaw Hold to purchase it for 1g 50s from Meilosh in Felwood.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Transmute_Earth_to_Water",
+    "forever": false
+  },
+  "13485": {
+    "kind": "vendor",
+    "text": "Recipe: Transmute Water to Air can be purchased for 1g 50s from Magnus Frostwake in the Western Plaguelands.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Transmute_Water_to_Air",
+    "forever": false
+  },
+  "13486": {
+    "kind": "drop",
+    "text": "The recipe is a rare, random drop from various high-level mobs throughout the lands.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Transmute_Undeath_to_Water",
+    "forever": false
+  },
+  "13487": {
+    "kind": "drop",
+    "text": "Recipe: Transmute Water to Undeath is a rare, random drop from various high-level mobs throughout classic zones and instances. Its use is subject to question, since Essence of Undeath is considerably more common (and hence less valuable) than Essence of Water.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Transmute_Water_to_Undeath",
+    "forever": false
+  },
+  "13488": {
+    "kind": "drop",
+    "text": "The recipe is a rare, random drop from high-level mobs throughout the lands.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Transmute_Life_to_Earth",
+    "forever": false
+  },
+  "13489": {
+    "kind": "drop",
+    "text": "Recipe: Transmute Earth to Life has a low chance to drop from mobs in the Eastern Kingdoms and Kalimdor.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Transmute_Earth_to_Life",
+    "forever": false
+  },
+  "13490": {
+    "kind": "unknown",
+    "text": "==Source==",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Greater_Stoneshield_Potion",
+    "forever": false
+  },
+  "13491": {
+    "kind": "drop",
+    "text": "The Recipe: Elixir of the Mongoose drops from: Legashi Rogue in Azshara; Jadefire Rogue in Felwood",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_the_Mongoose",
+    "forever": false
+  },
+  "13492": {
+    "kind": "drop",
+    "text": "The Recipe: Purification Potion was a world drop.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Purification_Potion",
+    "forever": false
+  },
+  "13493": {
+    "kind": "drop",
+    "text": "The Recipe: Greater Arcane Elixir is a world drop.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Greater_Arcane_Elixir",
+    "forever": false
+  },
+  "13494": {
+    "kind": "drop",
+    "text": "The Recipe: Greater Fire Protection Potion drops from Firebrand Pyromancers and Firebrand Invokers in Blackrock Spire.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Greater_Fire_Protection_Potion",
+    "forever": false
+  },
+  "13495": {
+    "kind": "drop",
+    "text": "Recipe: Greater Frost Protection Potion drops from Frostmaul Preservers and Frostmaul Tumblers in Winterspring.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Greater_Frost_Protection_Potion",
+    "forever": false
+  },
+  "13496": {
+    "kind": "vendor",
+    "text": "Recipe: Greater Nature Protection Potion is sold by Calandrath in Silithus.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Greater_Nature_Protection_Potion",
+    "forever": false
+  },
+  "13497": {
+    "kind": "drop",
+    "text": "The Recipe: Greater Arcane Protection Potion dropped from Cobalt Mageweavers located at Mazthoril in Winterspring.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Greater_Arcane_Protection_Potion",
+    "forever": false
+  },
+  "13499": {
+    "kind": "drop",
+    "text": "The Recipe: Greater Shadow Protection Potion drops from Shadowmages and Dark Adepts in the Eastern Plaguelands.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Greater_Shadow_Protection_Potion",
+    "forever": false
+  },
+  "13500": {
+    "kind": "unknown",
+    "text": "The Recipe: Greater Holy Protection Potion was never made available.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Greater_Holy_Protection_Potion",
+    "forever": false
+  },
+  "13501": {
+    "kind": "vendor",
+    "text": "The Recipe: Major Mana Potion is sold for 3g by Magnus Frostwake, who is found on the island of Caer Darrow in the Western Plaguelands. It also drops from Darkmaster Gandling in Scholomance.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Major_Mana_Potion",
+    "forever": false
+  },
+  "13517": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Alchemist's_Stone",
+    "forever": false
+  },
+  "13518": {
+    "kind": "drop",
+    "text": "Recipe: Flask of Petrification is a world drop.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Flask_of_Petrification",
+    "forever": false
+  },
+  "13519": {
+    "kind": "drop",
+    "text": "In Classic and Forever it drops from General Drakkisath in Upper Blackrock Spire.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Flask_of_the_Titans",
+    "forever": true
+  },
+  "13520": {
+    "kind": "vendor",
+    "text": "The Recipe: Flask of Distilled Wisdom is a reputation reward; you must be Exalted with Cenarion Expedition to purchase it for 4g from Fedryen Swiftspear in Zangarmarsh.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Flask_of_Distilled_Wisdom",
+    "forever": false
+  },
+  "13521": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Flask_of_Supreme_Power",
+    "forever": false
+  },
+  "13522": {
+    "kind": "drop",
+    "text": "The Recipe: Flask of Chromatic Resistance was obtained in the following ways: Rare drop from Gyth, a boss in Upper Blackrock Spire.; Purchased from the Lower City quartermaster with Exalted reputation.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Flask_of_Chromatic_Resistance",
+    "forever": false
+  },
+  "14634": {
+    "kind": "vendor",
+    "text": "Recipe: Frost Oil can be purchased for 25s from Bro'kin in Alterac Mountains.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Frost_Oil",
+    "forever": false
+  },
+  "17709": {
+    "kind": "quest",
+    "text": "The Recipe: Elixir of Frost Power can be found in the Smokywood Pastures Special Gift box, which is a quest reward from A Smokywood Pastures' Thank You!.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_Frost_Power",
+    "forever": false
+  },
+  "18257": {
+    "kind": "drop",
+    "text": "Recipe: Major Rejuvenation Potion drops from the following bosses in Molten Core: Magmadar; Baron Geddon; Lucifron; Shazzrah; Gehennas; Garr; Golemagg the Incinerator",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Major_Rejuvenation_Potion",
+    "forever": false
+  },
+  "20011": {
+    "kind": "vendor",
+    "text": "The Recipe: Mageblood Elixir was a reputation reward; you had to be Revered with the Zandalar Tribe to purchase it for 5g from Rin'wosho the Trader in Stranglethorn Vale.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Mageblood_Elixir",
+    "forever": false
+  },
+  "20012": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Greater_Dreamless_Sleep",
+    "forever": false
+  },
+  "20013": {
+    "kind": "vendor",
+    "text": "The Recipe: Living Action Potion is sold by Evie Whirlbrew in Everlook.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Living_Action_Potion",
+    "forever": false
+  },
+  "20014": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Major_Troll's_Blood_Elixir",
+    "forever": false
+  },
+  "20761": {
+    "kind": "vendor",
+    "text": "This is a limited availability recipe sold by Lokhtos Darkbargainer at the bar in Blackrock Depths. A reputation with the Thorium Brotherhood and 12g is required for purchase.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Transmute_Elemental_Fire",
+    "forever": false
+  },
+  "21547": {
+    "kind": "drop",
+    "text": "Recipe: Elixir of Holy Power drops from the following Dark Iron dwarves in Searing Gorge: Dark Iron Slaver; Dark Iron Taskmaster; Dark Iron Watchman",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_Holy_Power",
+    "forever": false
+  },
+  "210709": {
+    "kind": "vendor",
+    "text": "This recipe can be bought from Kzixx in Duskwood or Zixil in the Hillsbrad Foothills for 1s.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_Coalesced_Regret",
+    "forever": false
+  },
+  "215163": {
+    "kind": "vendor",
+    "text": "Recipe: Mildly-Irradiated Rejuvenation Potion is sold by Ziri \"The Wrench\" Littlesprocket in Gnomeregan for 25g after completing Salvaging the Salvagematic.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Mildly-Irradiated_Rejuvenation_Potion",
+    "forever": false
+  },
+  "215433": {
+    "kind": "vendor",
+    "text": "Recipe: Insulating Gniodine is sold by Ziri \"The Wrench\" Littlesprocket in Gnomeregan for 15g after completing Salvaging the Salvagematic.",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Insulating_Gniodine",
+    "forever": false
+  },
+  "215434": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/UNUSED",
+    "forever": false
+  },
+  "217399": {
+    "kind": "vendor",
+    "text": "Recipe: Lesser Arcane Elixir can be purchased from the following merchants for 2g 11s 76c upon reaching Revered with the Azeroth Commerce Authority or Durotar Supply and Logistics: Elaine Compton in Stormwind City; Jornah in Orgrimmar; Marcy Baker in Darnassus; Dokimi in Thunder Bluff; Tamelyn Aldridge in Ironforge; Gishah in the Undercity",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Lesser_Arcane_Elixir",
+    "forever": false
+  },
+  "234252": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Item_234252",
+    "forever": false
+  },
+  "234253": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Item_234253",
+    "forever": false
+  },
+  "234255": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Item_234255",
+    "forever": false
+  },
+  "234256": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Item_234256",
+    "forever": false
+  },
+  "234257": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Item_234257",
+    "forever": false
+  },
+  "234258": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Item_234258",
+    "forever": false
+  },
+  "234259": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Item_234259",
+    "forever": false
+  },
+  "234260": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Item_234260",
+    "forever": false
+  },
+  "236754": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Distilled_Firewater",
+    "forever": false
+  },
+  "241651": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Major_Discolored_Healing_Potion",
+    "forever": false
+  },
+  "250362": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Item_250362",
+    "forever": false
+  },
+  "250363": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Potion_of_Predatory_Senses",
+    "forever": false
+  },
+  "250364": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_Cunning",
+    "forever": false
+  },
+  "250365": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_the_Phalanx",
+    "forever": false
+  },
+  "250366": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Minor_Cleric's_Elixir",
+    "forever": false
+  },
+  "250367": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Lesser_Cleric's_Elixir",
+    "forever": false
+  },
+  "250368": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Cleric's_Elixir",
+    "forever": false
+  },
+  "250369": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Greater_Cleric's_Elixir",
+    "forever": false
+  },
+  "250370": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_Fortitude",
+    "forever": false
+  },
+  "250371": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_Greater_Fortitude",
+    "forever": false
+  },
+  "250372": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_Wicked_Regeneration",
+    "forever": false
+  },
+  "250373": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_the_Owl",
+    "forever": false
+  },
+  "250374": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_Sages",
+    "forever": false
+  },
+  "250375": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Minor_Mageblood_Elixir",
+    "forever": false
+  },
+  "250376": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Lesser_Mageblood_Elixir",
+    "forever": false
+  },
+  "250377": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Greater_Mageblood_Elixir",
+    "forever": false
+  },
+  "250378": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Lesser_Arcane_Elixir",
+    "forever": false
+  },
+  "250379": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_Nature_Power",
+    "forever": false
+  },
+  "250380": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_Minor_Spirit",
+    "forever": false
+  },
+  "250381": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_Lesser_Spirit",
+    "forever": false
+  },
+  "250382": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_Spirit",
+    "forever": false
+  },
+  "250383": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_Greater_Spirit",
+    "forever": false
+  },
+  "250384": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_the_Whale",
+    "forever": false
+  },
+  "250385": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_Strength",
+    "forever": false
+  },
+  "250386": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_Ferocity",
+    "forever": false
+  },
+  "250387": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_the_Grizzly",
+    "forever": false
+  },
+  "250388": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_Lesser_Intellect",
+    "forever": false
+  },
+  "250389": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Elixir_of_Intellect",
+    "forever": false
+  },
+  "250976": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Minor_Spellblasting_Potion",
+    "forever": false
+  },
+  "250977": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Lesser_Spellblasting_Potion",
+    "forever": false
+  },
+  "250978": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Spellblasting_Potion",
+    "forever": false
+  },
+  "250979": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Greater_Spellblasting_Potion",
+    "forever": false
+  },
+  "250980": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Superior_Spellblasting_Potion",
+    "forever": false
+  },
+  "250981": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Major_Spellblasting_Potion",
+    "forever": false
+  },
+  "250982": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Minor_Frenzy_Potion",
+    "forever": false
+  },
+  "250983": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Lesser_Frenzy_Potion",
+    "forever": false
+  },
+  "250984": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Frenzy_Potion",
+    "forever": false
+  },
+  "250985": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Greater_Frenzy_Potion",
+    "forever": false
+  },
+  "250986": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Superior_Frenzy_Potion",
+    "forever": false
+  },
+  "250987": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Major_Frenzy_Potion",
+    "forever": false
+  },
+  "250988": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Minor_Mender's_Potion",
+    "forever": false
+  },
+  "250989": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Lesser_Mender's_Potion",
+    "forever": false
+  },
+  "250990": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Mender's_Potion",
+    "forever": false
+  },
+  "250991": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Greater_Mender's_Potion",
+    "forever": false
+  },
+  "250992": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Superior_Mender's_Potion",
+    "forever": false
+  },
+  "250993": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Major_Mender's_Potion",
+    "forever": false
+  },
+  "250994": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Potion_of_Venomous_Blood",
+    "forever": false
+  },
+  "250995": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Caustic_Smog_Potion",
+    "forever": false
+  },
+  "250997": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Dragonfire_Potion",
+    "forever": false
+  },
+  "250998": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Potion_of_Elemental_Purging",
+    "forever": false
+  },
+  "250999": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Potion_of_Beast_Slaying",
+    "forever": false
+  },
+  "273085": {
+    "kind": "drop",
+    "text": "Blueprint: Fermenter drops from Rath'mael in and teaches the camping item Fermenter, one of the Forever alchemy recipes.",
+    "url": "https://warcraft.wiki.gg/wiki/Blueprint:_Fermenter",
+    "forever": true
+  },
+  "273112": {
+    "kind": "drop",
+    "text": "Blueprint: Alchemy Laboratory drops from Ras Frostwhisper in Scholomance. It teaches the camping item Alchemy Laboratory (Camping), one of the Forever alchemy recipes.",
+    "url": "https://warcraft.wiki.gg/wiki/Blueprint:_Alchemy_Laboratory",
+    "forever": true
+  },
+  "274277": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Flask_of_Natural_Accuracy",
+    "forever": false
+  },
+  "274278": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Flask_of_Natural_Aggression",
+    "forever": false
+  },
+  "274279": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Flask_of_Natural_Precision",
+    "forever": false
+  },
+  "274280": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Flask_of_Natural_Swiftness",
+    "forever": false
+  },
+  "284871": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Transmute_Legionite",
+    "forever": false
+  },
+  "288206": {
+    "kind": "unknown",
+    "text": "",
+    "url": "https://warcraft.wiki.gg/wiki/Recipe:_Draught_of_Water_Walking",
+    "forever": false
+  }
+}

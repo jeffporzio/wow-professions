@@ -16,6 +16,7 @@ interface RawRecipe {
   yellow: number | null;
   grey: number | null;
   spell: number;
+  taught_by?: number[];
 }
 
 async function getJson<T>(url: string): Promise<T> {
@@ -41,6 +42,7 @@ async function main() {
       skill: r.skill ?? null,
       yellow: r.yellow ?? null,
       grey: r.grey ?? null,
+      recipeItems: r.taught_by ?? [],
     }))
     .sort((a, b) => a.name.localeCompare(b.name) || a.id - b.id);
 
@@ -48,6 +50,7 @@ async function main() {
   for (const r of recipes) {
     ids.add(r.product);
     r.reagents.forEach((x) => ids.add(x.itemId));
+    r.recipeItems.forEach((id) => ids.add(id));
   }
 
   const items: [number, ItemInfo][] = [];
