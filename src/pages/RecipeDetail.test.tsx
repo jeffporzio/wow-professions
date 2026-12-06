@@ -162,3 +162,10 @@ describe('value breakdown', () => {
     expect(screen.getByText(/breakdown needs prices for: mystery herb/i)).toBeInTheDocument();
   });
 });
+
+test('loss case: legend percentages match the bar, never over 100%', () => {
+  view(2);
+  const legend = screen.getByTestId('legend');
+  expect(legend).toHaveTextContent('Herbs (bought) 100%');
+  expect(legend).toHaveTextContent(/of material value/i);
+});

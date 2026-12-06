@@ -116,3 +116,9 @@ test('tax off values that leaf at full price', () => {
   const b = ok(breakdown(calculate(fx, { reagents: { 1: { tax: false } } }, ctx), ctx, items));
   expect(b.root.children[0].value).toBe(2000);
 });
+
+test('owned intermediate follows its Tax box', () => {
+  const b = ok(breakdown(calculate(parent, { reagents: { 50: { have: 2, craft: true, tax: false } } }, sctx), sctx, items));
+  expect(seg(b, 'material')).toBeCloseTo(800);
+  identity(b);
+});

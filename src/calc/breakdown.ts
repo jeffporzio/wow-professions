@@ -84,14 +84,16 @@ function node(line: ReagentLine, ctx: CalcContext, items: Record<number, ItemInf
     };
   }
   const netPrice = line.unitPrice * (1 - ctx.ahCut);
-  creditMaterial(acc, kind === 'vendor' ? 'material' : kind, line.owned, 0, netPrice);
+  // Owned units follow the line's Tax box, like any material you could sell instead.
+  creditMaterial(acc, kind === 'vendor' ? 'material' : kind, line.owned, 0, line.unitPrice * factor);
   const added = netPrice * (line.bought + line.sub.leftover) - childValue;
+  const ownedValue = line.unitPrice * factor * line.owned;
   acc.sums.crafting += added;
   acc.leftover += netPrice * line.sub.leftover;
   return {
     itemId: line.itemId, kind: 'crafted', qty: line.needed,
     // What the parent sees: the units it uses. The leftover's value stays in this step.
-    value: netPrice * line.needed, added,
+    value: ownedValue + netPrice * line.bought, added,
     leafKind: null, gathered: line.owned, noMarketPrice: false, children,
   };
 }

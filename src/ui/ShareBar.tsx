@@ -15,6 +15,10 @@ const pct = (x: number) => `${Math.round(x * 100)}%`;
 export function ShareBar({ b, ahCut }: { b: Extract<Breakdown, { ok: true }>; ahCut: number }) {
   const positive = b.segments.filter((s) => s.value > 0);
   const total = positive.reduce((a, s) => a + s.value, 0);
+  // Shares are of the bar's total so legend and bar agree. With crafting profitable that
+  // total is the net sale; with a loss it is the material value.
+  const share = (v: number) => (total > 0 ? v / total : 0);
+  const loss = b.craftingAdded < 0;
   return (
     <section className="sharebar" aria-label="Value breakdown">
       <div className="headline">
@@ -37,16 +41,17 @@ export function ShareBar({ b, ahCut }: { b: Extract<Breakdown, { ok: true }>; ah
           <span
             key={s.key} data-testid={`segment-${s.key}`} className={`seg seg-${s.key}`}
             style={{ width: `${(s.value / total) * 100}%` }}
-            title={`${LABEL[s.key]}: ${formatCopper(Math.round(s.value))} (${pct(s.share)})`}
+            title={`${LABEL[s.key]}: ${formatCopper(Math.round(s.value))} (${pct(share(s.value))})`}
           />
         ))}
       </div>
-      <div className="legend">
+      <div className="legend" data-testid="legend">
         {positive.map((s) => (
           <span key={s.key}>
-            <i className={`swatch seg-${s.key}`} /> {LABEL[s.key]} {pct(s.share)}
+            <i className={`swatch seg-${s.key}`} /> {LABEL[s.key]} {pct(share(s.value))}
           </span>
         ))}
+        {loss && <span className="muted">(% of material value)</span>}
       </div>
     </section>
   );
