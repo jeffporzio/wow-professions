@@ -1,5 +1,6 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { DEFAULT_SETTINGS } from '../settings/settings';
 import { fxItems, fxMarket, fxRecipes, fxSources, renderWithMarket } from '../test-utils';
 import { RecipeList } from './RecipeList';
 
@@ -14,7 +15,7 @@ test('sorts by profit per craft desc by default, null profit last', () => {
 
 test('clicking Profit header reverses, nulls stay last', async () => {
   view();
-  await userEvent.click(screen.getByRole('button', { name: /^profit/i }));
+  await userEvent.click(screen.getByRole('button', { name: /^profit\/craft/i }));
   expect(names()).toEqual(['Losing Potion', 'Fire Oil Test', 'Profitable Potion', 'Unlisted Potion']);
 });
 
@@ -214,4 +215,37 @@ test('vendor column, highlighted when the vendor pays more', () => {
   expect(v).toHaveTextContent('6s');
   expect(v).toHaveClass('best');
   expect(within(row).getByTestId('profit')).toHaveTextContent('-4s');
+});
+
+describe('levelling', () => {
+  // Fixture levels: Profitable learn 150; Losing yellow 210/grey 130; Unlisted 50/110/130; Fire Oil 100/110/130.
+  const at = (skill: number) => view(fxMarket({ settings: { ...DEFAULT_SETTINGS, alchemySkill: skill } }));
+  const cell = (name: string, id: string) =>
+    within(screen.getAllByTestId('recipe-row').find((r) => r.textContent!.includes(name))!).getByTestId(id);
+
+  test('skill badge coloured by your skill', () => {
+    at(120);
+    expect(cell('Profitable Potion', 'skill').querySelector('.skill-red')).not.toBeNull();
+    expect(cell('Fire Oil Test', 'skill').querySelector('.skill-green')).not.toBeNull();
+    expect(cell('Losing Potion', 'skill').querySelector('.skill-orange')).not.toBeNull(); // trainer recipe below yellow
+  });
+
+  test('profit per skill-up = profit per craft ÷ chance', () => {
+    at(120);
+    // Fire Oil profit 4s 70c at a 50% chance → 9s 40c per skill point
+    expect(cell('Fire Oil Test', 'per-skill')).toHaveTextContent('9s 40c');
+    expect(cell('Profitable Potion', 'per-skill')).toHaveTextContent('—');
+  });
+
+  test('only skill-ups filter', async () => {
+    at(120);
+    await userEvent.click(screen.getByLabelText('Only skill-ups'));
+    expect(names()).toEqual(['Fire Oil Test', 'Losing Potion', 'Unlisted Potion']);
+  });
+
+  test('no skill entered: no colours, column blank', () => {
+    view();
+    expect(cell('Fire Oil Test', 'per-skill')).toHaveTextContent('—');
+    expect(screen.getByLabelText('Your alchemy skill')).toHaveValue('');
+  });
 });

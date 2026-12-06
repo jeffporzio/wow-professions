@@ -8,12 +8,14 @@ export interface Settings {
   basis: PriceBasis;
   /** AH listing length; longer listings cost a larger deposit. */
   listingHours: ListingHours;
+  /** Your alchemy skill, for skill-up colours; null until entered. */
+  alchemySkill: number | null;
 }
 
 export type ListingHours = 2 | 8 | 24;
 export const LISTING_HOURS: ListingHours[] = [2, 8, 24];
 
-export const DEFAULT_SETTINGS: Settings = { region: 'us', ruleset: 'normal', faction: 'alliance', basis: 'mkt', listingHours: 24 };
+export const DEFAULT_SETTINGS: Settings = { region: 'us', ruleset: 'normal', faction: 'alliance', basis: 'mkt', listingHours: 24, alchemySkill: null };
 
 const KEY = 'settings';
 const REGIONS: Region[] = ['us', 'eu'];
@@ -29,6 +31,7 @@ export function loadSettings(): Settings {
       ruleset: typeof raw.ruleset === 'string' && raw.ruleset ? raw.ruleset : DEFAULT_SETTINGS.ruleset,
       faction: FACTIONS.includes(raw.faction as Faction) ? raw.faction! : DEFAULT_SETTINGS.faction,
       basis: BASES.includes(raw.basis as PriceBasis) ? raw.basis! : DEFAULT_SETTINGS.basis,
+      alchemySkill: Number.isInteger(raw.alchemySkill) && raw.alchemySkill! >= 1 && raw.alchemySkill! <= 300 ? raw.alchemySkill! : null,
       listingHours: LISTING_HOURS.includes(raw.listingHours as ListingHours) ? raw.listingHours! : DEFAULT_SETTINGS.listingHours,
     };
   } catch {

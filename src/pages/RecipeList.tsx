@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { calculate } from '../calc/calculate';
+import { greenAt, skillColor, skillUpChance, type SkillColor } from '../calc/skillup';
 import type { CalcResult } from '../calc/types';
 import { items as allItems, recipes as allRecipes } from '../data/recipes';
 import { recipeSource, recipeSources, type LearnedFrom } from '../data/sources';
@@ -13,7 +14,7 @@ import { Money } from '../ui/Money';
 import { Page } from '../ui/Page';
 import { StepInput } from '../ui/StepInput';
 
-type SortKey = 'name' | 'sell' | 'vendor' | 'invest' | 'profit' | 'roi' | 'sold' | 'listed' | 'days' | 'skill';
+type SortKey = 'name' | 'sell' | 'vendor' | 'invest' | 'profit' | 'roi' | 'sold' | 'listed' | 'days' | 'skill' | 'perSkill';
 
 interface Row {
   recipe: Recipe;
@@ -33,6 +34,12 @@ interface Row {
   /** listed ÷ sold per day: how long the current supply takes to sell. */
   days: number | null;
   skill: number | null;
+  /** Colour at your skill; null when you haven't entered it. */
+  color: SkillColor | null;
+  /** Chance a craft gives a skill point at your skill. */
+  chance: number | null;
+  /** Profit per craft ÷ chance: gold made (or lost) per skill point. */
+  perSkill: number | null;
   thin: boolean;
   learned: LearnedFrom;
   /** Price of the recipe item on this house, when any are listed. */
@@ -86,6 +93,7 @@ const COLUMNS: { key: SortKey; label: string }[] = [
   { key: 'listed', label: 'Listed' },
   { key: 'days', label: 'Days to sell' },
   { key: 'skill', label: 'Skill' },
+  { key: 'perSkill', label: 'Profit/skill-up' },
 ];
 
 function sortValue(r: Row, key: SortKey): number | string | null {
@@ -100,6 +108,7 @@ function sortValue(r: Row, key: SortKey): number | string | null {
     case 'listed': return r.listed;
     case 'days': return r.days;
     case 'skill': return r.skill;
+    case 'perSkill': return r.perSkill;
   }
 }
 
@@ -119,7 +128,10 @@ export function sortRows(rows: Row[], key: SortKey, desc: boolean): Row[] {
 export function RecipeList({ recipes = allRecipes, items = allItems, sources = recipeSources }: {
   recipes?: Recipe[]; items?: Record<number, ItemInfo>; sources?: Record<number, RecipeSource>;
 }) {
-  const { ctx, loading } = useMarket();
+  const { ctx, loading, settings, setSettings } = useMarket();
+  const mySkill = settings.alchemySkill;
+  const [skillText, setSkillText] = useState(mySkill === null ? '' : String(mySkill));
+  const [skillUpsOnly, setSkillUpsOnly] = useState(false);
   const [sort, setSort] = useState<{ key: SortKey; desc: boolean }>({ key: 'profit', desc: true });
   const [query, setQuery] = useState('');
   const [filters, setFilters] = useState(EMPTY_FILTERS);
@@ -135,6 +147,8 @@ export function RecipeList({ recipes = allRecipes, items = allItems, sources = r
       const rec = ctx.snapshot.prices.get(recipe.product);
       const sold = rec?.soldPerDay ?? null;
       const listed = rec ? rec.qty : null;
+      const color = mySkill === null ? null : skillColor(recipe, mySkill);
+      const chance = mySkill === null ? null : skillUpChance(recipe, mySkill);
       const learned = recipeSource(recipe, sources, items);
       const recipeRec = learned.itemId === null ? undefined : ctx.snapshot.prices.get(learned.itemId);
       const invest = result.cost === null ? null : Math.round(result.cost / result.crafts);
@@ -150,12 +164,15 @@ export function RecipeList({ recipes = allRecipes, items = allItems, sources = r
         listed,
         days: listed !== null && sold !== null && sold > 0 ? listed / sold : null,
         skill: recipe.skill ?? recipe.yellow,
+        color,
+        chance,
+        perSkill: chance && result.profitPerCraft !== null ? Math.round(result.profitPerCraft / chance) : null,
         thin: all.some((l) => l.thin),
         learned,
         recipeOnAh: recipeRec && recipeRec.qty > 0 ? { price: recipeRec[ctx.basis] ?? recipeRec.minp, qty: recipeRec.qty } : null,
       };
     });
-  }, [recipes, ctx, sources, items]);
+  }, [recipes, ctx, sources, items, mySkill]);
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -170,6 +187,7 @@ export function RecipeList({ recipes = allRecipes, items = allItems, sources = r
         if (!names.some((n) => n.toLowerCase().includes(q))) return false;
       }
       if (hideThin && r.thin) return false;
+      if (skillUpsOnly && !r.chance) return false;
       if (source === 'ah' ? !r.recipeOnAh : source && r.learned.kind !== source) return false;
       for (const b of bounds) {
         const v = sortValue(r, b.key) as number | null;
@@ -180,7 +198,7 @@ export function RecipeList({ recipes = allRecipes, items = allItems, sources = r
       return true;
     });
     return sortRows(filtered, sort.key, sort.desc);
-  }, [rows, query, filters, hideThin, source, sort, items]);
+  }, [rows, query, filters, hideThin, skillUpsOnly, source, sort, items]);
 
   const clickSort = (key: SortKey) =>
     setSort((s) => (s.key === key ? { key, desc: !s.desc } : { key, desc: key !== 'name' }));
@@ -191,6 +209,21 @@ export function RecipeList({ recipes = allRecipes, items = allItems, sources = r
         <input type="search" placeholder="Search recipes or reagents…" value={query} onChange={(e) => setQuery(e.target.value)} />
         <label><input type="checkbox" checked={hideThin} onChange={(e) => setHideThin(e.target.checked)} /> Hide thin markets</label>
         <span className="muted">{visible.length} of {rows.length} recipes</span>
+        <label>
+          Your skill{' '}
+          <StepInput
+            label="Your alchemy skill" kind="number" inputMode="numeric" step={1} bigStep={10} min={1} base={1}
+            value={skillText} placeholder="1–300" className="skill-box"
+            title="Colours each recipe by whether it still gives skill-ups"
+            onChange={(text) => {
+              setSkillText(text);
+              const n = Number(text);
+              const ok = text.trim() !== '' && Number.isInteger(n) && n >= 1 && n <= 300;
+              setSettings({ ...settings, alchemySkill: ok ? n : null });
+            }}
+          />
+        </label>
+        <label><input type="checkbox" checked={skillUpsOnly} onChange={(e) => setSkillUpsOnly(e.target.checked)} /> Only skill-ups</label>
         <label>Source{' '}
           <select aria-label="Source" value={source} onChange={(e) => setSource(e.target.value as SourceFilter)}>
             <option value="">Any</option>
@@ -202,7 +235,7 @@ export function RecipeList({ recipes = allRecipes, items = allItems, sources = r
             <option value="ah">Recipe on AH</option>
           </select>
         </label>
-        <button type="button" onClick={() => { setFilters(EMPTY_FILTERS); setHideThin(false); setQuery(''); setSource(''); }}>Clear filters</button>
+        <button type="button" onClick={() => { setFilters(EMPTY_FILTERS); setHideThin(false); setQuery(''); setSource(''); setSkillUpsOnly(false); }}>Clear filters</button>
       </div>
       <div className="ranges">
         {FILTERS.map((f) => (
@@ -259,10 +292,10 @@ export function RecipeList({ recipes = allRecipes, items = allItems, sources = r
                 <td data-testid="listed">{r.listed === null ? '—' : r.listed.toLocaleString()}</td>
                 <td data-testid="days" className={daysClass(r.days)}>{formatDays(r.days)}</td>
                 <td data-testid="source"><SourceTag learned={r.learned} onAh={r.recipeOnAh} /></td>
-                <td data-testid="skill" className={r.recipe.skill === null ? 'muted' : undefined}
-                  title={r.recipe.skill === null ? 'Trainer recipe: showing the level it turns yellow' : undefined}>
-                  {r.skill ?? '—'}
+                <td data-testid="skill" className={r.recipe.skill === null ? 'muted' : undefined} title={skillTitle(r)}>
+                  {r.color ? <span className={`skill-badge skill-${r.color}`}>{r.skill ?? '—'}</span> : r.skill ?? '—'}
                 </td>
+                <td data-testid="per-skill"><Money c={r.perSkill} signed /></td>
               </tr>
             ))}
           </tbody>
@@ -320,4 +353,13 @@ export function SourceTag({ learned, onAh }: { learned: LearnedFrom; onAh: { pri
       )}
     </span>
   );
+}
+
+function skillTitle(r: Row): string {
+  const { skill, yellow, grey } = r.recipe;
+  const levels = [
+    skill === null ? 'Trainer recipe (learn level unknown)' : `Learn ${skill}`,
+    `yellow ${yellow ?? '?'}`, `green ${greenAt(r.recipe) ?? '?'}`, `grey ${grey ?? '?'}`,
+  ].join(' · ');
+  return r.chance === null ? levels : `${levels} — ${Math.round(r.chance * 100)}% skill-up chance at your skill`;
 }

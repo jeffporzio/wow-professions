@@ -91,3 +91,12 @@ input.invalid { border-color: var(--neg); }
 .how-to-learn { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin-bottom: 12px;
   display: grid; gap: 4px; }
 td.best { color: var(--pos); font-weight: 600; }
+.skill-badge { display: inline-block; min-width: 30px; padding: 1px 6px; border-radius: 4px; font-weight: 700; text-align: center; }
+.skill-red { background: #3a1e1e; color: #e5534b; }
+.skill-orange { background: #3d2a14; color: #ff8c1a; }
+.skill-yellow { background: #3a3414; color: #ffd100; }
+.skill-green { background: #1c3420; color: #40bf40; }
+.skill-grey { background: #2a2a2e; color: #8a8a94; }
+input.skill-box { width: 64px; }
+.skill-levels { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; font-size: 13px; }
+.skill-levels > span:last-child:not(.skill-badge) { background: none; font-weight: 600; }

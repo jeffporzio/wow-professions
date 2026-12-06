@@ -16,6 +16,7 @@ import { useMarket } from '../ui/market';
 import { Money } from '../ui/Money';
 import { Page } from '../ui/Page';
 import { ShareBar } from '../ui/ShareBar';
+import { SkillLevels } from '../ui/SkillLevels';
 import { StepInput } from '../ui/StepInput';
 
 interface Props {
@@ -39,7 +40,7 @@ export function RecipeDetail({ recipes = allRecipes, items = allItems, sources =
 }
 
 function Detail({ recipe, items, sources }: { recipe: Recipe; items: Record<number, ItemInfo>; sources: Record<number, RecipeSource> }) {
-  const { ctx, house } = useMarket();
+  const { ctx, house, settings } = useMarket();
   const houseId = house ? `${house.region}:${house.id}` : '';
   const [o, setO] = useState<RecipeOverrides>(() => loadOverrides(houseId, recipe.id));
   const [craftsText, setCraftsText] = useState(() => (o.crafts ? String(o.crafts) : '1'));
@@ -88,6 +89,7 @@ function Detail({ recipe, items, sources }: { recipe: Recipe; items: Record<numb
           Reset
         </button>
       </div>
+      <SkillLevels recipe={recipe} skill={settings.alchemySkill} />
       <HowToLearn learned={recipeSource(recipe, sources, items)} items={items} />
       {!result ? (
         <p className="muted">Waiting for prices…</p>

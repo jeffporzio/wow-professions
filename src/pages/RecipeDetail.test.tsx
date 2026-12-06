@@ -1,6 +1,7 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { loadOverrides } from '../overrides/overrides';
+import { DEFAULT_SETTINGS } from '../settings/settings';
 import { context, snap } from '../calc/fixtures';
 import { fxItems, fxMarket, fxPrices, fxRecipes, fxSources, renderWithMarket } from '../test-utils';
 import { RecipeDetail } from './RecipeDetail';
@@ -221,4 +222,12 @@ describe('selling', () => {
     expect(within(out).getByTestId('deposit')).toHaveTextContent('60c');
     expect(screen.getByTestId('total-return')).toHaveTextContent('8s 90c');
   });
+});
+
+test('skill levels with your skill-up chance', () => {
+  view(4, fxMarket({ settings: { ...DEFAULT_SETTINGS, alchemySkill: 120 } })); // Fire Oil Test 100/110/120/130
+  const levels = screen.getByTestId('skill-levels');
+  expect(levels).toHaveTextContent('Learn 100');
+  expect(levels).toHaveTextContent('Grey 130');
+  expect(levels).toHaveTextContent('50% skill-up chance at 120');
 });
