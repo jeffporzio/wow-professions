@@ -9,6 +9,7 @@ import { useMarket } from '../ui/market';
 import { parseCopper } from '../money/format';
 import { Money } from '../ui/Money';
 import { Page } from '../ui/Page';
+import { StepInput } from '../ui/StepInput';
 
 type SortKey = 'name' | 'sell' | 'invest' | 'profit' | 'roi' | 'sold' | 'skill';
 
@@ -28,13 +29,13 @@ interface Row {
 type FilterKey = Exclude<SortKey, 'name'>;
 type FilterKind = 'money' | 'percent' | 'number';
 
-const FILTERS: { key: FilterKey; label: string; kind: FilterKind }[] = [
-  { key: 'profit', label: 'profit per craft', kind: 'money' },
-  { key: 'roi', label: 'ROI %', kind: 'percent' },
-  { key: 'invest', label: 'invest', kind: 'money' },
-  { key: 'sell', label: 'sell', kind: 'money' },
-  { key: 'sold', label: 'sold per day', kind: 'number' },
-  { key: 'skill', label: 'skill', kind: 'number' },
+const FILTERS: { key: FilterKey; label: string; kind: FilterKind; step: number; bigStep: number; min?: number }[] = [
+  { key: 'profit', label: 'profit per craft', kind: 'money', step: 1000, bigStep: 10000 },
+  { key: 'roi', label: 'ROI %', kind: 'percent', step: 5, bigStep: 25 },
+  { key: 'invest', label: 'invest', kind: 'money', step: 1000, bigStep: 10000, min: 0 },
+  { key: 'sell', label: 'sell', kind: 'money', step: 1000, bigStep: 10000, min: 0 },
+  { key: 'sold', label: 'sold per day', kind: 'number', step: 10, bigStep: 100, min: 0 },
+  { key: 'skill', label: 'skill', kind: 'number', step: 1, bigStep: 10, min: 0 },
 ];
 
 type Range = { min: string; max: string };
@@ -156,15 +157,14 @@ export function RecipeList({ recipes = allRecipes, items = allItems }: { recipes
           <fieldset key={f.key} className="range">
             <legend>{f.label}</legend>
             {(['min', 'max'] as const).map((side) => {
-              const text = filters[f.key][side];
-              const invalid = parseBound(text, f.kind) === null;
               return (
-                <input
-                  key={side} type="text" inputMode={f.kind === 'money' ? 'text' : 'decimal'}
-                  aria-label={`${side === 'min' ? 'Min' : 'Max'} ${f.label}`}
-                  placeholder={side} value={text} className={invalid ? 'invalid' : undefined}
+                <StepInput
+                  key={side} kind={f.kind} step={f.step} bigStep={f.bigStep} min={f.min}
+                  inputMode={f.kind === 'money' ? 'text' : 'decimal'}
+                  label={`${side === 'min' ? 'Min' : 'Max'} ${f.label}`}
+                  placeholder={side} value={filters[f.key][side]}
                   title={f.kind === 'money' ? 'e.g. 1g 50s, 20s, -5s' : undefined}
-                  onChange={(e) => setFilters((cur) => ({ ...cur, [f.key]: { ...cur[f.key], [side]: e.target.value } }))}
+                  onChange={(text) => setFilters((cur) => ({ ...cur, [f.key]: { ...cur[f.key], [side]: text } }))}
                 />
               );
             })}

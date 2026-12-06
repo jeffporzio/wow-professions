@@ -169,3 +169,10 @@ test('loss case: legend percentages match the bar, never over 100%', () => {
   expect(legend).toHaveTextContent('Herbs (bought) 100%');
   expect(legend).toHaveTextContent(/of material value/i);
 });
+
+test('price input has steppers starting from the market price', async () => {
+  view(1);
+  await userEvent.click(screen.getByRole('button', { name: 'Increase Price Peacebloom' }));
+  // starts from the shown market price (1s), +10s = 11s
+  expect(screen.getByLabelText('Price Peacebloom')).toHaveValue('11s');
+});

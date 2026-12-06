@@ -13,6 +13,7 @@ import { useMarket } from '../ui/market';
 import { Money } from '../ui/Money';
 import { Page } from '../ui/Page';
 import { ShareBar } from '../ui/ShareBar';
+import { StepInput } from '../ui/StepInput';
 
 interface Props {
   recipes?: Recipe[];
@@ -70,12 +71,12 @@ function Detail({ recipe, items }: { recipe: Recipe; items: Record<number, ItemI
         <h1>{recipe.name}</h1>
         <label>
           Crafts{' '}
-          <input
-            aria-label="Crafts" type="text" inputMode="numeric" value={craftsText}
-            onChange={(e) => {
-              setCraftsText(e.target.value);
-              const n = Number(e.target.value);
-              update({ ...o, crafts: e.target.value.trim() === '' || !Number.isFinite(n) ? undefined : n });
+          <StepInput
+            label="Crafts" kind="number" inputMode="numeric" step={1} bigStep={10} min={1} base={1} value={craftsText}
+            onChange={(text) => {
+              setCraftsText(text);
+              const n = Number(text);
+              update({ ...o, crafts: text.trim() === '' || !Number.isFinite(n) ? undefined : n });
             }}
           />
         </label>
@@ -153,7 +154,7 @@ function ReagentRows({ line, depth, name, overrides, setLine }: {
             onChange={(e) => setLine(line.itemId, { have: e.target.value === '' ? undefined : Number(e.target.value) })} />
         </td>
         <td>
-          <PriceInput label={`Price ${n}`} custom={ov.customPrice} placeholder={line.source === 'custom' ? '' : formatCopper(line.unitPrice)}
+          <PriceInput label={`Price ${n}`} custom={ov.customPrice} base={line.source === 'custom' ? null : line.unitPrice} placeholder={line.source === 'custom' ? '' : formatCopper(line.unitPrice)}
             onChange={(c) => setLine(line.itemId, { customPrice: c })} />
           {line.source === 'vendor' && <span className="muted"> vendor</span>}
         </td>
@@ -194,7 +195,7 @@ function OutputRow({ line, name, custom, setOutput }: {
       <td>{line.produced}</td>
       <td>
         {product ? (
-          <PriceInput label={`Price ${name}`} custom={custom} placeholder={formatCopper(custom === undefined ? line.unitPrice : null)}
+          <PriceInput label={`Price ${name}`} custom={custom} base={custom === undefined ? line.unitPrice : null} placeholder={formatCopper(custom === undefined ? line.unitPrice : null)}
             onChange={(c) => setOutput({ customPrice: c })} />
         ) : (
           <Money c={line.unitPrice} />
@@ -211,23 +212,25 @@ function OutputRow({ line, name, custom, setOutput }: {
   );
 }
 
-function PriceInput({ label, custom, placeholder, onChange }: {
+function PriceInput({ label, custom, placeholder, base, onChange }: {
   label: string;
   custom: number | undefined;
   placeholder: string;
+  /** Market price, where the arrows start from when no custom price is set. */
+  base: number | null;
   onChange: (c: number | undefined) => void;
 }) {
   const [text, setText] = useState(custom === undefined ? '' : formatCopper(custom));
-  const invalid = text.trim() !== '' && parseCopper(text) === null;
   return (
-    <input
-      aria-label={label} type="text" className={invalid ? 'price invalid' : 'price'} value={text} placeholder={placeholder}
+    <StepInput
+      label={label} kind="money" step={1000} bigStep={10000} min={0} base={base ?? 0}
+      className="price" value={text} placeholder={placeholder}
       title="Custom price, e.g. 1g 20s or 45s. Leave blank to use the market price."
-      onChange={(e) => {
-        setText(e.target.value);
-        if (e.target.value.trim() === '') onChange(undefined);
+      onChange={(t) => {
+        setText(t);
+        if (t.trim() === '') onChange(undefined);
         else {
-          const c = parseCopper(e.target.value);
+          const c = parseCopper(t);
           if (c !== null) onChange(c);
         }
       }}

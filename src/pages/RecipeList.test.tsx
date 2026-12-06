@@ -14,7 +14,7 @@ test('sorts by profit per craft desc by default, null profit last', () => {
 
 test('clicking Profit header reverses, nulls stay last', async () => {
   view();
-  await userEvent.click(screen.getByRole('button', { name: /profit/i }));
+  await userEvent.click(screen.getByRole('button', { name: /^profit/i }));
   expect(names()).toEqual(['Losing Potion', 'Fire Oil Test', 'Profitable Potion', 'Unlisted Potion']);
 });
 
@@ -35,7 +35,7 @@ test('search matches recipe name and reagent name', async () => {
 
 test('skill filter', async () => {
   view();
-  await userEvent.type(screen.getByLabelText(/min skill/i), '120');
+  await userEvent.type(screen.getByLabelText('Min skill'), '120');
   expect(names()).toEqual(['Profitable Potion', 'Losing Potion']);
 });
 
@@ -83,7 +83,7 @@ test('invest is what one craft costs to buy; profit includes leftover sales', ()
 
 test('ROI = profit ÷ invest, sortable, null last', async () => {
   view();
-  await userEvent.click(screen.getByRole('button', { name: /roi/i }));
+  await userEvent.click(screen.getByRole('button', { name: /^roi/i }));
   // Fire Oil 470/100, Profitable 710/240, Losing −525/1000, Unlisted —
   expect(names()).toEqual(['Fire Oil Test', 'Profitable Potion', 'Losing Potion', 'Unlisted Potion']);
   const row = (n: string) => screen.getAllByTestId('recipe-row').find((r) => r.textContent!.includes(n))!;
@@ -107,7 +107,7 @@ test('hide thin markets', async () => {
 
 test('minimum sold per day', async () => {
   view();
-  await userEvent.type(screen.getByLabelText(/min sold per day/i), '60');
+  await userEvent.type(screen.getByLabelText('Min sold per day'), '60');
   expect(names()).toEqual(['Fire Oil Test', 'Unlisted Potion']);
 });
 
@@ -158,4 +158,10 @@ describe('column filters', () => {
     expect(names()).toHaveLength(4);
     expect(screen.getByLabelText('Min ROI %')).toHaveValue('');
   });
+});
+
+test('filter steppers: ROI up arrow steps by 5%', async () => {
+  view();
+  await userEvent.click(screen.getByRole('button', { name: 'Increase Min ROI %' }));
+  expect(screen.getByLabelText('Min ROI %')).toHaveValue('5');
 });
