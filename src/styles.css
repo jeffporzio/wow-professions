@@ -34,3 +34,12 @@ td.name { display: flex; align-items: center; gap: 8px; }
 .thin { color: var(--warn); cursor: help; }
 .footer { margin-top: 16px; text-align: center; color: var(--muted); }
 .age { color: var(--muted); }
+.detail-head { display: flex; align-items: center; gap: 12px; margin: 8px 0 12px; }
+.detail-head h1 { font-size: 20px; margin: 0 8px 0 0; }
+.detail-head input { width: 60px; }
+table.lines { margin-bottom: 12px; }
+table.lines input[type='number'] { width: 70px; }
+input.price { width: 110px; }
+input.price.invalid { border-color: var(--neg); }
+tr.nested td:first-child { color: var(--muted); }
+.totals { display: flex; gap: 24px; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }

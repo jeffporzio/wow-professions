@@ -1,5 +1,222 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { calculate } from '../calc/calculate';
+import type { LineOverride, OutputLine, ReagentLine, RecipeOverrides } from '../calc/types';
+import { items as allItems, recipes as allRecipes } from '../data/recipes';
+import type { ItemInfo, Recipe } from '../data/types';
+import { formatCopper, parseCopper } from '../money/format';
+import { loadOverrides, saveOverrides } from '../overrides/overrides';
+import { ItemIcon, ThinIcon } from '../ui/ItemIcon';
+import { useMarket } from '../ui/market';
+import { Money } from '../ui/Money';
 import { Page } from '../ui/Page';
 
-export function RecipeDetail() {
-  return <Page><p>Recipe detail coming soon.</p></Page>;
+interface Props {
+  recipes?: Recipe[];
+  items?: Record<number, ItemInfo>;
+}
+
+export function RecipeDetail({ recipes = allRecipes, items = allItems }: Props) {
+  const { spellId } = useParams();
+  const recipe = recipes.find((r) => String(r.id) === spellId);
+  if (!recipe) {
+    return (
+      <Page>
+        <p>Recipe not found.</p>
+        <Link to="/">All recipes</Link>
+      </Page>
+    );
+  }
+  return <Detail recipe={recipe} items={items} />;
+}
+
+function Detail({ recipe, items }: { recipe: Recipe; items: Record<number, ItemInfo> }) {
+  const { ctx, house } = useMarket();
+  const houseId = house?.id ?? 0;
+  const [o, setO] = useState<RecipeOverrides>(() => loadOverrides(houseId, recipe.id));
+  const [craftsText, setCraftsText] = useState(() => (o.crafts ? String(o.crafts) : '1'));
+  const [resetKey, setResetKey] = useState(0);
+
+  useEffect(() => {
+    const loaded = loadOverrides(houseId, recipe.id);
+    setO(loaded);
+    setCraftsText(loaded.crafts ? String(loaded.crafts) : '1');
+    setResetKey((k) => k + 1);
+  }, [houseId, recipe.id]);
+
+  const update = (next: RecipeOverrides) => {
+    setO(next);
+    saveOverrides(houseId, recipe.id, next);
+  };
+  const setLine = (itemId: number, patch: Partial<LineOverride>) => {
+    const line = { ...(o.reagents?.[itemId] ?? {}), ...patch };
+    for (const k of Object.keys(line) as (keyof LineOverride)[]) if (line[k] === undefined) delete line[k];
+    update({ ...o, reagents: { ...o.reagents, [itemId]: line } });
+  };
+  const setOutput = (patch: Partial<NonNullable<RecipeOverrides['output']>>) =>
+    update({ ...o, output: { ...o.output, ...patch } });
+
+  const result = useMemo(() => (ctx ? calculate(recipe, o, ctx) : null), [recipe, o, ctx]);
+  const name = (id: number) => items[id]?.name ?? `Item ${id}`;
+
+  return (
+    <Page>
+      <div className="detail-head">
+        <ItemIcon itemId={recipe.product} />
+        <h1>{recipe.name}</h1>
+        <label>
+          Crafts{' '}
+          <input
+            aria-label="Crafts" type="text" inputMode="numeric" value={craftsText}
+            onChange={(e) => {
+              setCraftsText(e.target.value);
+              const n = Number(e.target.value);
+              update({ ...o, crafts: e.target.value.trim() === '' || !Number.isFinite(n) ? undefined : n });
+            }}
+          />
+        </label>
+        <button type="button" onClick={() => { update({}); setCraftsText('1'); setResetKey((k) => k + 1); }}>
+          Reset
+        </button>
+      </div>
+      {!result ? (
+        <p className="muted">Waiting for prices…</p>
+      ) : (
+        <div key={resetKey}>
+          <table className="lines">
+            <thead>
+              <tr>
+                <th className="left">Reagent</th><th>Need</th><th>Have</th><th>Price</th><th>Tax</th><th>Craft</th><th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {result.reagents.map((l) => (
+                <ReagentRows key={l.itemId} line={l} depth={0} name={name} overrides={o} setLine={setLine} />
+              ))}
+            </tbody>
+          </table>
+          <table className="lines">
+            <thead>
+              <tr><th className="left">Output</th><th>Qty</th><th>Price</th><th>Keep</th><th>Return</th></tr>
+            </thead>
+            <tbody>
+              {result.outputs.map((l) => (
+                <OutputRow key={`${l.kind}-${l.itemId}`} line={l} name={name(l.itemId)}
+                  custom={o.output?.customPrice} setOutput={setOutput} />
+              ))}
+            </tbody>
+          </table>
+          <div className="totals">
+            <span>Crafting cost <b data-testid="total-cost"><Money c={result.cost} /></b></span>
+            <span>Return <b data-testid="total-return"><Money c={result.ret} /></b></span>
+            <span>Profit <b data-testid="total-profit"><Money c={result.profit} signed /></b></span>
+            <span>Per craft <b data-testid="total-per-craft"><Money c={result.profitPerCraft} signed /></b></span>
+          </div>
+        </div>
+      )}
+    </Page>
+  );
+}
+
+function ReagentRows({ line, depth, name, overrides, setLine }: {
+  line: ReagentLine;
+  depth: number;
+  name: (id: number) => string;
+  overrides: RecipeOverrides;
+  setLine: (itemId: number, patch: Partial<LineOverride>) => void;
+}) {
+  const n = name(line.itemId);
+  const ov = overrides.reagents?.[line.itemId] ?? {};
+  return (
+    <>
+      <tr data-testid={`reagent-${n}`} className={depth > 0 ? 'nested' : undefined}>
+        <td className="left" style={{ paddingLeft: 10 + depth * 24 }}>
+          <ItemIcon itemId={line.itemId} /> {n} {line.thin && <ThinIcon />}
+        </td>
+        <td data-testid="need">{line.needed}</td>
+        <td>
+          <input aria-label={`Have ${n}`} type="number" min={0} value={line.owned}
+            onChange={(e) => setLine(line.itemId, { have: e.target.value === '' ? undefined : Number(e.target.value) })} />
+        </td>
+        <td>
+          <PriceInput label={`Price ${n}`} custom={ov.customPrice} placeholder={line.source === 'custom' ? '' : formatCopper(line.unitPrice)}
+            onChange={(c) => setLine(line.itemId, { customPrice: c })} />
+          {line.source === 'vendor' && <span className="muted"> vendor</span>}
+        </td>
+        <td>
+          {line.taxApplicable && (
+            <input aria-label={`Tax ${n}`} type="checkbox" checked={line.tax}
+              onChange={(e) => setLine(line.itemId, { tax: e.target.checked })} />
+          )}
+        </td>
+        <td>
+          {line.craftable && line.bought > 0 && (
+            <input aria-label={`Craft ${n}`} type="checkbox" checked={line.crafting}
+              onChange={(e) => setLine(line.itemId, { craft: e.target.checked })} />
+          )}
+        </td>
+        <td data-testid="line-total"><Money c={line.total} /></td>
+      </tr>
+      {line.sub?.lines.map((s) => (
+        <ReagentRows key={s.itemId} line={s} depth={depth + 1} name={name} overrides={overrides} setLine={setLine} />
+      ))}
+    </>
+  );
+}
+
+function OutputRow({ line, name, custom, setOutput }: {
+  line: OutputLine;
+  name: string;
+  custom: number | undefined;
+  setOutput: (p: { customPrice?: number; keep?: boolean }) => void;
+}) {
+  const product = line.kind === 'product';
+  return (
+    <tr data-testid={`output-${name}`}>
+      <td className="left">
+        <ItemIcon itemId={line.itemId} /> {name} {!product && <span className="muted">(leftover)</span>}
+        {line.thin && <ThinIcon />}
+      </td>
+      <td>{line.produced}</td>
+      <td>
+        {product ? (
+          <PriceInput label={`Price ${name}`} custom={custom} placeholder={formatCopper(custom === undefined ? line.unitPrice : null)}
+            onChange={(c) => setOutput({ customPrice: c })} />
+        ) : (
+          <Money c={line.unitPrice} />
+        )}
+      </td>
+      <td>
+        {product && (
+          <input aria-label={`Keep ${name}`} type="checkbox" checked={line.keep}
+            onChange={(e) => setOutput({ keep: e.target.checked })} />
+        )}
+      </td>
+      <td><Money c={line.total} /></td>
+    </tr>
+  );
+}
+
+function PriceInput({ label, custom, placeholder, onChange }: {
+  label: string;
+  custom: number | undefined;
+  placeholder: string;
+  onChange: (c: number | undefined) => void;
+}) {
+  const [text, setText] = useState(custom === undefined ? '' : formatCopper(custom));
+  const invalid = text.trim() !== '' && parseCopper(text) === null;
+  return (
+    <input
+      aria-label={label} type="text" className={invalid ? 'price invalid' : 'price'} value={text} placeholder={placeholder}
+      title="Custom price, e.g. 1g 20s or 45s. Leave blank to use the market price."
+      onChange={(e) => {
+        setText(e.target.value);
+        if (e.target.value.trim() === '') onChange(undefined);
+        else {
+          const c = parseCopper(e.target.value);
+          if (c !== null) onChange(c);
+        }
+      }}
+    />
+  );
 }
