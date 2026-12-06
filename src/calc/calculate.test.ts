@@ -1,5 +1,5 @@
 import { ahCutForFaction, calculate } from './calculate';
-import { context, rec, recipe, snap, without } from './fixtures';
+import { context, rec, recipe, snap, without, withPrice } from './fixtures';
 
 const fx = recipe(1000, 100, 1, [[1, 2], [2, 1], [3, 1]]);
 const ctx = context([fx], snap({ 1: rec(1000, 500), 2: rec(500, 5), 100: rec(5000, 300) }), { 3: 40 });
@@ -97,5 +97,85 @@ describe('single recipe', () => {
     expect(ahCutForFaction('horde')).toBe(0.05);
     expect(ahCutForFaction('alliance')).toBe(0.05);
     expect(calculate(fx, {}, { ...ctx, ahCut: 0.15 }).ret).toBe(Math.round(5000 * 0.85));
+  });
+});
+
+describe('sub-recipes', () => {
+  // Parent (makes 200) needs 3 × item 50; sub-recipe makes 2 × item 50 from 1 × item 60.
+  const parent = recipe(2000, 200, 1, [[50, 3]]);
+  const sub = recipe(2001, 50, 2, [[60, 1]]);
+  const sctx = context([parent, sub], snap({ 50: rec(400), 60: rec(100), 200: rec(3000) }));
+
+  test('rounds up sub-crafts and credits leftover', () => {
+    const r = calculate(parent, { reagents: { 50: { craft: true } } }, sctx);
+    const l = r.reagents[0];
+    expect(l.craftable).toBe(true);
+    expect(l.crafting).toBe(true);
+    expect(l.sub!.crafts).toBe(2);
+    expect(l.sub!.leftover).toBe(1);
+    expect(l.sub!.lines[0].needed).toBe(2);
+    expect(l.total).toBe(200);
+    const left = r.outputs.find((o) => o.kind === 'leftover')!;
+    expect(left.produced).toBe(1);
+    expect(left.total).toBe(Math.round(400 * 0.95));
+    expect(r.cost).toBe(200);
+    expect(r.ret).toBe(Math.round(3000 * 0.95) + 380);
+  });
+
+  test('defaults to cheaper of craft vs buy', () => {
+    expect(calculate(parent, {}, sctx).reagents[0].crafting).toBe(true);
+    const pricey = withPrice(sctx, 60, 5000);
+    const l = calculate(parent, {}, pricey).reagents[0];
+    expect(l.crafting).toBe(false);
+    expect(l.craftable).toBe(true);
+    expect(l.total).toBe(1200);
+    expect(calculate(parent, {}, pricey).outputs.some((o) => o.kind === 'leftover')).toBe(false);
+  });
+
+  test('craft override false forces buying', () => {
+    expect(calculate(parent, { reagents: { 50: { craft: false } } }, sctx).reagents[0].crafting).toBe(false);
+  });
+
+  test('crafts when intermediate is not on the AH', () => {
+    const r = calculate(parent, {}, { ...sctx, snapshot: without(sctx.snapshot, 50) });
+    expect(r.reagents[0].crafting).toBe(true);
+    expect(r.cost).toBe(200);
+  });
+
+  test('owned intermediate reduces sub-crafts', () => {
+    const l = calculate(parent, { reagents: { 50: { have: 2, craft: true } } }, sctx).reagents[0];
+    expect(l.sub!.crafts).toBe(1);
+    expect(l.sub!.leftover).toBe(1);
+    expect(l.total).toBe(Math.round(2 * 400 * 0.95) + 100);
+  });
+
+  test('sub-recipe reagent overrides come from the same map', () => {
+    const l = calculate(parent, { reagents: { 50: { craft: true }, 60: { have: 2 } } }, sctx).reagents[0];
+    expect(l.sub!.lines[0].owned).toBe(2);
+    expect(l.total).toBe(Math.round(2 * 100 * 0.95));
+  });
+
+  test('missing leftover price does not null profit', () => {
+    const r = calculate(parent, { reagents: { 50: { craft: true } } }, { ...sctx, snapshot: without(sctx.snapshot, 50) });
+    const left = r.outputs.find((o) => o.kind === 'leftover')!;
+    expect(left.total).toBe(0);
+    expect(left.thin).toBe(true);
+    expect(r.profit).not.toBeNull();
+  });
+
+  test('nothing to craft when all owned', () => {
+    const l = calculate(parent, { reagents: { 50: { have: 3, craft: true } } }, sctx).reagents[0];
+    expect(l.crafting).toBe(false);
+    expect(l.sub).toBeNull();
+  });
+
+  test('cycle guard', () => {
+    const a = recipe(3000, 70, 1, [[71, 1]]);
+    const b = recipe(3001, 71, 1, [[70, 1]]);
+    const c = context([a, b], snap({}));
+    const r = calculate(a, { reagents: { 71: { craft: true }, 70: { craft: true } } }, c);
+    expect(r.reagents[0].crafting).toBe(true);
+    expect(r.reagents[0].sub!.lines[0].craftable).toBe(false);
+    expect(r.profit).toBeNull();
   });
 });

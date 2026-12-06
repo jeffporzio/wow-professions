@@ -46,11 +46,15 @@ function sumOrNull(values: (number | null)[]): number | null {
   return total;
 }
 
+const MAX_DEPTH = 4;
+
 function reagentLines(
   recipe: Recipe,
   crafts: number,
   overrides: Record<number, LineOverride>,
   ctx: CalcContext,
+  ancestors: Set<number>,
+  leftovers: OutputLine[],
 ): ReagentLine[] {
   return recipe.reagents.map(({ itemId, count }) => {
     const o = overrides[itemId] ?? {};
@@ -61,20 +65,47 @@ function reagentLines(
     const taxApplicable = source !== 'vendor';
     const tax = taxApplicable && (o.tax ?? true);
     const thin = source === 'ah' || source === 'none' ? isThin(itemId, ctx) : false;
-    const total =
-      unitPrice === null
-        ? null
-        : Math.round(bought * unitPrice + owned * unitPrice * (tax ? 1 - ctx.ahCut : 1));
-    return {
+    const ownedCost =
+      owned === 0 ? 0 : unitPrice === null ? null : Math.round(owned * unitPrice * (tax ? 1 - ctx.ahCut : 1));
+    const buyCost = unitPrice === null ? null : Math.round(bought * unitPrice);
+    const line: ReagentLine = {
       itemId, needed, owned, bought, unitPrice, source, tax, taxApplicable, thin,
-      craftable: false, crafting: false, sub: null, total,
+      craftable: false, crafting: false, sub: null,
+      total: ownedCost === null || buyCost === null ? null : ownedCost + buyCost,
     };
+
+    const subRecipe = ctx.recipesByProduct.get(itemId);
+    line.craftable = !!subRecipe && !ancestors.has(itemId) && ancestors.size < MAX_DEPTH;
+    if (!subRecipe || !line.craftable || bought === 0) return line;
+
+    const subCrafts = Math.ceil(bought / subRecipe.qty);
+    const nested: OutputLine[] = [];
+    const lines = reagentLines(subRecipe, subCrafts, overrides, ctx, new Set([...ancestors, itemId]), nested);
+    const leftover = subCrafts * subRecipe.qty - bought;
+    const leftoverPrice = ahPrice(itemId, ctx);
+    const leftoverLine: OutputLine = {
+      itemId, kind: 'leftover', produced: leftover, unitPrice: leftoverPrice, keep: false,
+      thin: isThin(itemId, ctx),
+      total: leftoverPrice === null ? 0 : Math.round(leftover * leftoverPrice * (1 - ctx.ahCut)),
+    };
+    const subTotal = sumOrNull(lines.map((l) => l.total));
+    const credit = (leftover > 0 ? leftoverLine.total! : 0) + nested.reduce((a, l) => a + (l.total ?? 0), 0);
+    const craftCost = subTotal === null ? null : subTotal - credit;
+    line.crafting = o.craft ?? (buyCost === null || (craftCost !== null && craftCost < buyCost));
+    if (!line.crafting) return line;
+
+    line.sub = { recipe: subRecipe, crafts: subCrafts, lines, leftover };
+    line.total = ownedCost === null || subTotal === null ? null : ownedCost + subTotal;
+    if (leftover > 0) leftovers.push(leftoverLine);
+    leftovers.push(...nested);
+    return line;
   });
 }
 
 export function calculate(recipe: Recipe, o: RecipeOverrides, ctx: CalcContext): CalcResult {
   const crafts = wholeAtLeast(o.crafts, 1, 1);
-  const reagents = reagentLines(recipe, crafts, o.reagents ?? {}, ctx);
+  const leftovers: OutputLine[] = [];
+  const reagents = reagentLines(recipe, crafts, o.reagents ?? {}, ctx, new Set([recipe.product]), leftovers);
 
   const out = o.output ?? {};
   const keep = out.keep ?? false;
@@ -91,6 +122,7 @@ export function calculate(recipe: Recipe, o: RecipeOverrides, ctx: CalcContext):
       thin: customOut ? false : isThin(recipe.product, ctx),
       total: outPrice === null ? null : Math.round(produced * outPrice * (keep ? 1 : 1 - ctx.ahCut)),
     },
+    ...leftovers,
   ];
 
   const cost = sumOrNull(reagents.map((l) => l.total));
