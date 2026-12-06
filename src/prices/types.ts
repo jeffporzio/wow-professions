@@ -21,6 +21,8 @@ export interface PriceSnapshot {
 export interface House {
   id: number;
   region: Region;
+  /** Umbral's ruleset letter (A, B, D, …): with faction, selects the house. */
+  set: string;
   ruleset: string;
   label: string;
   faction: Faction;
@@ -28,5 +30,5 @@ export interface House {
 
 export interface PriceSource {
   listHouses(region: Region): Promise<House[]>;
-  getSnapshot(houseId: number, region: Region): Promise<PriceSnapshot>;
+  getSnapshot(house: House): Promise<PriceSnapshot>;
 }

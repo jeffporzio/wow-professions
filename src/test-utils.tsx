@@ -1,0 +1,66 @@
+import { render } from '@testing-library/react';
+import type { ReactElement } from 'react';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { context, rec, recipe, snap } from './calc/fixtures';
+import type { Recipe } from './data/types';
+import type { PriceRecord } from './prices/types';
+import { DEFAULT_SETTINGS } from './settings/settings';
+import { MarketContext, type MarketState } from './ui/market';
+
+/** Fixture world: three potions plus an intermediate. Item ids are fixture-only. */
+export const fxRecipes: Recipe[] = [
+  { ...recipe(1, 100, 1, [[1, 2], [3372, 1]]), name: 'Profitable Potion', skill: 150 },
+  { ...recipe(2, 101, 1, [[2, 1]]), name: 'Losing Potion', skill: null, yellow: 210 },
+  { ...recipe(3, 102, 1, [[9, 1]]), name: 'Unlisted Potion', skill: 50 },
+  { ...recipe(4, 103, 2, [[1, 1]]), name: 'Fire Oil Test', skill: 100 },
+];
+
+export const fxItems: Record<number, { name: string; icon: string; q: number }> = {
+  1: { name: 'Peacebloom', icon: 'a', q: 1 },
+  2: { name: 'Dreamfoil', icon: 'b', q: 1 },
+  9: { name: 'Mystery Herb', icon: 'c', q: 1 },
+  3372: { name: 'Leaded Vial', icon: 'd', q: 1 },
+  100: { name: 'Profitable Potion', icon: 'e', q: 1 },
+  101: { name: 'Losing Potion', icon: 'f', q: 1 },
+  102: { name: 'Unlisted Potion', icon: 'g', q: 1 },
+  103: { name: 'Fire Oil Test', icon: 'h', q: 1 },
+};
+
+export const fxPrices: Record<number, PriceRecord> = {
+  1: rec(100, 500),
+  2: rec(1000, 5),
+  100: rec(1000, 300, { soldPerDay: 50 }),
+  101: rec(500, 300, { soldPerDay: 10 }),
+  102: rec(800, 300),
+  103: rec(300, 300),
+};
+
+export function fxMarket(over: Partial<MarketState> = {}): MarketState {
+  const ctx = context(fxRecipes, snap(fxPrices), { 3372: 40 });
+  return {
+    settings: DEFAULT_SETTINGS,
+    setSettings: () => {},
+    houses: [{ id: 111, region: 'us', set: 'B', ruleset: 'normal', label: 'PvE', faction: 'alliance' }],
+    house: { id: 111, region: 'us', set: 'B', ruleset: 'normal', label: 'PvE', faction: 'alliance' },
+    snapshot: ctx.snapshot,
+    stale: false,
+    error: null,
+    loading: false,
+    refresh: () => {},
+    ctx,
+    ...over,
+  };
+}
+
+export function renderWithMarket(ui: ReactElement, market: MarketState = fxMarket(), path = '/', routePattern = '/') {
+  return render(
+    <MarketContext.Provider value={market}>
+      <MemoryRouter initialEntries={[path]}>
+        <Routes>
+          <Route path={routePattern} element={ui} />
+          <Route path="*" element={<div>other route</div>} />
+        </Routes>
+      </MemoryRouter>
+    </MarketContext.Provider>,
+  );
+}

@@ -1,6 +1,9 @@
 import houses from './__fixtures__/houses-us.json';
 import items from './__fixtures__/items-111.json';
+import type { House } from './types';
 import { UmbralPriceSource } from './umbral';
+
+const PVE_ALLIANCE: House = { id: 111, region: 'us', set: 'B', ruleset: 'normal', label: 'PvE', faction: 'alliance' };
 
 function fakeFetch(map: Record<string, unknown>) {
   const calls: string[] = [];
@@ -18,7 +21,7 @@ test('lists houses with labels, hides empty sets', async () => {
   const hs = await new UmbralPriceSource(fn).listHouses('us');
   expect(calls[0]).toBe('https://umbralmarket.com/api/forever/v1/houses?region=us');
   const pve = hs.find((h) => h.ruleset === 'normal' && h.faction === 'alliance')!;
-  expect(pve).toEqual({ id: 111, region: 'us', ruleset: 'normal', label: 'PvE', faction: 'alliance' });
+  expect(pve).toEqual({ id: 111, region: 'us', set: 'B', ruleset: 'normal', label: 'PvE', faction: 'alliance' });
   expect(hs.find((h) => h.ruleset === 'normal' && h.faction === 'neutral')!.id).toBe(117);
   expect(hs.some((h) => h.label === 'Reserved')).toBe(false);
   expect(hs).toHaveLength(12);
@@ -26,8 +29,8 @@ test('lists houses with labels, hides empty sets', async () => {
 
 test('maps item rows by field name', async () => {
   const { fn, calls } = fakeFetch({ '/items': items });
-  const s = await new UmbralPriceSource(fn).getSnapshot(111, 'us');
-  expect(calls[0]).toBe('https://umbralmarket.com/api/forever/v1/items?region=us&house=111');
+  const s = await new UmbralPriceSource(fn).getSnapshot(PVE_ALLIANCE);
+  expect(calls[0]).toBe('https://umbralmarket.com/api/forever/v1/items?region=us&set=B&faction=alliance');
   expect(s.houseId).toBe(111);
   expect(s.ts).toBe(items.ts);
   expect(s.prices.get(2447)).toEqual({ minp: 48, mkt: 59, med: 68, qty: 6542, n: 246, soldPerDay: 3711.978 });
@@ -37,11 +40,17 @@ test('maps item rows by field name', async () => {
 test('field order does not matter', async () => {
   const reordered = { ...items, fields: [...items.fields].reverse(), rows: items.rows.map((r) => [...r].reverse()) };
   const { fn } = fakeFetch({ '/items': reordered });
-  const s = await new UmbralPriceSource(fn).getSnapshot(111, 'us');
+  const s = await new UmbralPriceSource(fn).getSnapshot(PVE_ALLIANCE);
   expect(s.prices.get(2447)!.mkt).toBe(59);
 });
 
 test('http error throws', async () => {
   const { fn } = fakeFetch({});
-  await expect(new UmbralPriceSource(fn).getSnapshot(111, 'us')).rejects.toThrow();
+  await expect(new UmbralPriceSource(fn).getSnapshot(PVE_ALLIANCE)).rejects.toThrow();
+});
+
+test('rejects a response for a different house', async () => {
+  const { fn } = fakeFetch({ '/items': items });
+  const neutral: House = { ...PVE_ALLIANCE, id: 117, faction: 'neutral' };
+  await expect(new UmbralPriceSource(fn).getSnapshot(neutral)).rejects.toThrow(/house/i);
 });

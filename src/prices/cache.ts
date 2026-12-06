@@ -1,7 +1,7 @@
-import type { PriceRecord, PriceSnapshot, PriceSource, Region } from './types';
+import type { House, PriceRecord, PriceSnapshot, PriceSource } from './types';
 
 const MAX_AGE_S = 3600;
-const key = (houseId: number) => `snapshot:${houseId}`;
+const key = (houseId: number) => `snapshot:v2:${houseId}`;
 
 export function loadCachedSnapshot(houseId: number): PriceSnapshot | null {
   try {
@@ -35,15 +35,14 @@ export interface CachedResult {
  */
 export async function getSnapshotCached(
   src: PriceSource,
-  houseId: number,
-  region: Region,
+  house: House,
   now: number,
   force = false,
 ): Promise<CachedResult> {
-  const cached = loadCachedSnapshot(houseId);
+  const cached = loadCachedSnapshot(house.id);
   if (cached && !force && now - cached.ts < MAX_AGE_S) return { snapshot: cached, stale: false, error: null };
   try {
-    const fresh = await src.getSnapshot(houseId, region);
+    const fresh = await src.getSnapshot(house);
     saveCachedSnapshot(fresh);
     return { snapshot: fresh, stale: false, error: null };
   } catch (e) {

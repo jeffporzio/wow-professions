@@ -4,10 +4,11 @@ export const UMBRAL_API = 'https://umbralmarket.com/api/forever/v1';
 export const UMBRAL_HOME = 'https://umbralmarket.com/forever';
 
 interface HousesResponse {
-  sets: { ruleset: string | null; label: string; empty: boolean; houses: Record<Faction, number> }[];
+  sets: { set: string; ruleset: string | null; label: string; empty: boolean; houses: Record<Faction, number> }[];
 }
 
 interface ItemsResponse {
+  house: number;
   ts: number;
   fields: string[];
   rows: (string | number | null)[][];
@@ -36,6 +37,7 @@ export class UmbralPriceSource implements PriceSource {
         FACTIONS.filter((f) => s.houses[f] !== undefined).map((faction) => ({
           id: s.houses[faction],
           region,
+          set: s.set,
           ruleset: s.ruleset!,
           label: s.label,
           faction,
@@ -43,8 +45,10 @@ export class UmbralPriceSource implements PriceSource {
       );
   }
 
-  async getSnapshot(houseId: number, region: Region): Promise<PriceSnapshot> {
-    const data = await this.getJson<ItemsResponse>(`/items?region=${region}&house=${houseId}`);
+  async getSnapshot(house: House): Promise<PriceSnapshot> {
+    const data = await this.getJson<ItemsResponse>(`/items?region=${house.region}&set=${house.set}&faction=${house.faction}`);
+    // Umbral ignores unknown parameters and falls back to a default house: never show those prices as this house's.
+    if (data.house !== house.id) throw new Error(`Umbral Market returned house ${data.house}, expected ${house.id}`);
     const col = (name: string) => {
       const i = data.fields.indexOf(name);
       if (i < 0) throw new Error(`Umbral Market response is missing field "${name}"`);
@@ -65,6 +69,6 @@ export class UmbralPriceSource implements PriceSource {
         soldPerDay: num(row[spd]),
       });
     }
-    return { houseId, ts: data.ts, prices };
+    return { houseId: house.id, ts: data.ts, prices };
   }
 }
