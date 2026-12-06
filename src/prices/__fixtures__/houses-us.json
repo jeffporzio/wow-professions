@@ -1,0 +1,66 @@
+{
+  "region": "us",
+  "default_set": "B",
+  "sets": [
+    {
+      "set": "A",
+      "ruleset": "pvp",
+      "label": "PvP",
+      "empty": false,
+      "houses": {
+        "alliance": 110,
+        "horde": 113,
+        "neutral": 116
+      },
+      "updated": 1796526000
+    },
+    {
+      "set": "B",
+      "ruleset": "normal",
+      "label": "PvE",
+      "empty": false,
+      "houses": {
+        "alliance": 111,
+        "horde": 114,
+        "neutral": 117
+      },
+      "updated": 1796526000
+    },
+    {
+      "set": "C",
+      "ruleset": null,
+      "label": "Reserved",
+      "empty": true,
+      "houses": {
+        "alliance": 112,
+        "horde": 115,
+        "neutral": 118
+      },
+      "updated": 1796526000
+    },
+    {
+      "set": "D",
+      "ruleset": "rp",
+      "label": "Roleplay",
+      "empty": false,
+      "houses": {
+        "alliance": 119,
+        "horde": 120,
+        "neutral": 121
+      },
+      "updated": 1796526000
+    },
+    {
+      "set": "E",
+      "ruleset": "rppvp",
+      "label": "Roleplay PvP",
+      "empty": false,
+      "houses": {
+        "alliance": 123,
+        "horde": 124,
+        "neutral": 125
+      },
+      "updated": 1796526000
+    }
+  ]
+}

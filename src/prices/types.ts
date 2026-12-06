@@ -17,3 +17,16 @@ export interface PriceSnapshot {
   ts: number;
   prices: Map<number, PriceRecord>;
 }
+
+export interface House {
+  id: number;
+  region: Region;
+  ruleset: string;
+  label: string;
+  faction: Faction;
+}
+
+export interface PriceSource {
+  listHouses(region: Region): Promise<House[]>;
+  getSnapshot(houseId: number, region: Region): Promise<PriceSnapshot>;
+}
