@@ -112,3 +112,53 @@ test('unknown spell id shows not-found with link home', () => {
   expect(screen.getByText(/recipe not found/i)).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /all recipes/i })).toHaveAttribute('href', '/');
 });
+
+describe('value breakdown', () => {
+  const tree = (name: string) => screen.getByTestId(`tree-${name}`);
+
+  test('headline shows what crafting adds and the share bar segments', () => {
+    view(1);
+    // net 9s 50c = herbs 1s 90c + vial 40c + crafting 7s 20c
+    expect(screen.getByTestId('crafting-adds')).toHaveTextContent('7s 20c');
+    expect(screen.getByTestId('crafting-adds')).toHaveTextContent('76%');
+    expect(screen.getByTestId('segment-herbBought')).toHaveAttribute('title', expect.stringContaining('1s 90c'));
+    expect(screen.getByTestId('segment-vendor')).toHaveAttribute('title', expect.stringContaining('40c'));
+    expect(screen.getByTestId('segment-crafting')).toBeInTheDocument();
+    expect(screen.getByText(/after 5% AH cut/i)).toHaveTextContent('50c');
+  });
+
+  test('tree lists product, reagents with value and share', () => {
+    view(1);
+    expect(within(tree('Profitable Potion')).getByTestId('added')).toHaveTextContent('+7s 20c');
+    expect(within(tree('Peacebloom')).getByTestId('value')).toHaveTextContent('1s 90c');
+    expect(tree('Peacebloom')).toHaveTextContent('20%');
+    expect(tree('Leaded Vial')).toHaveTextContent(/vendor/i);
+  });
+
+  test('gathered tag appears after entering Have', async () => {
+    view(1);
+    expect(tree('Peacebloom')).not.toHaveTextContent(/gathered/i);
+    await userEvent.type(screen.getByLabelText('Have Peacebloom'), '{backspace}2');
+    expect(tree('Peacebloom')).toHaveTextContent(/gathered/i);
+    expect(screen.getByTestId('segment-herbGathered')).toBeInTheDocument();
+  });
+
+  test('crafting loss shows red step and loss note, no negative segment', () => {
+    view(2);
+    expect(screen.getByText(/crafting loses 4s 75c/i)).toBeInTheDocument();
+    expect(screen.queryByTestId('segment-crafting')).toBeNull();
+    expect(within(tree('Losing Potion')).getByTestId('added').querySelector('.neg')).not.toBeNull();
+  });
+
+  test('nested crafted node with its own added value', () => {
+    view(5);
+    expect(within(tree('Fire Oil Test')).getByTestId('added')).toHaveTextContent('+4s 75c');
+    expect(within(tree('Profitable Potion')).getAllByTestId('added')[0]).toHaveTextContent('+6s 65c'); // Oil Flask makes item 100
+    expect(within(tree('Fire Oil Test')).getByTestId('tree-Peacebloom')).toBeInTheDocument();
+  });
+
+  test('missing prices name the items', () => {
+    view(3);
+    expect(screen.getByText(/breakdown needs prices for: mystery herb/i)).toBeInTheDocument();
+  });
+});

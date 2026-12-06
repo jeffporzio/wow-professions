@@ -43,3 +43,24 @@ input.price { width: 110px; }
 input.price.invalid { border-color: var(--neg); }
 tr.nested td:first-child { color: var(--muted); }
 .totals { display: flex; gap: 24px; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.sharebar { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
+.sharebar .headline { margin-bottom: 8px; font-size: 15px; }
+.sharebar .loss { color: var(--neg); }
+.sharebar .bar { display: flex; height: 18px; border-radius: 4px; overflow: hidden; background: #24242a; }
+.sharebar .seg { display: block; height: 100%; }
+.sharebar .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 6px; color: var(--muted); }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: middle; }
+.seg-herbGathered { background: #3fa45b; } .seg-herbBought { background: #2b6e3d; }
+.seg-material { background: #6b7a8f; } .seg-vendor { background: #8a6d3b; } .seg-crafting { background: var(--accent); }
+.detail-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 1000px) { .detail-grid { grid-template-columns: minmax(0, 1fr) 380px; } }
+.tree { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; align-self: start; }
+.tree h2 { font-size: 14px; margin: 0 0 8px; color: var(--muted); }
+.tree ul { list-style: none; margin: 0; padding-left: 16px; border-left: 1px solid var(--line); }
+.tree > ul { padding-left: 0; border-left: 0; }
+.tree .node { display: flex; align-items: center; gap: 6px; padding: 3px 0; flex-wrap: wrap; }
+.tree .nname { font-weight: 600; }
+.tree .added, .tree .share, .tree .value { margin-left: auto; }
+.tree .value { margin-left: 8px; color: var(--muted); }
+.tag { font-size: 11px; padding: 1px 6px; border-radius: 10px; background: #2a2a31; color: var(--muted); }
+.tag-herb { color: #6fcf86; } .tag-vendor { color: #d0a85c; } .tag-gathered { color: #8fe0a3; background: #1f3326; }

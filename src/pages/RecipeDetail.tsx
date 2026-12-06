@@ -1,15 +1,18 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { breakdown } from '../calc/breakdown';
 import { calculate } from '../calc/calculate';
 import type { LineOverride, OutputLine, ReagentLine, RecipeOverrides } from '../calc/types';
 import { items as allItems, recipes as allRecipes } from '../data/recipes';
 import type { ItemInfo, Recipe } from '../data/types';
 import { formatCopper, parseCopper } from '../money/format';
 import { loadOverrides, saveOverrides } from '../overrides/overrides';
+import { IngredientTree } from '../ui/IngredientTree';
 import { ItemIcon, ThinIcon } from '../ui/ItemIcon';
 import { useMarket } from '../ui/market';
 import { Money } from '../ui/Money';
 import { Page } from '../ui/Page';
+import { ShareBar } from '../ui/ShareBar';
 
 interface Props {
   recipes?: Recipe[];
@@ -58,6 +61,7 @@ function Detail({ recipe, items }: { recipe: Recipe; items: Record<number, ItemI
 
   const result = useMemo(() => (ctx ? calculate(recipe, o, ctx) : null), [recipe, o, ctx]);
   const name = (id: number) => items[id]?.name ?? `Item ${id}`;
+  const b = useMemo(() => (result && ctx ? breakdown(result, ctx, items) : null), [result, ctx, items]);
 
   return (
     <Page>
@@ -83,6 +87,13 @@ function Detail({ recipe, items }: { recipe: Recipe; items: Record<number, ItemI
         <p className="muted">Waiting for prices…</p>
       ) : (
         <div key={resetKey}>
+          {b && (b.ok ? (
+            <ShareBar b={b} ahCut={ctx!.ahCut} />
+          ) : (
+            <p className="muted">Breakdown needs prices for: {b.missing.map(name).join(', ')}</p>
+          ))}
+          <div className="detail-grid">
+          <div>
           <table className="lines">
             <thead>
               <tr>
@@ -111,6 +122,9 @@ function Detail({ recipe, items }: { recipe: Recipe; items: Record<number, ItemI
             <span>Return <b data-testid="total-return"><Money c={result.ret} /></b></span>
             <span>Profit <b data-testid="total-profit"><Money c={result.profit} signed /></b></span>
             <span>Per craft <b data-testid="total-per-craft"><Money c={result.profitPerCraft} signed /></b></span>
+          </div>
+          </div>
+          {b?.ok && <IngredientTree root={b.root} net={b.net} name={name} />}
           </div>
         </div>
       )}
