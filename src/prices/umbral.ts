@@ -2,6 +2,7 @@ import type { Faction, House, PriceRecord, PriceSnapshot, PriceSource, Region } 
 
 export const UMBRAL_API = 'https://umbralmarket.com/api/forever/v1';
 export const UMBRAL_HOME = 'https://umbralmarket.com/forever';
+const TIMEOUT_MS = 15_000;
 
 interface HousesResponse {
   sets: { set: string; ruleset: string | null; label: string; empty: boolean; houses: Record<Faction, number> }[];
@@ -24,7 +25,17 @@ export class UmbralPriceSource implements PriceSource {
   }
 
   private async getJson<T>(path: string): Promise<T> {
-    const res = await this.fetchFn(`${UMBRAL_API}${path}`);
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+    let res: Response;
+    try {
+      res = await this.fetchFn(`${UMBRAL_API}${path}`, { signal: ctrl.signal });
+    } catch (e) {
+      if (ctrl.signal.aborted) throw new Error('Umbral Market timed out');
+      throw e;
+    } finally {
+      clearTimeout(timer);
+    }
     if (!res.ok) throw new Error(`Umbral Market returned ${res.status}`);
     return (await res.json()) as T;
   }

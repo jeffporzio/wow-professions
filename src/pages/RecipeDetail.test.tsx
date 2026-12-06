@@ -31,7 +31,7 @@ test('typing have recomputes totals and persists', async () => {
   view(1);
   await userEvent.type(screen.getByLabelText('Have Peacebloom'), '{backspace}2');
   expect(within(row('Peacebloom')).getByTestId('line-total')).toHaveTextContent('1s 90c');
-  expect(loadOverrides(111, 1).reagents?.[1]?.have).toBe(2);
+  expect(loadOverrides('us:111', 1).reagents?.[1]?.have).toBe(2);
 });
 
 test('unchecking tax values owned herbs at full price', async () => {
@@ -104,7 +104,7 @@ test('reset clears overrides', async () => {
   await userEvent.type(screen.getByLabelText('Have Peacebloom'), '{backspace}2');
   await userEvent.click(screen.getByRole('button', { name: /reset/i }));
   expect(screen.getByLabelText('Have Peacebloom')).toHaveValue(0);
-  expect(loadOverrides(111, 1)).toEqual({});
+  expect(loadOverrides('us:111', 1)).toEqual({});
 });
 
 test('unknown spell id shows not-found with link home', () => {

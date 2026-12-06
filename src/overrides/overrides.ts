@@ -1,20 +1,21 @@
 import type { RecipeOverrides } from '../calc/types';
 
-const key = (houseId: number, spellId: number) => `overrides:${houseId}:${spellId}`;
+/** houseKey is `<region>:<house id>`: US and EU reuse house ids. */
+const key = (houseKey: string, spellId: number) => `overrides:${houseKey}:${spellId}`;
 
-export function loadOverrides(houseId: number, spellId: number): RecipeOverrides {
+export function loadOverrides(houseKey: string, spellId: number): RecipeOverrides {
   try {
-    const v = JSON.parse(localStorage.getItem(key(houseId, spellId)) ?? '{}');
+    const v = JSON.parse(localStorage.getItem(key(houseKey, spellId)) ?? '{}');
     return v && typeof v === 'object' && !Array.isArray(v) ? (v as RecipeOverrides) : {};
   } catch {
     return {};
   }
 }
 
-export function saveOverrides(houseId: number, spellId: number, o: RecipeOverrides): void {
+export function saveOverrides(houseKey: string, spellId: number, o: RecipeOverrides): void {
   try {
-    if (Object.keys(o).length === 0) localStorage.removeItem(key(houseId, spellId));
-    else localStorage.setItem(key(houseId, spellId), JSON.stringify(o));
+    if (Object.keys(o).length === 0) localStorage.removeItem(key(houseKey, spellId));
+    else localStorage.setItem(key(houseKey, spellId), JSON.stringify(o));
   } catch {
     // ignore: overrides just won't persist
   }

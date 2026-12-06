@@ -1,11 +1,12 @@
-import type { House, PriceRecord, PriceSnapshot, PriceSource } from './types';
+import type { House, PriceRecord, PriceSnapshot, PriceSource, Region } from './types';
 
 const MAX_AGE_S = 3600;
-const key = (houseId: number) => `snapshot:v2:${houseId}`;
+// US and EU reuse the same house ids, so the region is part of the key.
+const key = (region: Region, houseId: number) => `snapshot:v3:${region}:${houseId}`;
 
-export function loadCachedSnapshot(houseId: number): PriceSnapshot | null {
+export function loadCachedSnapshot(region: Region, houseId: number): PriceSnapshot | null {
   try {
-    const raw = localStorage.getItem(key(houseId));
+    const raw = localStorage.getItem(key(region, houseId));
     if (!raw) return null;
     const parsed = JSON.parse(raw) as { houseId: number; ts: number; prices: [number, PriceRecord][] };
     if (parsed.houseId !== houseId || !Array.isArray(parsed.prices)) return null;
@@ -15,9 +16,9 @@ export function loadCachedSnapshot(houseId: number): PriceSnapshot | null {
   }
 }
 
-export function saveCachedSnapshot(s: PriceSnapshot): void {
+export function saveCachedSnapshot(region: Region, s: PriceSnapshot): void {
   try {
-    localStorage.setItem(key(s.houseId), JSON.stringify({ houseId: s.houseId, ts: s.ts, prices: [...s.prices] }));
+    localStorage.setItem(key(region, s.houseId), JSON.stringify({ houseId: s.houseId, ts: s.ts, prices: [...s.prices] }));
   } catch {
     // Storage full or unavailable: the app still works from memory.
   }
@@ -39,11 +40,11 @@ export async function getSnapshotCached(
   now: number,
   force = false,
 ): Promise<CachedResult> {
-  const cached = loadCachedSnapshot(house.id);
+  const cached = loadCachedSnapshot(house.region, house.id);
   if (cached && !force && now - cached.ts < MAX_AGE_S) return { snapshot: cached, stale: false, error: null };
   try {
     const fresh = await src.getSnapshot(house);
-    saveCachedSnapshot(fresh);
+    saveCachedSnapshot(house.region, fresh);
     return { snapshot: fresh, stale: false, error: null };
   } catch (e) {
     const error = e instanceof Error ? e.message : String(e);

@@ -32,7 +32,7 @@ export function RecipeDetail({ recipes = allRecipes, items = allItems }: Props) 
 
 function Detail({ recipe, items }: { recipe: Recipe; items: Record<number, ItemInfo> }) {
   const { ctx, house } = useMarket();
-  const houseId = house?.id ?? 0;
+  const houseId = house ? `${house.region}:${house.id}` : '';
   const [o, setO] = useState<RecipeOverrides>(() => loadOverrides(houseId, recipe.id));
   const [craftsText, setCraftsText] = useState(() => (o.crafts ? String(o.crafts) : '1'));
   const [resetKey, setResetKey] = useState(0);

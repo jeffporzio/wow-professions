@@ -54,3 +54,19 @@ test('rejects a response for a different house', async () => {
   const neutral: House = { ...PVE_ALLIANCE, id: 117, faction: 'neutral' };
   await expect(new UmbralPriceSource(fn).getSnapshot(neutral)).rejects.toThrow(/house/i);
 });
+
+test('a hanging request times out so the cache fallback can kick in', async () => {
+  vi.useFakeTimers();
+  try {
+    const hang = ((_url: string, init?: RequestInit) =>
+      new Promise((_resolve, reject) => {
+        init?.signal?.addEventListener('abort', () => reject(new Error('aborted')));
+      })) as unknown as typeof fetch;
+    const p = new UmbralPriceSource(hang).getSnapshot(PVE_ALLIANCE);
+    const check = expect(p).rejects.toThrow(/timed out/i);
+    await vi.advanceTimersByTimeAsync(15_000);
+    await check;
+  } finally {
+    vi.useRealTimers();
+  }
+});
