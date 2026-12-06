@@ -11,7 +11,7 @@ import { Money } from '../ui/Money';
 import { Page } from '../ui/Page';
 import { StepInput } from '../ui/StepInput';
 
-type SortKey = 'name' | 'sell' | 'invest' | 'profit' | 'roi' | 'sold' | 'skill';
+type SortKey = 'name' | 'sell' | 'invest' | 'profit' | 'roi' | 'sold' | 'listed' | 'days' | 'skill';
 
 interface Row {
   recipe: Recipe;
@@ -22,6 +22,10 @@ interface Row {
   roi: number | null;
   sell: number | null;
   sold: number | null;
+  /** Units of the product currently listed on this auction house. */
+  listed: number | null;
+  /** listed ÷ sold per day: how long the current supply takes to sell. */
+  days: number | null;
   skill: number | null;
   thin: boolean;
 }
@@ -35,6 +39,8 @@ const FILTERS: { key: FilterKey; label: string; kind: FilterKind; step: number; 
   { key: 'invest', label: 'invest', kind: 'money', step: 1000, bigStep: 10000, min: 0 },
   { key: 'sell', label: 'sell', kind: 'money', step: 1000, bigStep: 10000, min: 0 },
   { key: 'sold', label: 'sold per day', kind: 'number', step: 10, bigStep: 100, min: 0 },
+  { key: 'listed', label: 'listed', kind: 'number', step: 10, bigStep: 100, min: 0 },
+  { key: 'days', label: 'days to sell', kind: 'number', step: 1, bigStep: 7, min: 0 },
   { key: 'skill', label: 'skill', kind: 'number', step: 1, bigStep: 10, min: 0 },
 ];
 
@@ -62,6 +68,8 @@ const COLUMNS: { key: SortKey; label: string }[] = [
   { key: 'profit', label: 'Profit/craft' },
   { key: 'roi', label: 'ROI' },
   { key: 'sold', label: 'Sold/day' },
+  { key: 'listed', label: 'Listed' },
+  { key: 'days', label: 'Days to sell' },
   { key: 'skill', label: 'Skill' },
 ];
 
@@ -73,6 +81,8 @@ function sortValue(r: Row, key: SortKey): number | string | null {
     case 'roi': return r.roi;
     case 'profit': return r.result.profitPerCraft;
     case 'sold': return r.sold;
+    case 'listed': return r.listed;
+    case 'days': return r.days;
     case 'skill': return r.skill;
   }
 }
@@ -103,6 +113,9 @@ export function RecipeList({ recipes = allRecipes, items = allItems }: { recipes
       const result = calculate(recipe, {}, ctx);
       const product = result.outputs[0];
       const all = [...result.reagents, ...result.reagents.flatMap((l) => l.sub?.lines ?? []), product];
+      const rec = ctx.snapshot.prices.get(recipe.product);
+      const sold = rec?.soldPerDay ?? null;
+      const listed = rec ? rec.qty : null;
       const invest = result.cost === null ? null : Math.round(result.cost / result.crafts);
       return {
         recipe,
@@ -110,7 +123,9 @@ export function RecipeList({ recipes = allRecipes, items = allItems }: { recipes
         invest,
         roi: invest && invest > 0 && result.profitPerCraft !== null ? result.profitPerCraft / invest : null,
         sell: product.unitPrice,
-        sold: ctx.snapshot.prices.get(recipe.product)?.soldPerDay ?? null,
+        sold,
+        listed,
+        days: listed !== null && sold !== null && sold > 0 ? listed / sold : null,
         skill: recipe.skill ?? recipe.yellow,
         thin: all.some((l) => l.thin),
       };
@@ -198,6 +213,8 @@ export function RecipeList({ recipes = allRecipes, items = allItems }: { recipes
                 <td data-testid="profit"><Money c={r.result.profitPerCraft} signed /></td>
                 <td data-testid="roi"><RoiBadge roi={r.roi} /></td>
                 <td>{r.sold === null ? '—' : Math.round(r.sold).toLocaleString()}</td>
+                <td data-testid="listed">{r.listed === null ? '—' : r.listed.toLocaleString()}</td>
+                <td data-testid="days" className={daysClass(r.days)}>{formatDays(r.days)}</td>
                 <td data-testid="skill" className={r.recipe.skill === null ? 'muted' : undefined}
                   title={r.recipe.skill === null ? 'Trainer recipe: showing the level it turns yellow' : undefined}>
                   {r.skill ?? '—'}
@@ -234,4 +251,16 @@ function RoiBadge({ roi }: { roi: number | null }) {
   const band = roi < 0 ? 'roi-neg' : roi >= 0.3 ? 'roi-high' : roi >= 0.1 ? 'roi-mid' : 'roi-low';
   const pct = Math.sign(roi) * Math.round(Math.abs(roi) * 100); // round half away from zero
   return <span className={`roi ${band}`}>{pct}%</span>;
+}
+
+function formatDays(d: number | null): string {
+  if (d === null) return '—';
+  if (d < 1) return '<1';
+  return d < 10 ? String(Math.round(d * 10) / 10) : String(Math.round(d));
+}
+
+/** Green when supply clears within two days, red when it would sit two weeks or more. */
+function daysClass(d: number | null): string | undefined {
+  if (d === null) return undefined;
+  return d <= 2 ? 'fast' : d >= 14 ? 'slow' : undefined;
 }

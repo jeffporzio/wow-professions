@@ -79,3 +79,4 @@ input.invalid { border-color: var(--neg); }
 .steppers button { padding: 0 5px; font-size: 8px; line-height: 1; flex: 1; border-radius: 0; border-left: 0; }
 .steppers button:first-child { border-top-right-radius: 6px; border-bottom: 0; }
 .steppers button:last-child { border-bottom-right-radius: 6px; }
+.fast { color: var(--pos); } .slow { color: var(--neg); }

@@ -165,3 +165,26 @@ test('filter steppers: ROI up arrow steps by 5%', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Increase Min ROI %' }));
   expect(screen.getByLabelText('Min ROI %')).toHaveValue('5');
 });
+
+describe('churn', () => {
+  const row = (n: string) => screen.getAllByTestId('recipe-row').find((r) => r.textContent!.includes(n))!;
+
+  test('listed and days-to-sell columns', () => {
+    view();
+    expect(within(row('Profitable Potion')).getByTestId('listed')).toHaveTextContent('300');
+    expect(within(row('Profitable Potion')).getByTestId('days')).toHaveTextContent('6');
+    expect(within(row('Losing Potion')).getByTestId('days')).toHaveTextContent('30');
+  });
+
+  test('max days to sell filter', async () => {
+    view();
+    await userEvent.type(screen.getByLabelText('Max days to sell'), '5');
+    expect(names()).toEqual(['Fire Oil Test', 'Unlisted Potion']);
+  });
+
+  test('sort by listed', async () => {
+    view();
+    await userEvent.click(screen.getByRole('button', { name: /^listed/i }));
+    expect(names()).toHaveLength(4);
+  });
+});
