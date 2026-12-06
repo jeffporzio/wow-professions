@@ -6,6 +6,7 @@ import { items as allItems, recipes as allRecipes } from '../data/recipes';
 import type { ItemInfo, Recipe } from '../data/types';
 import { ItemIcon, ThinIcon } from '../ui/ItemIcon';
 import { useMarket } from '../ui/market';
+import { parseCopper } from '../money/format';
 import { Money } from '../ui/Money';
 import { Page } from '../ui/Page';
 
@@ -22,6 +23,35 @@ interface Row {
   sold: number | null;
   skill: number | null;
   thin: boolean;
+}
+
+type FilterKey = Exclude<SortKey, 'name'>;
+type FilterKind = 'money' | 'percent' | 'number';
+
+const FILTERS: { key: FilterKey; label: string; kind: FilterKind }[] = [
+  { key: 'profit', label: 'profit per craft', kind: 'money' },
+  { key: 'roi', label: 'ROI %', kind: 'percent' },
+  { key: 'invest', label: 'invest', kind: 'money' },
+  { key: 'sell', label: 'sell', kind: 'money' },
+  { key: 'sold', label: 'sold per day', kind: 'number' },
+  { key: 'skill', label: 'skill', kind: 'number' },
+];
+
+type Range = { min: string; max: string };
+const EMPTY_FILTERS = Object.fromEntries(FILTERS.map((f) => [f.key, { min: '', max: '' }])) as Record<FilterKey, Range>;
+
+/** Parse a filter bound into the column's own units; undefined = blank, null = invalid. */
+export function parseBound(text: string, kind: FilterKind): number | null | undefined {
+  const t = text.trim();
+  if (!t) return undefined;
+  if (kind === 'money') {
+    const neg = t.startsWith('-');
+    const c = parseCopper(neg ? t.slice(1) : t);
+    return c === null ? null : neg ? -c : c;
+  }
+  const n = Number(t);
+  if (!Number.isFinite(n)) return null;
+  return kind === 'percent' ? n / 100 : n;
 }
 
 const COLUMNS: { key: SortKey; label: string }[] = [
@@ -63,10 +93,8 @@ export function RecipeList({ recipes = allRecipes, items = allItems }: { recipes
   const { ctx, loading } = useMarket();
   const [sort, setSort] = useState<{ key: SortKey; desc: boolean }>({ key: 'profit', desc: true });
   const [query, setQuery] = useState('');
-  const [minSkill, setMinSkill] = useState('');
-  const [maxSkill, setMaxSkill] = useState('');
+  const [filters, setFilters] = useState(EMPTY_FILTERS);
   const [hideThin, setHideThin] = useState(false);
-  const [minSold, setMinSold] = useState('');
 
   const rows = useMemo<Row[]>(() => {
     if (!ctx) return [];
@@ -90,21 +118,27 @@ export function RecipeList({ recipes = allRecipes, items = allItems }: { recipes
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const min = minSkill === '' ? -Infinity : Number(minSkill);
-    const max = maxSkill === '' ? Infinity : Number(maxSkill);
+    const bounds = FILTERS.map((f) => ({
+      key: f.key,
+      min: parseBound(filters[f.key].min, f.kind),
+      max: parseBound(filters[f.key].max, f.kind),
+    })).filter((x) => typeof x.min === 'number' || typeof x.max === 'number');
     const filtered = rows.filter((r) => {
       if (q) {
         const names = [r.recipe.name, ...r.recipe.reagents.map((x) => items[x.itemId]?.name ?? '')];
         if (!names.some((n) => n.toLowerCase().includes(q))) return false;
       }
-      if (r.skill !== null && (r.skill < min || r.skill > max)) return false;
-      if (r.skill === null && (minSkill !== '' || maxSkill !== '')) return false;
       if (hideThin && r.thin) return false;
-      if (minSold !== '' && (r.sold ?? 0) < Number(minSold)) return false;
+      for (const b of bounds) {
+        const v = sortValue(r, b.key) as number | null;
+        if (v === null) return false;
+        if (typeof b.min === 'number' && v < b.min) return false;
+        if (typeof b.max === 'number' && v > b.max) return false;
+      }
       return true;
     });
     return sortRows(filtered, sort.key, sort.desc);
-  }, [rows, query, minSkill, maxSkill, hideThin, minSold, sort, items]);
+  }, [rows, query, filters, hideThin, sort, items]);
 
   const clickSort = (key: SortKey) =>
     setSort((s) => (s.key === key ? { key, desc: !s.desc } : { key, desc: key !== 'name' }));
@@ -113,13 +147,32 @@ export function RecipeList({ recipes = allRecipes, items = allItems }: { recipes
     <Page>
       <div className="filters">
         <input type="search" placeholder="Search recipes or reagents…" value={query} onChange={(e) => setQuery(e.target.value)} />
-        <label>Min skill <input type="number" min={0} value={minSkill} onChange={(e) => setMinSkill(e.target.value)} /></label>
-        <label>Max skill <input type="number" min={0} value={maxSkill} onChange={(e) => setMaxSkill(e.target.value)} /></label>
-        <label>Min sold per day <input type="number" min={0} value={minSold} onChange={(e) => setMinSold(e.target.value)} /></label>
         <label><input type="checkbox" checked={hideThin} onChange={(e) => setHideThin(e.target.checked)} /> Hide thin markets</label>
         <span className="muted">{visible.length} of {rows.length} recipes</span>
+        <button type="button" onClick={() => { setFilters(EMPTY_FILTERS); setHideThin(false); setQuery(''); }}>Clear filters</button>
+      </div>
+      <div className="ranges">
+        {FILTERS.map((f) => (
+          <fieldset key={f.key} className="range">
+            <legend>{f.label}</legend>
+            {(['min', 'max'] as const).map((side) => {
+              const text = filters[f.key][side];
+              const invalid = parseBound(text, f.kind) === null;
+              return (
+                <input
+                  key={side} type="text" inputMode={f.kind === 'money' ? 'text' : 'decimal'}
+                  aria-label={`${side === 'min' ? 'Min' : 'Max'} ${f.label}`}
+                  placeholder={side} value={text} className={invalid ? 'invalid' : undefined}
+                  title={f.kind === 'money' ? 'e.g. 1g 50s, 20s, -5s' : undefined}
+                  onChange={(e) => setFilters((cur) => ({ ...cur, [f.key]: { ...cur[f.key], [side]: e.target.value } }))}
+                />
+              );
+            })}
+          </fieldset>
+        ))}
       </div>
       {ctx ? (
+        <div className="table-wrap">
         <table className="recipes">
           <thead>
             <tr>
@@ -153,6 +206,7 @@ export function RecipeList({ recipes = allRecipes, items = allItems }: { recipes
             ))}
           </tbody>
         </table>
+        </div>
       ) : (
         !loading && <p className="muted">No prices available for this auction house.</p>
       )}

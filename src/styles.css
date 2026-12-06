@@ -67,3 +67,9 @@ tr.nested td:first-child { color: var(--muted); }
 .roi { display: inline-block; min-width: 48px; text-align: center; padding: 1px 6px; border-radius: 10px; font-weight: 600; font-size: 12px; }
 .roi-high { background: #1d4d2b; color: #7fe39a; } .roi-mid { background: #3d3a1a; color: #e8d36a; }
 .roi-low { background: #2a2a31; color: var(--muted); } .roi-neg { background: #4a1f1f; color: #f08a84; }
+.ranges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.range { display: flex; gap: 4px; align-items: center; border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px 6px; margin: 0; }
+.range legend { color: var(--muted); font-size: 12px; padding: 0 4px; }
+.range input { width: 72px; }
+input.invalid { border-color: var(--neg); }
+.table-wrap { overflow-x: auto; }

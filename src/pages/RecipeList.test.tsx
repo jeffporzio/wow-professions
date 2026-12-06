@@ -110,3 +110,52 @@ test('minimum sold per day', async () => {
   await userEvent.type(screen.getByLabelText(/min sold per day/i), '60');
   expect(names()).toEqual(['Fire Oil Test', 'Unlisted Potion']);
 });
+
+describe('column filters', () => {
+  test('min profit per craft (money input)', async () => {
+    view();
+    await userEvent.type(screen.getByLabelText('Min profit per craft'), '5s');
+    expect(names()).toEqual(['Profitable Potion']);
+  });
+
+  test('min ROI %', async () => {
+    view();
+    await userEvent.type(screen.getByLabelText('Min ROI %'), '300');
+    expect(names()).toEqual(['Fire Oil Test']);
+  });
+
+  test('max invest', async () => {
+    view();
+    await userEvent.type(screen.getByLabelText('Max invest'), '2s');
+    expect(names()).toEqual(['Fire Oil Test']);
+  });
+
+  test('max sell', async () => {
+    view();
+    await userEvent.type(screen.getByLabelText('Max sell'), '9s');
+    expect(names()).toEqual(['Fire Oil Test', 'Losing Potion', 'Unlisted Potion']);
+  });
+
+  test('max sold per day', async () => {
+    view();
+    await userEvent.type(screen.getByLabelText('Max sold per day'), '20');
+    expect(names()).toEqual(['Losing Potion']);
+  });
+
+  test('unparseable money is flagged and ignored', async () => {
+    view();
+    const input = screen.getByLabelText('Min profit per craft');
+    await userEvent.type(input, 'lots');
+    expect(input).toHaveClass('invalid');
+    expect(names()).toHaveLength(4);
+  });
+
+  test('clear filters resets every filter', async () => {
+    view();
+    await userEvent.type(screen.getByLabelText('Min ROI %'), '300');
+    await userEvent.click(screen.getByLabelText(/hide thin markets/i));
+    await userEvent.click(screen.getByRole('button', { name: /clear filters/i }));
+    expect(names()).toHaveLength(4);
+    expect(screen.getByLabelText('Min ROI %')).toHaveValue('');
+  });
+});
