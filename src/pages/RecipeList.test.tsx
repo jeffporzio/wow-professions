@@ -249,3 +249,15 @@ describe('levelling', () => {
     expect(screen.getByLabelText('Your alchemy skill')).toHaveValue('');
   });
 });
+
+test('filters, search and sort survive a refresh', async () => {
+  const { unmount } = view();
+  await userEvent.type(screen.getByLabelText('Min ROI %'), '300');
+  await userEvent.click(screen.getByLabelText(/hide thin markets/i));
+  await userEvent.click(screen.getByRole('button', { name: /^roi/i }));
+  unmount();
+  view();
+  expect(screen.getByLabelText('Min ROI %')).toHaveValue('300');
+  expect(screen.getByLabelText(/hide thin markets/i)).toBeChecked();
+  expect(names()).toEqual(['Fire Oil Test']);
+});

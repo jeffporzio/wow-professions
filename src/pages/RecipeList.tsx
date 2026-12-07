@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { usePersistentState } from '../ui/usePersistentState';
 import { Link } from 'react-router-dom';
 import { calculate } from '../calc/calculate';
 import { greenAt, skillColor, skillUpChance, type SkillColor } from '../calc/skillup';
@@ -131,12 +132,12 @@ export function RecipeList({ recipes = allRecipes, items = allItems, sources = r
   const { ctx, loading, settings, setSettings } = useMarket();
   const mySkill = settings.alchemySkill;
   const [skillText, setSkillText] = useState(mySkill === null ? '' : String(mySkill));
-  const [skillUpsOnly, setSkillUpsOnly] = useState(false);
-  const [sort, setSort] = useState<{ key: SortKey; desc: boolean }>({ key: 'profit', desc: true });
-  const [query, setQuery] = useState('');
-  const [filters, setFilters] = useState(EMPTY_FILTERS);
-  const [hideThin, setHideThin] = useState(false);
-  const [source, setSource] = useState<SourceFilter>('');
+  const [skillUpsOnly, setSkillUpsOnly] = usePersistentState('skillUpsOnly', false);
+  const [sort, setSort] = usePersistentState<{ key: SortKey; desc: boolean }>('sort', { key: 'profit', desc: true });
+  const [query, setQuery] = usePersistentState('query', '');
+  const [filters, setFilters] = usePersistentState('filters', EMPTY_FILTERS);
+  const [hideThin, setHideThin] = usePersistentState('hideThin', false);
+  const [source, setSource] = usePersistentState<SourceFilter>('source', '');
 
   const rows = useMemo<Row[]>(() => {
     if (!ctx) return [];
