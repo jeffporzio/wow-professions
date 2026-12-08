@@ -1,4 +1,4 @@
-import { isHerb, items, recipes, recipesByProduct, vendorPrices } from './recipes';
+import { isHerb, items, recipes, recipesByProduct, sellPrices, vendorPrices } from './recipes';
 
 test('every recipe reagent and product has item info', () => {
   for (const r of recipes)
@@ -29,4 +29,8 @@ test('herbs are recognised from item class', () => {
   expect(isHerb(13463)).toBe(true);
   expect(isHerb(3372)).toBe(false);
   expect(isHerb(12359)).toBe(false);
+});
+
+test('known-bad wiki sell prices are dropped', () => {
+  expect(sellPrices[2460]).toBeUndefined(); // Draught of Tongues
 });

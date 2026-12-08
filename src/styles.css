@@ -9,7 +9,7 @@ body { margin: 0; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .page { width: 90%; max-width: none; margin: 0 auto; padding: 16px; }
-.top { padding: 8px 0 12px; }
+.top { padding: 8px 0 12px; display: flex; align-items: baseline; gap: 24px; }
 .brand { font-size: 20px; font-weight: 700; color: var(--text); }
 .housebar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
   background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
@@ -100,3 +100,13 @@ td.best { color: var(--pos); font-weight: 600; }
 input.skill-box { width: 64px; }
 .skill-levels { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; font-size: 13px; }
 .skill-levels > span:last-child:not(.skill-badge) { background: none; font-weight: 600; }
+.tabs { display: flex; gap: 4px; }
+.tabs a { padding: 4px 12px; border-radius: 6px; color: var(--muted); }
+.tabs a:hover { text-decoration: none; color: var(--text); }
+.tabs a.active { background: var(--panel); color: var(--text); border: 1px solid var(--line); }
+.intro { margin: 0 0 8px; }
+.best-craft { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+td.strong { font-weight: 700; }
+.verdict { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; }
+.verdict-craft { background: #1f3326; color: #8fe0a3; }
+.verdict-sell { background: #2a2a31; color: #d0a85c; }

@@ -309,14 +309,14 @@ export function RecipeList({ recipes = allRecipes, items = allItems, sources = r
   );
 }
 
-function SortHeader({ col, sort, onClick }: {
-  col: { key: SortKey; label: string };
-  sort: { key: SortKey; desc: boolean };
-  onClick: (k: SortKey) => void;
+export function SortHeader<K extends string>({ col, sort, onClick }: {
+  col: { key: K; label: string; title?: string };
+  sort: { key: K; desc: boolean };
+  onClick: (k: K) => void;
 }) {
   const active = sort.key === col.key;
   return (
-    <th aria-sort={active ? (sort.desc ? 'descending' : 'ascending') : 'none'}>
+    <th aria-sort={active ? (sort.desc ? 'descending' : 'ascending') : 'none'} title={col.title}>
       <button type="button" className="sort" onClick={() => onClick(col.key)}>
         {col.label}{active ? (sort.desc ? ' ▼' : ' ▲') : ''}
       </button>
@@ -331,14 +331,14 @@ function RoiBadge({ roi }: { roi: number | null }) {
   return <span className={`roi ${band}`}>{pct}%</span>;
 }
 
-function formatDays(d: number | null): string {
+export function formatDays(d: number | null): string {
   if (d === null) return '—';
   if (d < 1) return '<1';
   return d < 10 ? String(Math.round(d * 10) / 10) : String(Math.round(d));
 }
 
 /** Green when supply clears within two days, red when it would sit two weeks or more. */
-function daysClass(d: number | null): string | undefined {
+export function daysClass(d: number | null): string | undefined {
   if (d === null) return undefined;
   return d <= 2 ? 'fast' : d >= 14 ? 'slow' : undefined;
 }

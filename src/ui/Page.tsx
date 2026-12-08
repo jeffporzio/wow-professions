@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { Footer } from './Footer';
 import { HouseBar } from './HouseBar';
 
@@ -8,6 +8,10 @@ export function Page({ children }: { children: ReactNode }) {
     <div className="page">
       <header className="top">
         <Link to="/" className="brand">Forever Alchemy Profits</Link>
+        <nav className="tabs">
+          <NavLink to="/" end>Crafting</NavLink>
+          <NavLink to="/gathering">Gathering</NavLink>
+        </nav>
       </header>
       <HouseBar />
       <main>{children}</main>

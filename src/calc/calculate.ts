@@ -175,3 +175,9 @@ export function calculate(recipe: Recipe, o: RecipeOverrides, ctx: CalcContext):
     profitPerCraft: profit === null ? null : Math.round(profit / crafts),
   };
 }
+
+/** What `units` of an item fetch sold as-is: the better of the AH (after cut and deposit) and a vendor. */
+export function sellValue(itemId: number, units: number, ctx: CalcContext): Pick<OutputLine, 'soldTo' | 'total'> {
+  const { soldTo, total } = sale(itemId, units, ahPrice(itemId, ctx), false, ctx);
+  return { soldTo, total };
+}
