@@ -14,8 +14,9 @@ import { formatCopper, parseCopper } from '../money/format';
 import { Money } from '../ui/Money';
 import { Page } from '../ui/Page';
 import { StepInput } from '../ui/StepInput';
+import { isKnown, withKnown } from '../settings/known';
 
-type SortKey = 'name' | 'sell' | 'vendor' | 'invest' | 'profit' | 'roi' | 'sold' | 'listed' | 'days' | 'skill' | 'perSkill';
+type SortKey = 'name' | 'sell' | 'vendor' | 'invest' | 'profit' | 'roi' | 'sold' | 'listed' | 'days' | 'skill' | 'perSkill' | 'cost' | 'payback';
 
 interface Row {
   recipe: Recipe;
@@ -45,8 +46,14 @@ interface Row {
   learned: LearnedFrom;
   /** Price of the recipe item on this house, when any are listed. */
   recipeOnAh: { price: number | null; qty: number } | null;
+  known: boolean;
+  /** What learning it costs: the recipe item's AH price; null for trainer recipes or when none are listed. */
+  cost: number | null;
+  /** Crafts until the recipe pays for itself; null when it never does or has no price. */
+  payback: number | null;
 }
 
+type KnownFilter = '' | 'known' | 'unknown';
 type SourceFilter = '' | 'trainer' | 'vendor' | 'drop' | 'quest' | 'unknown' | 'ah';
 const SOURCE_LABEL: Record<LearnedFrom['kind'], string> = {
   trainer: 'Trainer', vendor: 'Vendor', drop: 'Drop', quest: 'Quest', unknown: 'Unknown',
@@ -95,7 +102,10 @@ const COLUMNS: { key: SortKey; label: string }[] = [
   { key: 'days', label: 'Days to sell' },
   { key: 'skill', label: 'Skill' },
   { key: 'perSkill', label: 'Profit/skill-up' },
+  { key: 'cost', label: 'Recipe cost' },
+  { key: 'payback', label: 'Payback' },
 ];
+const col = (key: SortKey) => COLUMNS.find((c) => c.key === key)!;
 
 function sortValue(r: Row, key: SortKey): number | string | null {
   switch (key) {
@@ -110,6 +120,8 @@ function sortValue(r: Row, key: SortKey): number | string | null {
     case 'days': return r.days;
     case 'skill': return r.skill;
     case 'perSkill': return r.perSkill;
+    case 'cost': return r.cost;
+    case 'payback': return r.payback;
   }
 }
 
@@ -131,13 +143,13 @@ export function RecipeList({ recipes = allRecipes, items = allItems, sources = r
 }) {
   const { ctx, loading, settings, setSettings } = useMarket();
   const mySkill = settings.alchemySkill;
-  const [skillText, setSkillText] = useState(mySkill === null ? '' : String(mySkill));
   const [skillUpsOnly, setSkillUpsOnly] = usePersistentState('skillUpsOnly', false);
   const [sort, setSort] = usePersistentState<{ key: SortKey; desc: boolean }>('sort', { key: 'profit', desc: true });
   const [query, setQuery] = usePersistentState('query', '');
   const [filters, setFilters] = usePersistentState('filters', EMPTY_FILTERS);
   const [hideThin, setHideThin] = usePersistentState('hideThin', false);
   const [source, setSource] = usePersistentState<SourceFilter>('source', '');
+  const [knownFilter, setKnownFilter] = usePersistentState<KnownFilter>('known', '');
 
   const rows = useMemo<Row[]>(() => {
     if (!ctx) return [];
@@ -153,6 +165,9 @@ export function RecipeList({ recipes = allRecipes, items = allItems, sources = r
       const learned = recipeSource(recipe, sources, items);
       const recipeRec = learned.itemId === null ? undefined : ctx.snapshot.prices.get(learned.itemId);
       const invest = result.cost === null ? null : Math.round(result.cost / result.crafts);
+      const recipeOnAh = recipeRec && recipeRec.qty > 0 ? { price: recipeRec[ctx.basis] ?? recipeRec.minp, qty: recipeRec.qty } : null;
+      const cost = recipeOnAh?.price ?? null;
+      const profit = result.profitPerCraft;
       return {
         recipe,
         result,
@@ -170,10 +185,13 @@ export function RecipeList({ recipes = allRecipes, items = allItems, sources = r
         perSkill: chance && result.profitPerCraft !== null ? Math.round(result.profitPerCraft / chance) : null,
         thin: all.some((l) => l.thin),
         learned,
-        recipeOnAh: recipeRec && recipeRec.qty > 0 ? { price: recipeRec[ctx.basis] ?? recipeRec.minp, qty: recipeRec.qty } : null,
+        recipeOnAh,
+        known: isKnown(recipe, settings),
+        cost,
+        payback: cost !== null && profit !== null && profit > 0 ? Math.ceil(cost / profit) : null,
       };
     });
-  }, [recipes, ctx, sources, items, mySkill]);
+  }, [recipes, ctx, sources, items, mySkill, settings]);
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -189,6 +207,8 @@ export function RecipeList({ recipes = allRecipes, items = allItems, sources = r
       }
       if (hideThin && r.thin) return false;
       if (skillUpsOnly && !r.chance) return false;
+      if (knownFilter === 'known' && !r.known) return false;
+      if (knownFilter === 'unknown' && r.known) return false;
       if (source === 'ah' ? !r.recipeOnAh : source && r.learned.kind !== source) return false;
       for (const b of bounds) {
         const v = sortValue(r, b.key) as number | null;
@@ -199,7 +219,7 @@ export function RecipeList({ recipes = allRecipes, items = allItems, sources = r
       return true;
     });
     return sortRows(filtered, sort.key, sort.desc);
-  }, [rows, query, filters, hideThin, skillUpsOnly, source, sort, items]);
+  }, [rows, query, filters, hideThin, skillUpsOnly, source, knownFilter, sort, items]);
 
   const clickSort = (key: SortKey) =>
     setSort((s) => (s.key === key ? { key, desc: !s.desc } : { key, desc: key !== 'name' }));
@@ -210,19 +230,15 @@ export function RecipeList({ recipes = allRecipes, items = allItems, sources = r
         <input type="search" placeholder="Search recipes or reagents…" value={query} onChange={(e) => setQuery(e.target.value)} />
         <label><input type="checkbox" checked={hideThin} onChange={(e) => setHideThin(e.target.checked)} /> Hide thin markets</label>
         <span className="muted">{visible.length} of {rows.length} recipes</span>
-        <label>
-          Your skill{' '}
-          <StepInput
-            label="Your alchemy skill" kind="number" inputMode="numeric" step={1} bigStep={10} min={1} base={1}
-            value={skillText} placeholder="1–300" className="skill-box"
-            title="Colours each recipe by whether it still gives skill-ups"
-            onChange={(text) => {
-              setSkillText(text);
-              const n = Number(text);
-              const ok = text.trim() !== '' && Number.isInteger(n) && n >= 1 && n <= 300;
-              setSettings({ ...settings, alchemySkill: ok ? n : null });
-            }}
-          />
+        <Link to="/settings" className="skill-link" title="Set your skills and known recipes in Settings">
+          Alchemy {mySkill ?? 'not set'}
+        </Link>
+        <label>Recipes{' '}
+          <select aria-label="Recipes" value={knownFilter} onChange={(e) => setKnownFilter(e.target.value as KnownFilter)}>
+            <option value="">All</option>
+            <option value="known">Known</option>
+            <option value="unknown">Not known</option>
+          </select>
         </label>
         <label><input type="checkbox" checked={skillUpsOnly} onChange={(e) => setSkillUpsOnly(e.target.checked)} /> Only skill-ups</label>
         <label>Source{' '}
@@ -236,7 +252,7 @@ export function RecipeList({ recipes = allRecipes, items = allItems, sources = r
             <option value="ah">Recipe on AH</option>
           </select>
         </label>
-        <button type="button" onClick={() => { setFilters(EMPTY_FILTERS); setHideThin(false); setQuery(''); setSource(''); setSkillUpsOnly(false); }}>Clear filters</button>
+        <button type="button" onClick={() => { setFilters(EMPTY_FILTERS); setHideThin(false); setQuery(''); setSource(''); setSkillUpsOnly(false); setKnownFilter(''); }}>Clear filters</button>
       </div>
       <div className="ranges">
         {FILTERS.map((f) => (
@@ -262,16 +278,23 @@ export function RecipeList({ recipes = allRecipes, items = allItems, sources = r
         <table className="recipes">
           <thead>
             <tr>
-              {COLUMNS.slice(0, 1).map((c) => <SortHeader key={c.key} col={c} sort={sort} onClick={clickSort} />)}
+              <th title="Tick the recipes you know; also in Settings">Known</th>
+              <SortHeader col={col('name')} sort={sort} onClick={clickSort} />
               <th>Reagents</th>
-              {COLUMNS.slice(1, -1).map((c) => <SortHeader key={c.key} col={c} sort={sort} onClick={clickSort} />)}
+              {(['sell', 'vendor', 'invest', 'profit', 'roi', 'sold', 'listed', 'days', 'skill', 'perSkill'] as const)
+                .map((k) => <SortHeader key={k} col={col(k)} sort={sort} onClick={clickSort} />)}
               <th>Source</th>
-              {COLUMNS.slice(-1).map((c) => <SortHeader key={c.key} col={c} sort={sort} onClick={clickSort} />)}
+              <SortHeader col={{ ...col('cost'), title: "The recipe item's price on this AH" }} sort={sort} onClick={clickSort} />
+              <SortHeader col={{ ...col('payback'), title: 'Crafts until the recipe has paid for itself' }} sort={sort} onClick={clickSort} />
             </tr>
           </thead>
           <tbody>
             {visible.map((r) => (
-              <tr key={r.recipe.id} data-testid="recipe-row">
+              <tr key={r.recipe.id} data-testid="recipe-row" className={r.known ? undefined : 'unknown-recipe'}>
+                <td>
+                  <input type="checkbox" aria-label={`Know ${r.recipe.name}`} checked={r.known}
+                    onChange={(e) => setSettings(withKnown(settings, r.recipe, e.target.checked))} />
+                </td>
                 <td className="name">
                   <ItemIcon itemId={r.recipe.product} />
                   <Link to={`/recipe/${r.recipe.id}`}>{r.recipe.name}</Link>
@@ -292,11 +315,13 @@ export function RecipeList({ recipes = allRecipes, items = allItems, sources = r
                 <td>{r.sold === null ? '—' : Math.round(r.sold).toLocaleString()}</td>
                 <td data-testid="listed">{r.listed === null ? '—' : r.listed.toLocaleString()}</td>
                 <td data-testid="days" className={daysClass(r.days)}>{formatDays(r.days)}</td>
-                <td data-testid="source"><SourceTag learned={r.learned} onAh={r.recipeOnAh} /></td>
                 <td data-testid="skill" className={r.recipe.skill === null ? 'muted' : undefined} title={skillTitle(r)}>
                   {r.color ? <span className={`skill-badge skill-${r.color}`}>{r.skill ?? '—'}</span> : r.skill ?? '—'}
                 </td>
                 <td data-testid="per-skill"><Money c={r.perSkill} signed /></td>
+                <td data-testid="source"><SourceTag learned={r.learned} onAh={r.recipeOnAh} /></td>
+                <td data-testid="cost"><Money c={r.cost} /></td>
+                <td data-testid="payback">{r.payback === null ? '—' : `${r.payback.toLocaleString()} craft${r.payback === 1 ? '' : 's'}`}</td>
               </tr>
             ))}
           </tbody>

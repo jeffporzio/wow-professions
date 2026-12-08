@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { loadOverrides } from '../overrides/overrides';
 import { DEFAULT_SETTINGS } from '../settings/settings';
 import { context, snap } from '../calc/fixtures';
-import { fxItems, fxMarket, fxPrices, fxRecipes, fxSources, renderWithMarket } from '../test-utils';
+import { fxItems, fxMarket, fxPrices, fxRecipes, fxSources, renderWithMarket, renderWithSettings } from '../test-utils';
 import { RecipeDetail } from './RecipeDetail';
 
 const oilFlask = { ...fxRecipes[0], id: 5, name: 'Oil Flask', product: 100, reagents: [{ itemId: 103, count: 1 }] };
@@ -230,4 +230,12 @@ test('skill levels with your skill-up chance', () => {
   expect(levels).toHaveTextContent('Learn 100');
   expect(levels).toHaveTextContent('Grey 130');
   expect(levels).toHaveTextContent('50% skill-up chance at 120');
+});
+
+test('"I know this recipe" toggle', async () => {
+  renderWithSettings(<RecipeDetail recipes={all} items={fxItems} sources={fxSources} />, DEFAULT_SETTINGS, '/recipe/2', '/recipe/:spellId');
+  const box = screen.getByLabelText('I know this recipe');
+  expect(box).not.toBeChecked();
+  await userEvent.click(box);
+  expect(box).toBeChecked();
 });

@@ -1,6 +1,7 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { fxItems, fxMarket, fxRecipes, renderWithMarket } from '../test-utils';
+import { DEFAULT_SETTINGS } from '../settings/settings';
+import { fxItems, fxMarket, fxRecipes, renderWithMarket, renderWithSettings } from '../test-utils';
 import { Gathering } from './Gathering';
 
 const view = (m = fxMarket()) => renderWithMarket(<Gathering recipes={fxRecipes} items={fxItems} />, m);
@@ -67,4 +68,19 @@ test('every header lines up with its cell', () => {
   expect(heads[cell('craft-profit')]).toBe('Profit/craft');
   expect(heads[cell('buy')]).toBe('Buy');
   expect(heads[cell('uses')]).toBe('Used in');
+});
+
+test('only my recipes: best craft skips recipes you don\'t know', async () => {
+  renderWithSettings(<Gathering recipes={fxRecipes} items={fxItems} />, { ...DEFAULT_SETTINGS, alchemySkill: 120, knownRecipes: { 1: true } });
+  await userEvent.click(screen.getByLabelText(/only my recipes/i));
+  // Known: Profitable Potion (ticked) and Fire Oil (trainer, learn 100).
+  expect(within(within(row('Peacebloom')).getByTestId('best-craft')).getByRole('link')).toHaveTextContent('Fire Oil Test');
+  // Dreamfoil's only recipe (Losing Potion) is unknown: no craft, sell raw.
+  expect(within(row('Dreamfoil')).getByTestId('best-craft')).toHaveTextContent('—');
+  expect(within(row('Dreamfoil')).getByTestId('verdict')).toHaveTextContent('Sell raw');
+});
+
+test('herbalism skill from settings hides herbs you can\'t pick', () => {
+  renderWithSettings(<Gathering recipes={fxRecipes} items={fxItems} />, { ...DEFAULT_SETTINGS, herbalismSkill: 1 });
+  expect(screen.getByRole('link', { name: 'Herbalism 1' })).toHaveAttribute('href', '/settings');
 });

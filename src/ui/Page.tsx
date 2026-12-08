@@ -11,6 +11,7 @@ export function Page({ children }: { children: ReactNode }) {
         <nav className="tabs">
           <NavLink to="/" end>Crafting</NavLink>
           <NavLink to="/gathering">Gathering</NavLink>
+          <NavLink to="/settings">Settings</NavLink>
         </nav>
       </header>
       <HouseBar />

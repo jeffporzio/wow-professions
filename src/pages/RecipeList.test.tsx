@@ -1,7 +1,8 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { DEFAULT_SETTINGS } from '../settings/settings';
-import { fxItems, fxMarket, fxRecipes, fxSources, renderWithMarket } from '../test-utils';
+import { withPrice } from '../calc/fixtures';
+import { fxItems, fxMarket, fxRecipes, fxSources, renderWithMarket, renderWithSettings } from '../test-utils';
 import { RecipeList } from './RecipeList';
 
 const view = (m = fxMarket()) => renderWithMarket(<RecipeList recipes={fxRecipes} items={fxItems} sources={fxSources} />, m);
@@ -21,7 +22,7 @@ test('clicking Profit header reverses, nulls stay last', async () => {
 
 test('sorting by name', async () => {
   view();
-  await userEvent.click(screen.getByRole('button', { name: /recipe/i }));
+  await userEvent.click(screen.getByRole('button', { name: /^recipe$/i }));
   expect(names()).toEqual(['Fire Oil Test', 'Losing Potion', 'Profitable Potion', 'Unlisted Potion']);
 });
 
@@ -243,10 +244,10 @@ describe('levelling', () => {
     expect(names()).toEqual(['Fire Oil Test', 'Losing Potion', 'Unlisted Potion']);
   });
 
-  test('no skill entered: no colours, column blank', () => {
+  test('no skill entered: no colours, column blank, link to settings', () => {
     view();
     expect(cell('Fire Oil Test', 'per-skill')).toHaveTextContent('—');
-    expect(screen.getByLabelText('Your alchemy skill')).toHaveValue('');
+    expect(screen.getByRole('link', { name: 'Alchemy not set' })).toHaveAttribute('href', '/settings');
   });
 });
 
@@ -260,4 +261,52 @@ test('filters, search and sort survive a refresh', async () => {
   expect(screen.getByLabelText('Min ROI %')).toHaveValue('300');
   expect(screen.getByLabelText(/hide thin markets/i)).toBeChecked();
   expect(names()).toEqual(['Fire Oil Test']);
+});
+
+describe('known recipes', () => {
+  // At skill 120: trainer recipes Fire Oil (learn 100) known; Profitable (150) not; item recipes not.
+  const at120 = () =>
+    renderWithSettings(<RecipeList recipes={fxRecipes} items={fxItems} sources={fxSources} />, { ...DEFAULT_SETTINGS, alchemySkill: 120 });
+  const box = (name: string) => screen.getByLabelText(`Know ${name}`);
+
+  test('defaults from your skill and the recipe source', () => {
+    at120();
+    expect(box('Fire Oil Test')).toBeChecked();
+    expect(box('Profitable Potion')).not.toBeChecked();
+    expect(box('Losing Potion')).not.toBeChecked();
+  });
+
+  test('ticking a recipe marks it known; the Recipes filter follows', async () => {
+    at120();
+    await userEvent.click(box('Losing Potion'));
+    expect(box('Losing Potion')).toBeChecked();
+    await userEvent.selectOptions(screen.getByLabelText('Recipes'), 'known');
+    expect(names()).toEqual(['Fire Oil Test', 'Losing Potion']);
+    await userEvent.selectOptions(screen.getByLabelText('Recipes'), 'unknown');
+    expect(names()).toEqual(['Profitable Potion', 'Unlisted Potion']);
+  });
+
+  test('recipe cost from the AH and payback in crafts', () => {
+    const m = fxMarket();
+    view(fxMarket({ ctx: withPrice(m.ctx!, 9, 100) }));
+    const row = screen.getAllByTestId('recipe-row').find((r) => r.textContent!.includes('Unlisted Potion'))!;
+    // Recipe 2g 50s; profit 800 × .95 − 100 = 660 → 38 crafts
+    expect(within(row).getByTestId('cost')).toHaveTextContent('2g 50s');
+    expect(within(row).getByTestId('payback')).toHaveTextContent('38 crafts');
+  });
+});
+
+test('every header lines up with its cell', () => {
+  view();
+  const heads = [...document.querySelectorAll('thead th')].map((t) => t.textContent!.replace(/[▼▲]/g, '').trim());
+  const row = screen.getAllByTestId('recipe-row')[0] as HTMLTableRowElement;
+  const at = (id: string) => heads[[...row.cells].indexOf(within(row).getByTestId(id) as HTMLTableCellElement)];
+  expect(at('vendor')).toBe('Vendor');
+  expect(at('profit')).toBe('Profit/craft');
+  expect(at('days')).toBe('Days to sell');
+  expect(at('skill')).toBe('Skill');
+  expect(at('per-skill')).toBe('Profit/skill-up');
+  expect(at('source')).toBe('Source');
+  expect(at('cost')).toBe('Recipe cost');
+  expect(at('payback')).toBe('Payback');
 });

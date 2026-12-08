@@ -5,11 +5,11 @@ import { HERB_FOUND_WITH, HERBALISM_SKILL } from '../data/herbalism';
 import { isHerb, items as allItems, recipes as allRecipes } from '../data/recipes';
 import type { ItemInfo, Recipe } from '../data/types';
 import { formatCopper } from '../money/format';
+import { isKnown } from '../settings/known';
 import { ItemIcon } from '../ui/ItemIcon';
 import { useMarket } from '../ui/market';
 import { Money } from '../ui/Money';
 import { Page } from '../ui/Page';
-import { StepInput } from '../ui/StepInput';
 import { usePersistentState } from '../ui/usePersistentState';
 import { daysClass, formatDays, SortHeader } from './RecipeList';
 
@@ -66,32 +66,32 @@ function sortRows(rows: Row[], key: SortKey, desc: boolean): Row[] {
 export function Gathering({ recipes = allRecipes, items = allItems }: {
   recipes?: Recipe[]; items?: Record<number, ItemInfo>;
 }) {
-  const { ctx, loading } = useMarket();
+  const { ctx, loading, settings } = useMarket();
   const [sort, setSort] = usePersistentState<{ key: SortKey; desc: boolean }>('herbSort', { key: 'worth', desc: true });
   const [query, setQuery] = usePersistentState('herbQuery', '');
-  const [skillText, setSkillText] = usePersistentState('herbalismSkill', '');
+  const [mineOnly, setMineOnly] = usePersistentState('herbMineOnly', false);
 
   const rows = useMemo<Row[]>(() => {
     if (!ctx) return [];
+    const usable = mineOnly ? recipes.filter((r) => isKnown(r, settings)) : recipes;
     return Object.keys(items).map(Number)
       .filter((id) => isHerb(id, items))
       .map((id) => {
-        const v = herbValue(id, recipes, ctx);
+        const v = herbValue(id, usable, ctx);
         const gain = v.best?.perHerb != null && v.raw !== null ? v.best.perHerb - v.raw : null;
         return { ...v, name: items[id].name, herbalism: HERBALISM_SKILL[id] ?? null, gain };
       });
-  }, [ctx, items, recipes]);
+  }, [ctx, items, recipes, mineOnly, settings]);
 
-  const skill = Number(skillText);
-  const skillOk = skillText.trim() !== '' && Number.isInteger(skill) && skill >= 1;
+  const skill = settings.herbalismSkill;
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
     return sortRows(rows.filter((r) => {
       if (q && !r.name.toLowerCase().includes(q)) return false;
-      if (skillOk && r.herbalism !== null && r.herbalism > skill) return false;
+      if (skill !== null && r.herbalism !== null && r.herbalism > skill) return false;
       return true;
     }), sort.key, sort.desc);
-  }, [rows, query, skillOk, skill, sort]);
+  }, [rows, query, skill, sort]);
 
   const clickSort = (key: SortKey) =>
     setSort((s) => (s.key === key ? { key, desc: !s.desc } : { key, desc: key !== 'name' && key !== 'herbalism' }));
@@ -104,14 +104,11 @@ export function Gathering({ recipes = allRecipes, items = allItems }: {
       <div className="filters">
         <input type="search" placeholder="Search herbs…" value={query} onChange={(e) => setQuery(e.target.value)} />
         <span className="muted">{visible.length} of {rows.length} herbs</span>
-        <label>
-          Your herbalism{' '}
-          <StepInput
-            label="Your herbalism skill" kind="number" inputMode="numeric" step={1} bigStep={10} min={1} base={1}
-            value={skillText} placeholder="1–300" className="skill-box"
-            title="Hides herbs you can't pick yet"
-            onChange={setSkillText}
-          />
+        <Link to="/settings" className="skill-link" title="Herbs above your herbalism skill are hidden; set it in Settings">
+          Herbalism {skill ?? 'not set'}
+        </Link>
+        <label title="Best craft uses only recipes you know (set in Settings or by ticking them on the Crafting tab)">
+          <input type="checkbox" checked={mineOnly} onChange={(e) => setMineOnly(e.target.checked)} /> Only my recipes
         </label>
       </div>
       {ctx ? (

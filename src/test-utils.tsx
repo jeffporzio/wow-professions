@@ -1,11 +1,11 @@
 import { render } from '@testing-library/react';
-import type { ReactElement } from 'react';
+import { useState, type ReactElement } from 'react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { context, rec, recipe, snap } from './calc/fixtures';
 import type { ItemInfo, Recipe } from './data/types';
 import type { RecipeSource } from './data/wikiSource';
 import type { PriceRecord } from './prices/types';
-import { DEFAULT_SETTINGS } from './settings/settings';
+import { DEFAULT_SETTINGS, type Settings } from './settings/settings';
 import { MarketContext, type MarketState } from './ui/market';
 
 /** Fixture world: three potions plus an intermediate. Item ids are fixture-only. */
@@ -74,4 +74,22 @@ export function renderWithMarket(ui: ReactElement, market: MarketState = fxMarke
       </MemoryRouter>
     </MarketContext.Provider>,
   );
+}
+
+/** Like renderWithMarket, but settings changes take effect (for toggles and inputs that save to settings). */
+export function renderWithSettings(ui: ReactElement, settings: Settings = DEFAULT_SETTINGS, path = '/', routePattern = '/') {
+  function Stateful() {
+    const [s, setS] = useState(settings);
+    return (
+      <MarketContext.Provider value={fxMarket({ settings: s, setSettings: setS })}>
+        <MemoryRouter initialEntries={[path]}>
+          <Routes>
+            <Route path={routePattern} element={ui} />
+            <Route path="*" element={<div>other route</div>} />
+          </Routes>
+        </MemoryRouter>
+      </MarketContext.Provider>
+    );
+  }
+  return render(<Stateful />);
 }

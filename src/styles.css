@@ -110,3 +110,11 @@ td.strong { font-weight: 700; }
 .verdict { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; }
 .verdict-craft { background: #1f3326; color: #8fe0a3; }
 .verdict-sell { background: #2a2a31; color: #d0a85c; }
+.settings-section { margin-bottom: 24px; }
+.settings-section h2 { font-size: 16px; margin: 0 0 8px; }
+.settings-grid { display: grid; grid-template-columns: max-content max-content; gap: 8px 12px; align-items: center; }
+.you-set { font-size: 11px; padding: 1px 6px; border-radius: 10px; background: #2a3550; color: #9db8ff; }
+.known-list { max-width: 900px; }
+tr.unknown-recipe td { opacity: 0.6; }
+.know-toggle { display: inline-block; margin: 0 0 8px; }
+.skill-link { font-size: 13px; }

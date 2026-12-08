@@ -1,3 +1,4 @@
+import { isKnown, withKnown } from '../settings/known';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { breakdown } from '../calc/breakdown';
@@ -40,7 +41,7 @@ export function RecipeDetail({ recipes = allRecipes, items = allItems, sources =
 }
 
 function Detail({ recipe, items, sources }: { recipe: Recipe; items: Record<number, ItemInfo>; sources: Record<number, RecipeSource> }) {
-  const { ctx, house, settings } = useMarket();
+  const { ctx, house, settings, setSettings } = useMarket();
   const houseId = house ? `${house.region}:${house.id}` : '';
   const [o, setO] = useState<RecipeOverrides>(() => loadOverrides(houseId, recipe.id));
   const [craftsText, setCraftsText] = useState(() => (o.crafts ? String(o.crafts) : '1'));
@@ -90,6 +91,11 @@ function Detail({ recipe, items, sources }: { recipe: Recipe; items: Record<numb
         </button>
       </div>
       <SkillLevels recipe={recipe} skill={settings.alchemySkill} />
+      <label className="know-toggle">
+        <input type="checkbox" checked={isKnown(recipe, settings)}
+          onChange={(e) => setSettings(withKnown(settings, recipe, e.target.checked))} />{' '}
+        I know this recipe
+      </label>
       <HowToLearn learned={recipeSource(recipe, sources, items)} items={items} />
       {!result ? (
         <p className="muted">Waiting for prices…</p>

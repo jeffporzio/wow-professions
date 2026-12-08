@@ -10,17 +10,35 @@ export interface Settings {
   listingHours: ListingHours;
   /** Your alchemy skill, for skill-up colours; null until entered. */
   alchemySkill: number | null;
+  /** Your herbalism skill; hides herbs you can't pick yet. */
+  herbalismSkill: number | null;
+  /** Recipes you've marked known (true) or not (false), by spell id; others use the default. */
+  knownRecipes: Record<number, boolean>;
 }
 
 export type ListingHours = 2 | 8 | 24;
 export const LISTING_HOURS: ListingHours[] = [2, 8, 24];
 
-export const DEFAULT_SETTINGS: Settings = { region: 'us', ruleset: 'normal', faction: 'alliance', basis: 'mkt', listingHours: 24, alchemySkill: null };
+export const DEFAULT_SETTINGS: Settings = { region: 'us', ruleset: 'normal', faction: 'alliance', basis: 'mkt', listingHours: 24, alchemySkill: null, herbalismSkill: null, knownRecipes: {},
+};
 
 const KEY = 'settings';
 const REGIONS: Region[] = ['us', 'eu'];
 const FACTIONS: Faction[] = ['alliance', 'horde', 'neutral'];
 const BASES: PriceBasis[] = ['mkt', 'minp', 'med'];
+
+function skillOrNull(v: unknown): number | null {
+  return typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= 300 ? v : null;
+}
+
+function knownOrEmpty(v: unknown): Record<number, boolean> {
+  if (!v || typeof v !== 'object') return {};
+  return Object.fromEntries(
+    Object.entries(v as Record<string, unknown>)
+      .filter(([k, b]) => /^\d+$/.test(k) && typeof b === 'boolean')
+      .map(([k, b]) => [Number(k), b as boolean]),
+  );
+}
 
 export function loadSettings(): Settings {
   try {
@@ -31,7 +49,9 @@ export function loadSettings(): Settings {
       ruleset: typeof raw.ruleset === 'string' && raw.ruleset ? raw.ruleset : DEFAULT_SETTINGS.ruleset,
       faction: FACTIONS.includes(raw.faction as Faction) ? raw.faction! : DEFAULT_SETTINGS.faction,
       basis: BASES.includes(raw.basis as PriceBasis) ? raw.basis! : DEFAULT_SETTINGS.basis,
-      alchemySkill: Number.isInteger(raw.alchemySkill) && raw.alchemySkill! >= 1 && raw.alchemySkill! <= 300 ? raw.alchemySkill! : null,
+      alchemySkill: skillOrNull(raw.alchemySkill),
+      herbalismSkill: skillOrNull(raw.herbalismSkill),
+      knownRecipes: knownOrEmpty(raw.knownRecipes),
       listingHours: LISTING_HOURS.includes(raw.listingHours as ListingHours) ? raw.listingHours! : DEFAULT_SETTINGS.listingHours,
     };
   } catch {
