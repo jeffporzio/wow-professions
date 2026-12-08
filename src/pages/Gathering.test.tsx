@@ -22,7 +22,9 @@ test('gather X, buy Y → product, with profit per craft and per herb', () => {
   expect(within(within(r).getByTestId('best-craft')).getByRole('link')).toHaveTextContent('Fire Oil Test');
   expect(within(r).getByTestId('buy')).toHaveTextContent('0c');
   expect(within(r).getByTestId('craft-profit')).toHaveTextContent('+5s 70c');
-  expect(within(r).getByTestId('per-herb')).toHaveTextContent('+5s 70c');
+  expect(within(r).getByTestId('per-herb')).toHaveTextContent('5s 70c');
+  expect(within(r).getByTestId('per-herb')).toHaveClass('best');
+  expect(within(r).getByTestId('gain')).toHaveTextContent('+4s 75c');
   expect(within(r).getByTestId('raw')).toHaveTextContent('95c');
   expect(within(r).getByTestId('verdict')).toHaveTextContent('Craft');
   expect(within(r).getByTestId('uses').title).toBe('Fire Oil Test: 5s 70c per herb\nProfitable Potion: 4s 55c per herb');
@@ -30,7 +32,12 @@ test('gather X, buy Y → product, with profit per craft and per herb', () => {
 
 test('sell raw when it beats every recipe', () => {
   view();
-  expect(within(row('Dreamfoil')).getByTestId('verdict')).toHaveTextContent('Sell raw');
+  const r = row('Dreamfoil');
+  expect(within(r).getByTestId('verdict')).toHaveTextContent('Sell raw');
+  expect(within(r).getByTestId('raw')).toHaveClass('best');
+  // Losing Potion pays 6s at a vendor for one Dreamfoil worth 9s 50c raw.
+  expect(within(r).getByTestId('per-herb')).toHaveTextContent('6s');
+  expect(within(r).getByTestId('gain')).toHaveTextContent('-3s 50c');
 });
 
 test('herb without a price is valued by crafting it', () => {
@@ -46,4 +53,18 @@ test('search and sort persist', async () => {
   unmount();
   view();
   expect(screen.getAllByTestId('herb-row')).toHaveLength(1);
+});
+
+test('every header lines up with its cell', () => {
+  view();
+  const heads = [...document.querySelectorAll('thead th')].map((t) => t.textContent!.replace(/[▼▲]/g, '').trim());
+  const r = row('Peacebloom');
+  const cell = (id: string) => [...(r as HTMLTableRowElement).cells].indexOf(within(r).getByTestId(id) as HTMLTableCellElement);
+  expect(heads[cell('raw')]).toBe('Raw/herb');
+  expect(heads[cell('per-herb')]).toBe('Craft/herb');
+  expect(heads[cell('gain')]).toBe('Craft vs raw');
+  expect(heads[cell('worth')]).toBe('Worth/herb');
+  expect(heads[cell('craft-profit')]).toBe('Profit/craft');
+  expect(heads[cell('buy')]).toBe('Buy');
+  expect(heads[cell('uses')]).toBe('Used in');
 });

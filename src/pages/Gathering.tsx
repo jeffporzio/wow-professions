@@ -13,20 +13,23 @@ import { StepInput } from '../ui/StepInput';
 import { usePersistentState } from '../ui/usePersistentState';
 import { daysClass, formatDays, SortHeader } from './RecipeList';
 
-type SortKey = 'name' | 'herbalism' | 'price' | 'raw' | 'perHerb' | 'profit' | 'worth' | 'sold' | 'listed' | 'days';
+type SortKey = 'name' | 'herbalism' | 'price' | 'raw' | 'perHerb' | 'gain' | 'profit' | 'worth' | 'sold' | 'listed' | 'days';
 
 interface Row extends HerbValue {
   name: string;
+  /** Best craft per herb minus raw value per herb. */
+  gain: number | null;
   herbalism: number | null;
 }
 
 const COLUMNS: { key: SortKey; label: string; title?: string }[] = [
   { key: 'herbalism', label: 'Herbalism', title: 'Herbalism skill needed to pick it' },
   { key: 'price', label: 'AH price' },
-  { key: 'raw', label: 'Sell raw', title: 'What one herb nets on the AH after cut and deposit, or from a vendor if it pays more' },
-  { key: 'profit', label: 'Profit/craft', title: 'Profit from one craft of the best recipe, with the herb gathered and everything else bought' },
-  { key: 'perHerb', label: 'Craft/herb', title: 'That profit divided by the herbs one craft uses' },
+  { key: 'raw', label: 'Raw/herb', title: 'What one herb nets on the AH after cut and deposit, or from a vendor if it pays more' },
+  { key: 'perHerb', label: 'Craft/herb', title: 'What one herb earns in its best recipe: profit per craft ÷ herbs used, herb gathered, the rest bought' },
+  { key: 'gain', label: 'Craft vs raw', title: 'Craft/herb minus Raw/herb: what crafting adds (or loses) per herb' },
   { key: 'worth', label: 'Worth/herb', title: 'The better of selling raw and the best craft' },
+  { key: 'profit', label: 'Profit/craft', title: 'Profit from one craft of the best recipe, with the herb gathered and everything else bought' },
   { key: 'sold', label: 'Sold/day' },
   { key: 'listed', label: 'Listed' },
   { key: 'days', label: 'Days to sell' },
@@ -39,6 +42,7 @@ function sortValue(r: Row, key: SortKey): number | string | null {
     case 'price': return r.price;
     case 'raw': return r.raw;
     case 'perHerb': return r.best?.perHerb ?? null;
+    case 'gain': return r.gain;
     case 'profit': return r.best?.profit ?? null;
     case 'worth': return r.worth;
     case 'sold': return r.sold;
@@ -71,7 +75,11 @@ export function Gathering({ recipes = allRecipes, items = allItems }: {
     if (!ctx) return [];
     return Object.keys(items).map(Number)
       .filter((id) => isHerb(id, items))
-      .map((id) => ({ ...herbValue(id, recipes, ctx), name: items[id].name, herbalism: HERBALISM_SKILL[id] ?? null }));
+      .map((id) => {
+        const v = herbValue(id, recipes, ctx);
+        const gain = v.best?.perHerb != null && v.raw !== null ? v.best.perHerb - v.raw : null;
+        return { ...v, name: items[id].name, herbalism: HERBALISM_SKILL[id] ?? null, gain };
+      });
   }, [ctx, items, recipes]);
 
   const skill = Number(skillText);
@@ -112,12 +120,11 @@ export function Gathering({ recipes = allRecipes, items = allItems }: {
             <thead>
               <tr>
                 <SortHeader col={{ key: 'name', label: 'Herb' }} sort={sort} onClick={clickSort} />
-                {COLUMNS.slice(0, 3).map((c) => <SortHeader key={c.key} col={c} sort={sort} onClick={clickSort} />)}
+                {COLUMNS.slice(0, 6).map((c) => <SortHeader key={c.key} col={c} sort={sort} onClick={clickSort} />)}
+                <th>Best use</th>
                 <th title="The recipe that earns most per herb: gather this herb, buy the rest">Best craft</th>
                 <th title="Gold spent on the other reagents for one craft">Buy</th>
-                {COLUMNS.slice(3, 5).map((c) => <SortHeader key={c.key} col={c} sort={sort} onClick={clickSort} />)}
-                <th>Best use</th>
-                {COLUMNS.slice(5).map((c) => <SortHeader key={c.key} col={c} sort={sort} onClick={clickSort} />)}
+                {COLUMNS.slice(6).map((c) => <SortHeader key={c.key} col={c} sort={sort} onClick={clickSort} />)}
                 <th>Used in</th>
               </tr>
             </thead>
@@ -129,13 +136,16 @@ export function Gathering({ recipes = allRecipes, items = allItems }: {
                     {r.herbalism ?? (HERB_FOUND_WITH[r.itemId] ? <span className="muted">bonus</span> : '—')}
                   </td>
                   <td><Money c={r.price} /></td>
-                  <td data-testid="raw"><Money c={r.raw} /></td>
+                  <td data-testid="raw" className={r.verdict === 'sell' ? 'best' : undefined}><Money c={r.raw} /></td>
+                  <td data-testid="per-herb" className={r.verdict === 'craft' ? 'best' : undefined}>
+                    <Money c={r.best?.perHerb == null ? null : Math.round(r.best.perHerb)} />
+                  </td>
+                  <td data-testid="gain"><Money c={r.gain === null ? null : Math.round(r.gain)} signed /></td>
+                  <td data-testid="worth" className="strong"><Money c={r.worth === null ? null : Math.round(r.worth)} /></td>
+                  <td data-testid="verdict"><Verdict r={r} /></td>
                   <td data-testid="best-craft"><BestCraft herb={r.itemId} use={r.best} /></td>
                   <td data-testid="buy"><Money c={r.best?.buyCost ?? null} /></td>
                   <td data-testid="craft-profit"><Money c={r.best?.profit ?? null} signed /></td>
-                  <td data-testid="per-herb"><Money c={r.best?.perHerb == null ? null : Math.round(r.best.perHerb)} signed /></td>
-                  <td data-testid="verdict"><Verdict r={r} /></td>
-                  <td data-testid="worth" className="strong"><Money c={r.worth === null ? null : Math.round(r.worth)} /></td>
                   <td>{r.sold === null ? '—' : Math.round(r.sold).toLocaleString()}</td>
                   <td>{r.listed === null ? '—' : r.listed.toLocaleString()}</td>
                   <td className={daysClass(r.days)}>{formatDays(r.days)}</td>
