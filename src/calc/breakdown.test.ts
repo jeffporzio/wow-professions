@@ -23,11 +23,11 @@ function ok(b: Breakdown) {
 const seg = (b: ReturnType<typeof ok>, key: string) => b.segments.find((s) => s.key === key)?.value ?? 0;
 const identity = (b: ReturnType<typeof ok>) => expect(b.materials + b.craftingAdded).toBeCloseTo(b.net, 0);
 
-test('simple recipe: materials at net raw value, crafting is the rest', () => {
+test('simple recipe: materials at raw value, crafting is the rest', () => {
   const b = ok(breakdown(calculate(fx, {}, ctx), ctx, items));
   expect(b.net).toBe(4750);
-  expect(b.materials).toBeCloseTo(1900 + 475 + 40);
-  expect(b.craftingAdded).toBeCloseTo(4750 - 2415);
+  expect(b.materials).toBeCloseTo(2000 + 500 + 40);
+  expect(b.craftingAdded).toBeCloseTo(4750 - 2540);
   expect(b.cut).toBe(250);
   expect(b.root.kind).toBe('product');
   expect(b.root.children.map((c) => c.kind)).toEqual(['leaf', 'leaf', 'leaf']);
@@ -36,17 +36,17 @@ test('simple recipe: materials at net raw value, crafting is the rest', () => {
 
 test('segment shares are of net and sum to 1', () => {
   const b = ok(breakdown(calculate(fx, {}, ctx), ctx, items));
-  expect(seg(b, 'herbBought')).toBeCloseTo(1900);
-  expect(seg(b, 'material')).toBeCloseTo(475);
+  expect(seg(b, 'herbBought')).toBeCloseTo(2000);
+  expect(seg(b, 'material')).toBeCloseTo(500);
   expect(seg(b, 'vendor')).toBe(40);
-  expect(seg(b, 'crafting')).toBeCloseTo(2335);
+  expect(seg(b, 'crafting')).toBeCloseTo(2210);
   expect(b.segments.reduce((a, s) => a + s.share, 0)).toBeCloseTo(1);
 });
 
 test('gathered herbs split from bought', () => {
   const b = ok(breakdown(calculate(fx, { reagents: { 1: { have: 1 } } }, ctx), ctx, items));
-  expect(seg(b, 'herbGathered')).toBeCloseTo(950);
-  expect(seg(b, 'herbBought')).toBeCloseTo(950);
+  expect(seg(b, 'herbGathered')).toBeCloseTo(1000);
+  expect(seg(b, 'herbBought')).toBeCloseTo(1000);
   expect(b.root.children[0].gathered).toBe(1);
 });
 
@@ -60,8 +60,8 @@ test('leftover value belongs to the intermediate step; identity holds', () => {
   expect(b.net).toBe(2850 + 380);
   const node = b.root.children[0];
   expect(node.kind).toBe('crafted');
-  expect(node.children[0].value).toBeCloseTo(190);
-  expect(node.added).toBeCloseTo(380 * 4 - 190);
+  expect(node.children[0].value).toBeCloseTo(200);
+  expect(node.added).toBeCloseTo(380 * 4 - 200);
   expect(b.root.added).toBeCloseTo(2850 - 380 * 3);
   identity(b);
 });
@@ -70,15 +70,15 @@ test('owned intermediate counts as material, not crafting', () => {
   const b = ok(breakdown(calculate(parent, { reagents: { 50: { have: 2, craft: true } } }, sctx), sctx, items));
   const node = b.root.children[0];
   expect(node.gathered).toBe(2);
-  expect(node.added).toBeCloseTo(380 * 2 - 95);
-  expect(seg(b, 'material')).toBeCloseTo(760);
+  expect(node.added).toBeCloseTo(380 * 2 - 100);
+  expect(seg(b, 'material')).toBeCloseTo(800);
   identity(b);
 });
 
 test('crafting that loses value is negative', () => {
   const c = withPrice(ctx, 100, 1000);
   const b = ok(breakdown(calculate(fx, {}, c), c, items));
-  expect(b.craftingAdded).toBeCloseTo(950 - 2415);
+  expect(b.craftingAdded).toBeCloseTo(950 - 2540);
   identity(b);
 });
 
@@ -95,7 +95,7 @@ test('intermediate without market price adds 0 and is flagged', () => {
   const node = b.root.children[0];
   expect(node.noMarketPrice).toBe(true);
   expect(node.added).toBe(0);
-  expect(node.value).toBeCloseTo(190);
+  expect(node.value).toBeCloseTo(200);
   expect(b.net).toBe(2850);
   identity(b);
 });

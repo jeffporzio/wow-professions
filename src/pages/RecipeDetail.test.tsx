@@ -21,7 +21,7 @@ test('renders reagent rows with need/have/price/tax/total and output row', () =>
   const herb = row('Peacebloom');
   expect(within(herb).getByTestId('need')).toHaveTextContent('2');
   expect(within(herb).getByLabelText('Have Peacebloom')).toHaveValue(0);
-  expect(within(herb).getByLabelText('Tax Peacebloom')).toBeChecked();
+  expect(within(herb).getByLabelText('Tax Peacebloom')).not.toBeChecked();
   expect(within(herb).getByTestId('line-total')).toHaveTextContent('2s');
   expect(screen.getByTestId('output-Profitable Potion')).toHaveTextContent('9s 50c');
   expect(total('cost')).toHaveTextContent('2s 40c');
@@ -32,14 +32,14 @@ test('renders reagent rows with need/have/price/tax/total and output row', () =>
 test('typing have recomputes totals and persists', async () => {
   view(1);
   await userEvent.type(screen.getByLabelText('Have Peacebloom'), '{backspace}2');
-  expect(within(row('Peacebloom')).getByTestId('line-total')).toHaveTextContent('1s 90c');
+  expect(within(row('Peacebloom')).getByTestId('line-total')).toHaveTextContent('2s');
   expect(loadOverrides('us:111', 1).reagents?.[1]?.have).toBe(2);
 });
 
-test('unchecking tax values owned herbs at full price', async () => {
+test('tax starts unchecked; owned herbs valued at full price', async () => {
   view(1);
   await userEvent.type(screen.getByLabelText('Have Peacebloom'), '{backspace}2');
-  await userEvent.click(screen.getByLabelText('Tax Peacebloom'));
+  expect(screen.getByLabelText('Tax Peacebloom')).not.toBeChecked();
   expect(within(row('Peacebloom')).getByTestId('line-total')).toHaveTextContent('2s');
 });
 
@@ -120,10 +120,10 @@ describe('value breakdown', () => {
 
   test('headline shows what crafting adds and the share bar segments', () => {
     view(1);
-    // net 9s 50c = herbs 1s 90c + vial 40c + crafting 7s 20c
-    expect(screen.getByTestId('crafting-adds')).toHaveTextContent('7s 20c');
-    expect(screen.getByTestId('crafting-adds')).toHaveTextContent('76%');
-    expect(screen.getByTestId('segment-herbBought')).toHaveAttribute('title', expect.stringContaining('1s 90c'));
+    // net 9s 50c = herbs 2s + vial 40c + crafting 7s 10c
+    expect(screen.getByTestId('crafting-adds')).toHaveTextContent('7s 10c');
+    expect(screen.getByTestId('crafting-adds')).toHaveTextContent('75%');
+    expect(screen.getByTestId('segment-herbBought')).toHaveAttribute('title', expect.stringContaining('2s'));
     expect(screen.getByTestId('segment-vendor')).toHaveAttribute('title', expect.stringContaining('40c'));
     expect(screen.getByTestId('segment-crafting')).toBeInTheDocument();
     expect(screen.getByText(/after 5% AH cut/i)).toHaveTextContent('50c');
@@ -131,9 +131,9 @@ describe('value breakdown', () => {
 
   test('tree lists product, reagents with value and share', () => {
     view(1);
-    expect(within(tree('Profitable Potion')).getByTestId('added')).toHaveTextContent('+7s 20c');
-    expect(within(tree('Peacebloom')).getByTestId('value')).toHaveTextContent('1s 90c');
-    expect(tree('Peacebloom')).toHaveTextContent('20%');
+    expect(within(tree('Profitable Potion')).getByTestId('added')).toHaveTextContent('+7s 10c');
+    expect(within(tree('Peacebloom')).getByTestId('value')).toHaveTextContent('2s');
+    expect(tree('Peacebloom')).toHaveTextContent('21%');
     expect(tree('Leaded Vial')).toHaveTextContent(/vendor/i);
   });
 
@@ -147,14 +147,14 @@ describe('value breakdown', () => {
 
   test('crafting loss shows red step and loss note, no negative segment', () => {
     view(2);
-    expect(screen.getByText(/crafting loses 3s 50c/i)).toBeInTheDocument();
+    expect(screen.getByText(/crafting loses 4s:/i)).toBeInTheDocument();
     expect(screen.queryByTestId('segment-crafting')).toBeNull();
     expect(within(tree('Losing Potion')).getByTestId('added').querySelector('.neg')).not.toBeNull();
   });
 
   test('nested crafted node with its own added value', () => {
     view(5);
-    expect(within(tree('Fire Oil Test')).getByTestId('added')).toHaveTextContent('+4s 75c');
+    expect(within(tree('Fire Oil Test')).getByTestId('added')).toHaveTextContent('+4s 70c');
     expect(within(tree('Profitable Potion')).getAllByTestId('added')[0]).toHaveTextContent('+6s 65c'); // Oil Flask makes item 100
     expect(within(tree('Fire Oil Test')).getByTestId('tree-Peacebloom')).toBeInTheDocument();
   });

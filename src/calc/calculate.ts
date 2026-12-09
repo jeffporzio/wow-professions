@@ -102,7 +102,7 @@ function reagentLines(
     const bought = needed - owned;
     const { unitPrice, source } = pricing(itemId, o, ctx);
     const taxApplicable = source !== 'vendor';
-    const tax = taxApplicable && (o.tax ?? true);
+    const tax = taxApplicable && (o.tax ?? false);
     const thin = source === 'ah' || source === 'none' ? isThin(itemId, ctx) : false;
     const ownedCost =
       owned === 0 ? 0 : unitPrice === null ? null : Math.round(owned * unitPrice * (tax ? 1 - ctx.ahCut : 1));

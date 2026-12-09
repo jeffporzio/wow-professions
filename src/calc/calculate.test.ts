@@ -12,13 +12,14 @@ describe('single recipe', () => {
     expect(r.profit).toBe(4750 - 2540);
   });
 
-  test('owned herbs valued at opportunity cost after cut', () => {
-    const r = calculate(fx, { reagents: { 1: { have: 2 } } }, ctx);
+  test('tax checked values owned herbs at opportunity cost after cut', () => {
+    const r = calculate(fx, { reagents: { 1: { have: 2, tax: true } } }, ctx);
     expect(r.reagents[0].total).toBe(Math.round(2 * 1000 * 0.95));
   });
 
-  test('tax unchecked values owned at full price', () => {
-    const r = calculate(fx, { reagents: { 1: { have: 2, tax: false } } }, ctx);
+  test('tax is off by default: owned valued at full price', () => {
+    const r = calculate(fx, { reagents: { 1: { have: 2 } } }, ctx);
+    expect(r.reagents[0].tax).toBe(false);
     expect(r.reagents[0].total).toBe(2000);
   });
 
@@ -34,7 +35,7 @@ describe('single recipe', () => {
   test('custom price beats vendor and AH, also for owned units', () => {
     const l = calculate(fx, { reagents: { 1: { have: 1, customPrice: 800 } } }, ctx).reagents[0];
     expect(l.source).toBe('custom');
-    expect(l.total).toBe(800 + Math.round(800 * 0.95));
+    expect(l.total).toBe(800 + 800);
     const v = calculate(fx, { reagents: { 3: { customPrice: 10 } } }, ctx).reagents[2];
     expect(v.total).toBe(10);
   });
@@ -146,13 +147,13 @@ describe('sub-recipes', () => {
     const l = calculate(parent, { reagents: { 50: { have: 2, craft: true } } }, sctx).reagents[0];
     expect(l.sub!.crafts).toBe(1);
     expect(l.sub!.leftover).toBe(1);
-    expect(l.total).toBe(Math.round(2 * 400 * 0.95) + 100);
+    expect(l.total).toBe(2 * 400 + 100);
   });
 
   test('sub-recipe reagent overrides come from the same map', () => {
     const l = calculate(parent, { reagents: { 50: { craft: true }, 60: { have: 2 } } }, sctx).reagents[0];
     expect(l.sub!.lines[0].owned).toBe(2);
-    expect(l.total).toBe(Math.round(2 * 100 * 0.95));
+    expect(l.total).toBe(2 * 100);
   });
 
   test('missing leftover price does not null profit', () => {
